@@ -39,6 +39,27 @@ test('key signatures and local natural signs remain in excerpt context',()=>{
   assert.match(section,/Bar 3/);assert.match(section,/Bar 4/);
 });
 
+test('early blues studies contain the full form with only taught chords, rhythms and lesson-scoped facts',async()=>{
+  const roots=[48,48,48,48,41,41,48,48,43,41,48,48];
+  const shapes={9:{48:[60,64,67],41:[65,69,72],43:[67,71,74]},10:{48:[60,64,67],41:[60,65,69],43:[59,62,67]}};
+  for(const [number,id,eventsPerBar] of [[9,'first-blues',2],[10,'compact-blues',4]]){
+    const lesson=lessons.find(l=>l.id===number),study=lesson.studies.find(s=>s.id===id);
+    assert.equal(study.exercise.events.reduce((sum,e)=>sum+e.beats,0),48);
+    for(let bar=0;bar<12;bar++)for(let beat=0;beat<eventsPerBar;beat++){
+      const event=study.exercise.events[bar*eventsPerBar+beat];
+      assert.deepEqual(event.right.map(n=>n.midi),shapes[number][roots[bar]]);
+      assert.deepEqual(event.left.map(n=>n.midi),number===9||beat%2===0?[roots[bar]]:[]);
+      assert.equal(event.beats,number===9?2:1);
+    }
+    assert.ok(scoreReferences(lesson,lessons).some(ref=>ref.study.id===id&&ref.to===12),'nearby score reaches the end of the chorus');
+  }
+  const facts=JSON.parse(await readFile(new URL('../content/anki/notes.json',import.meta.url),'utf8'));
+  for(const id of ['blues-chorus-bars','blues-triad-chords']){
+    const fact=facts.find(n=>n.id===id);assert.equal(fact.lesson,9);assert.equal(fact.pack,'course');assert.ok(fact.answerVariants.length);
+  }
+  assert.equal(facts.find(n=>n.id==='blues-form').lesson,14,'seventh-chord form stays in its later lesson');
+});
+
 test('excerpt audio follows the displayed hands and leaves the original score unchanged',async()=>{
   const {lessonAudioEvents}=await import('../public/lesson-guide.js');
   const lesson=lessons.find(l=>l.id===6),before=JSON.stringify(lesson);

@@ -16,7 +16,7 @@ async function fixture(t) {
 }
 
 test('all authored cards have stable identities; staff answers use exact octave MIDI pitches',()=>{
-  assert.equal(cards.length,658);assert.equal(new Set(cards.map(c=>c.id)).size,cards.length);
+  assert.equal(cards.length,660);assert.equal(new Set(cards.map(c=>c.id)).size,cards.length);
   for(const [id,midi] of [['treble-c4',60],['treble-f5',77],['bass-f2',41],['bass-f3',53],['bass-c4',60]]) {
     const c=cards.find(c=>c.id===id+':forward');assert.equal(c.noteMidi,midi);assert.equal(c.kind,'note');assert.match(c.front,/include the octave,/);
     assert.equal(cards.find(c=>c.id===id+':reverse').kind,'staff-location');
@@ -37,7 +37,7 @@ test('category checkboxes combine with lesson progress, directions and explicit 
   assert.ok(d.queue.every(id=>['treble-notes','rests'].includes(cards.find(c=>c.id===id).category)));
   const old=d.stats.selected;progress.activeLesson=7;d=await service.overview();assert.ok(d.stats.selected>old);
   d=await service.settings({categories:[]});assert.equal(d.queue.length,0);assert.equal(d.stats.selected,0);
-  d=await service.settings({categories:null,throughLesson:99,direction:'both'});assert.equal(d.stats.selected,658);
+  d=await service.settings({categories:null,throughLesson:99,direction:'both'});assert.equal(d.stats.selected,660);
   d=await service.settings({throughLesson:6});assert.equal(d.stats.selected,104);
   d=await service.settings({songPacks:['fur-elise']});assert.ok(d.stats.selected>104);
   for(const bad of [{categories:['missing']},{categories:'rests'},{newPerDay:-1},{noteSeconds:2},{throughLesson:25},{direction:'invalid'},{songPacks:['other']},{unknown:true}])await assert.rejects(service.settings(bad),{status:400});

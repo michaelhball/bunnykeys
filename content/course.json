@@ -12,7 +12,7 @@
     {
       "id": 2,
       "title": "Scales, chords, and phrasing",
-      "subtitle": "Scales, chords, phrasing & playing by ear",
+      "subtitle": "Scales, chords, your first blues & playing by ear",
       "from": 7,
       "to": 12
     },
@@ -4968,9 +4968,9 @@
     },
     {
       "id": 9,
-      "title": "A four-chord pop accompaniment",
-      "focus": "A four-chord pop accompaniment",
-      "description": "Add F and G chords and play an eight-bar accompaniment with bass notes.",
+      "title": "Pop chords and your first 12-bar blues",
+      "focus": "Pop chords and your first 12-bar blues",
+      "description": "Add F and G, then use familiar chords in a pop accompaniment and a complete beginner blues.",
       "duration": 35,
       "status": "ready",
       "defaultView": "notation",
@@ -6606,6 +6606,570 @@
             "description": "4/4: four quarter-note beats per bar. Choose a comfortable tempo; the written rhythm stays the same."
           },
           "instructions": "1. Use the same root-position shapes and bass notes. Play both hands on 1 and 3, holding each for two beats.\n2. Learn the first phrase: C–F–C–G. Then the answer: Am–F–G–C. The chord order is different from A.\n3. Read bars 9–12 (Am–F–C–G), then 13–16 (C–Am–G–C). Rehearse bars 8–9 and 12–13 as overlapping joins.\n4. Play the whole accompaniment once. On another pass, make bars 9–12 quieter, then return to the earlier level for the ending. Keep the tempo unchanged."
+        },
+        {
+          "id": "first-blues",
+          "title": "E · First 12-bar blues",
+          "exercise": {
+            "title": "E · First 12-bar blues",
+            "events": [
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 65,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 72,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 41,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 65,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 72,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 41,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 65,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 72,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 41,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 65,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 72,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 41,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 67,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 71,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 74,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 43,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 67,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 71,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 74,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 43,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 65,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 72,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 41,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 65,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 72,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 41,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 2,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              }
+            ],
+            "keySignature": "C",
+            "description": "4/4: four quarter-note beats per bar. Choose a comfortable tempo; the written rhythm stays the same."
+          },
+          "instructions": "1. Right hand 1–3–5 plays C4–E4–G4, F4–A4–C5 or G4–B4–D5. Left finger 5 moves to C3, F2 or G2. Leave Am out.\n2. Play the right hand alone on counts 1 and 3, holding each chord for two beats. Read C–C–C–C, then F–F–C–C, then G–F–C–C. Each chord name is one complete bar.\n3. Add the left root on the same attacks. Learn the three four-bar groups, then overlap bars 4–5 and 8–10 so the changes do not interrupt the pulse.\n4. Play all twelve bars slowly. One trip through this form is one chorus. Hold the final C through count 4; for another chorus, return to bar 1 on the next beat. This is a straight-rhythm triad version; seventh chords and shuffle come later."
         }
       ],
       "practiceInstructions": "1. Right fingers 1–3–5 play the four root-position shapes in the table below. Left finger 5 moves to each bass root.\n2. Read C–Am–F–G with the right hand first. Add one bass note and chord together on 1 and again on 3; hold each for two beats.\n3. Practise Am→F over beats 3–4–1–2, then G→C over the same counts. Look toward the next shape before moving.\n4. Play both four-bar cycles. Select B if the bass jumps are uncertain, or C for the broken-chord version.",
@@ -6615,7 +7179,7 @@
       "id": 10,
       "title": "Chord inversions and a longer accompaniment",
       "focus": "Chord inversions and a longer accompaniment",
-      "description": "Keep the right hand in a smaller area while playing a 16-bar accompaniment.",
+      "description": "Use smaller right-hand moves in pop accompaniment and a more active 12-bar blues.",
       "duration": 35,
       "status": "ready",
       "defaultView": "notation",
@@ -8531,6 +9095,1002 @@
             "description": "4/4: four quarter-note beats per bar. Choose a comfortable tempo; the written rhythm stays the same."
           },
           "instructions": "1. Play the compact right-hand chord on every numbered beat: 1, 2, 3, 4. Each lasts one beat.\n2. Add the left root only on 1 and 3, releasing on 2 and 4. Say “both, right, both, right”. Keep the bass quieter.\n3. The first four bars are C–Am–F–G; the answer is Am–F–G–C. Practise G→Am at the join between bars 4 and 5.\n4. Play all eight bars on acoustic piano, then try electric piano. Keep the written attacks identical; compare the sound rather than changing the rhythm."
+        },
+        {
+          "id": "compact-blues",
+          "title": "E · Twelve-bar blues with compact chords",
+          "exercise": {
+            "title": "E · Twelve-bar blues with compact chords",
+            "events": [
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 65,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 41,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 65,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 65,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 41,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 65,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 65,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 41,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 65,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 65,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 41,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 65,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 59,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 62,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 43,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 59,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 62,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 59,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 62,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 43,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 59,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 62,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 65,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 41,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 65,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 65,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 41,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 65,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 69,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": [
+                  {
+                    "midi": 48,
+                    "finger": 5
+                  }
+                ]
+              },
+              {
+                "beats": 1,
+                "right": [
+                  {
+                    "midi": 60,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 64,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 67,
+                    "finger": 5
+                  }
+                ],
+                "left": []
+              }
+            ],
+            "keySignature": "C",
+            "description": "4/4: four quarter-note beats per bar. Choose a comfortable tempo; the written rhythm stays the same."
+          },
+          "instructions": "1. Keep the 12-bar order from Lesson 9: C–C–C–C | F–F–C–C | G–F–C–C. Each name is one bar, not one beat.\n2. Right hand 1–3–5 plays C4–E4–G4 for C, C4–F4–A4 for F, and B3–D4–G4 for G. Left finger 5 uses C3, F2 or G2. Move the hands without holding a stretch.\n3. Play the right-hand chord on every numbered beat, one beat long. Add a quieter left root on 1 and 3; release it on 2 and 4. Practise one C bar, then the F and G bars separately.\n4. Join bars 4–5, 6–7 and 8–10 before playing the complete chorus. Compare with Lesson 9 E: the form is unchanged, but the right-hand moves are smaller and its chord rhythm is more active. These quarter notes stay even; do not guess a shuffle rhythm yet."
         }
       ],
       "practiceInstructions": "1. Right hand: C–E–G, C–E–A, C–F–A, B–D–G. Use 1–3–5, moving the whole hand slightly. Left hand uses the bass roots from Lesson 9.\n2. Play bars 1–4 without bass, then add bass and chord together on counts 1 and 3.\n3. Bars 5–12 repeat that loop. The ending in bars 13–16 is C–F–G–C. Practise the join from bar 12 into 13.\n4. Compare the distance your right hand travels with Lesson 9. Then select C to hear the compact shapes as broken chords.",

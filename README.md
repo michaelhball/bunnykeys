@@ -46,7 +46,7 @@ Writes are serialized and use a temporary file followed by an atomic rename. A f
 
 ## Theory flashcards and lesson notation
 
-The **Flashcards** page now supports studying in the app, with FSRS spaced repetition and locally saved reviews. The library contains 658 cards; the default lesson filter includes 104 through Lesson 6. **Deck settings** lets you combine categories, choose directions, change the lesson limit, set a daily new-card limit, and adjust the staff-note timer. Enable **Add categories from later lessons automatically** to grow a starter selection as you progress. Categories you explicitly switch off stay off. Removing a category keeps its review history. Reverse cards have independent schedules and are kept on different days.
+The **Flashcards** page now supports studying in the app, with FSRS spaced repetition and locally saved reviews. The library contains 660 cards; the default lesson filter includes 104 through Lesson 6. **Deck settings** lets you combine categories, choose directions, change the lesson limit, set a daily new-card limit, and adjust the staff-note timer. Enable **Add categories from later lessons automatically** to grow a starter selection as you progress. Categories you explicitly switch off stay off. Removing a category keeps its review history. Reverse cards have independent schedules and are kept on different days.
 
 Staff-note questions accept a typed note and octave, an on-screen piano key, or a connected MIDI keyboard. Correct answers show all four ratings, selectable with keys 1–4; wrong answers and timeouts save as Again. Reverse staff cards check the note as soon as you place it. Clef drawing cards provide five staff lines and a reference beside your sketch, followed by self-rating. Keyboard-picture cards ask you to name a highlighted key or select a named key, in three layouts. Short factual questions have checked text fields; explanation and mental-picture cards use reveal and self-rating without a text box. Enter submits typed answers. New, Learning and Due counts reflect the available queue, with mixed directions and a 4 a.m. Europe/Berlin study-day reset. Clef identification and alternative names (treble/G, bass/F) are separate cards. MIDI handling has simulated browser coverage; physical hardware still needs checking with the learner's device. See [the reviewer documentation](docs/flashcards.md).
 
@@ -95,7 +95,7 @@ npm test
 
 `node scripts/check-song-ui.mjs` checks the four playable songs and the Roses source page in headless Chrome, including saved fingering, score playback dots, hand-filtered stepping, per-song tempo persistence/reset and isolation from lessons. It uses a temporary server and profile and leaves screenshots in the printed temporary directory. It requires Node 22+ and Chrome; set `MIGS_CHROME` if Chrome is installed elsewhere.
 
-`node scripts/check-flashcard-ui.mjs` verifies the native reviewer, category settings, timing, typed/on-screen/MIDI answers and mobile layout in an isolated Chrome session. `node scripts/check-lesson-ui.mjs` checks all 33 selectable exercises in Lessons 5–12.
+`node scripts/check-flashcard-ui.mjs` verifies the native reviewer, category settings, timing, typed/on-screen/MIDI answers and mobile layout in an isolated Chrome session. `node scripts/check-lesson-ui.mjs` checks all 35 selectable exercises in Lessons 5–12.
 
 Integration tests use an isolated temporary data directory, exercise real HTTP endpoints, restart the server, and verify saved data survives. They do not alter the learner's progress.
 

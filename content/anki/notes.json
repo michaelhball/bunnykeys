@@ -4666,6 +4666,42 @@
     "pack": "course"
   },
   {
+    "id": "blues-chorus-bars",
+    "lesson": 9,
+    "front": "In our beginner blues, how many bars make one complete chorus?",
+    "back": "Twelve bars.",
+    "reverse": "",
+    "reverseAnswer": "",
+    "extra": "Here, a chorus means one complete trip through the chord form, not a separate sung refrain.",
+    "topic": "blues",
+    "source": "https://pianowithjonny.com/piano-lessons/blues-piano-masterclass-5-levels-from-beginner-to-pro/",
+    "pack": "course",
+    "answerVariants": [
+      "12",
+      "12 bars",
+      "twelve",
+      "twelve bars"
+    ]
+  },
+  {
+    "id": "blues-triad-chords",
+    "lesson": 9,
+    "front": "Name the three major chords in our beginner blues in C, in ascending root order from C.",
+    "back": "C major, F major and G major.",
+    "reverse": "",
+    "reverseAnswer": "",
+    "extra": "Lesson 9 uses triads. Seventh chords and other blues variations come later.",
+    "topic": "blues",
+    "source": "https://pianowithjonny.com/piano-lessons/blues-piano-masterclass-5-levels-from-beginner-to-pro/",
+    "pack": "course",
+    "answerVariants": [
+      "C F G",
+      "C F and G",
+      "C major F major G major",
+      "C major F major and G major"
+    ]
+  },
+  {
     "id": "treble-a3",
     "lesson": 8,
     "front": "Name this note (include the octave if you know it).<img class=\"notation\" src=\"migs-treble-a3.png\" alt=\"Music notation to identify\">",

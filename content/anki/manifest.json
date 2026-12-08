@@ -53,98 +53,98 @@
     {
       "lesson": 9,
       "file": "lessons-01-09.apkg",
-      "facts": 88,
-      "cards": 150
+      "facts": 90,
+      "cards": 152
     },
     {
       "lesson": 10,
       "file": "lessons-01-10.apkg",
-      "facts": 95,
-      "cards": 161
+      "facts": 97,
+      "cards": 163
     },
     {
       "lesson": 11,
       "file": "lessons-01-11.apkg",
-      "facts": 102,
-      "cards": 171
+      "facts": 104,
+      "cards": 173
     },
     {
       "lesson": 12,
       "file": "lessons-01-12.apkg",
-      "facts": 133,
-      "cards": 224
+      "facts": 135,
+      "cards": 226
     },
     {
       "lesson": 13,
       "file": "lessons-01-13.apkg",
-      "facts": 139,
-      "cards": 235
+      "facts": 141,
+      "cards": 237
     },
     {
       "lesson": 14,
       "file": "lessons-01-14.apkg",
-      "facts": 142,
-      "cards": 238
+      "facts": 144,
+      "cards": 240
     },
     {
       "lesson": 15,
       "file": "lessons-01-15.apkg",
-      "facts": 157,
-      "cards": 260
+      "facts": 159,
+      "cards": 262
     },
     {
       "lesson": 16,
       "file": "lessons-01-16.apkg",
-      "facts": 162,
-      "cards": 265
+      "facts": 164,
+      "cards": 267
     },
     {
       "lesson": 17,
       "file": "lessons-01-17.apkg",
-      "facts": 189,
-      "cards": 314
+      "facts": 191,
+      "cards": 316
     },
     {
       "lesson": 18,
       "file": "lessons-01-18.apkg",
-      "facts": 193,
-      "cards": 318
+      "facts": 195,
+      "cards": 320
     },
     {
       "lesson": 19,
       "file": "lessons-01-19.apkg",
-      "facts": 200,
-      "cards": 327
+      "facts": 202,
+      "cards": 329
     },
     {
       "lesson": 20,
       "file": "lessons-01-20.apkg",
-      "facts": 279,
-      "cards": 462
-    },
-    {
-      "lesson": 21,
-      "file": "lessons-01-21.apkg",
       "facts": 281,
       "cards": 464
     },
     {
+      "lesson": 21,
+      "file": "lessons-01-21.apkg",
+      "facts": 283,
+      "cards": 466
+    },
+    {
       "lesson": 22,
       "file": "lessons-01-22.apkg",
-      "facts": 286,
-      "cards": 469
+      "facts": 288,
+      "cards": 471
     },
     {
       "lesson": 23,
       "file": "lessons-01-23.apkg",
-      "facts": 300,
-      "cards": 483
+      "facts": 302,
+      "cards": 485
     },
     {
       "lesson": 24,
       "file": "lessons-01-24.apkg",
-      "facts": 302,
-      "cards": 485
+      "facts": 304,
+      "cards": 487
     }
   ],
   "optional": [
@@ -175,8 +175,8 @@
       "id": "complete",
       "title": "Complete prepared library",
       "file": "complete-library.apkg",
-      "facts": 421,
-      "cards": 658
+      "facts": 423,
+      "cards": 660
     }
   ],
   "media": [
@@ -305,6 +305,6 @@
     "migs-whole-note.png",
     "migs-whole-rest.png"
   ],
-  "preparedFacts": 421,
-  "preparedCards": 658
+  "preparedFacts": 423,
+  "preparedCards": 660
 }

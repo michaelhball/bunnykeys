@@ -160,6 +160,12 @@ study(9,'long-accompaniment','D · Sixteen-bar accompaniment',accompaniment(['C'
 2. Learn the first phrase: C–F–C–G. Then the answer: Am–F–G–C. The chord order is different from A.
 3. Read bars 9–12 (Am–F–C–G), then 13–16 (C–Am–G–C). Rehearse bars 8–9 and 12–13 as overlapping joins.
 4. Play the whole accompaniment once. On another pass, make bars 9–12 quieter, then return to the earlier level for the ending. Keep the tempo unchanged.''')
+# A complete blues form using only the chords and rhythms already taught in 9.
+blues_order=['C']*4+['F']*2+['C']*2+['G','F','C','C']
+study(9,'first-blues','E · First 12-bar blues',accompaniment(blues_order),'''1. Right hand 1–3–5 plays C4–E4–G4, F4–A4–C5 or G4–B4–D5. Left finger 5 moves to C3, F2 or G2. Leave Am out.
+2. Play the right hand alone on counts 1 and 3, holding each chord for two beats. Read C–C–C–C, then F–F–C–C, then G–F–C–C. Each chord name is one complete bar.
+3. Add the left root on the same attacks. Learn the three four-bar groups, then overlap bars 4–5 and 8–10 so the changes do not interrupt the pulse.
+4. Play all twelve bars slowly. One trip through this form is one chorus. Hold the final C through count 4; for another chorus, return to bar 1 on the next beat. This is a straight-rhythm triad version; seventh chords and shuffle come later.''')
 # 10: voicing and application; no extra theory needed beyond this lesson.
 shapes10=[]
 for name in ['C','Am','F','G']:shapes10.append(event(chords[name][0],beats=4,rf=[1,3,5]))
@@ -175,6 +181,10 @@ study(10,'rhythmic-accompaniment','D · Chords above a lighter bass',accompanime
 2. Add the left root only on 1 and 3, releasing on 2 and 4. Say “both, right, both, right”. Keep the bass quieter.
 3. The first four bars are C–Am–F–G; the answer is Am–F–G–C. Practise G→Am at the join between bars 4 and 5.
 4. Play all eight bars on acoustic piano, then try electric piano. Keep the written attacks identical; compare the sound rather than changing the rhythm.''')
+study(10,'compact-blues','E · Twelve-bar blues with compact chords',accompaniment(blues_order,compact=True,staggered=True),'''1. Keep the 12-bar order from Lesson 9: C–C–C–C | F–F–C–C | G–F–C–C. Each name is one bar, not one beat.
+2. Right hand 1–3–5 plays C4–E4–G4 for C, C4–F4–A4 for F, and B3–D4–G4 for G. Left finger 5 uses C3, F2 or G2. Move the hands without holding a stretch.
+3. Play the right-hand chord on every numbered beat, one beat long. Add a quieter left root on 1 and 3; release it on 2 and 4. Practise one C bar, then the F and G bars separately.
+4. Join bars 4–5, 6–7 and 8–10 before playing the complete chorus. Compare with Lesson 9 E: the form is unchanged, but the right-hand moves are smaller and its chord rhythm is more active. These quarter notes stay even; do not guess a shuffle rhythm yet.''')
 # 11: rhythm examples and a second melody, ending in a complete 16-bar study.
 rhythm11=[]
 for ns,ds in [([64,64,64,64],[1,1,1,1]),([64,65,64,62,60],[.5,.5,1,1,1]),([64,62,62],[1.5,.5,2]),([62,60,60],[1.5,.5,2])]:rhythm11+=melody(ns,[{60:1,62:2,64:3,65:4}[n] for n in ns],ds)

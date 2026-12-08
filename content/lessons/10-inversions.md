@@ -86,8 +86,36 @@ Learn bars 1–4, then the Am–F–G–C answer in bars 5–8. Try a quieter ba
 
 <!-- score: rhythmic-accompaniment bars=5-8 hands=both -->
 
+### E · Twelve-bar blues with compact chords
+
+Return to Lesson 9's blues form using the closer shapes from this lesson. The right hand plays **C4–E4–G4**, **C4–F4–A4** or **B3–D4–G4**, with fingers **1–3–5**. Left finger 5 moves to **C3, F2 or G2**. The chord order is unchanged:
+
+| Bars | Chords, one per bar |
+| --- | --- |
+| 1–4 | C – C – C – C |
+| 5–8 | F – F – C – C |
+| 9–12 | G – F – C – C |
+
+Use D's rhythm: right-hand chords on **1, 2, 3, 4**, with bass notes only on **1 and 3**. Each attack lasts one beat. Release the bass on 2 and 4 while the right hand continues. These are even quarter notes; shuffle rhythm comes later.
+
+<!-- score: compact-blues bars=1-2 hands=both -->
+
+1. Play one C bar with the right hand, then add the bass. Say **both, right, both, right**. Keep the left hand quieter.
+2. Try one F bar and one G bar. If keeping the quarter-note chords going is difficult, first use Lesson 9's two half-note attacks with these new shapes, then return to the written rhythm.
+3. Join the C→F and F→C changes in bars **4–7**. The right thumb stays at C4 for both chord shapes, but release and play it again with each chord: there are no ties.
+
+<!-- score: compact-blues bars=4-7 hands=both -->
+
+4. Practise **8–10** to connect C→G→F, then add the two C bars that finish the chorus. Look ahead to the bass destination before moving.
+
+<!-- score: compact-blues bars=8-12 hands=both -->
+
+5. Play the complete chorus. On a second pass, keep the same tempo and make the bass quieter. Listen for whether the right-hand attacks stay even when the bass changes.
+
+For today's **blues route**, use 5 minutes on B's chord shapes, 5 minutes on a single C bar with D's rhythm, then 15–20 minutes on E. You can substitute this for the longer pop accompaniment. Compare four bars with Lesson 9 E: the chord names and form stay the same while the voicings and rhythm change.
+
 ## Diagnose one change
 
 If a chord sounds wrong, stop and name its three notes. If the notes are right but arrive unevenly, prepare the shape with fingertips touching the keys before pressing. If the chord is late, practise the move from the previous shape without the bass, then add the bass back.
 
-Use about 5 minutes for B, 10 for A, 10 for C and 10 for D. Finish by playing the first four bars from chord names alone, then use the score to check the notes. Record which problem remains: chord spelling, hand movement, coordinated attack or rhythm.
+Use about 5 minutes for B, 10 for A, 10 for C and 10 for D, or choose the blues route above. Finish by playing the first four bars of your chosen accompaniment from chord names alone, then use the score to check the notes. Record which problem remains: chord spelling, hand movement, coordinated attack or rhythm.

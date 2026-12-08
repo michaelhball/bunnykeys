@@ -200,10 +200,14 @@ fact('g-natural-reset',12,'In G major, F4 has a natural sign. What happens to F4
 
 # Reviewed release map: lessons 7–12 now have written exercises. Keep everything
 # else prepared, but do not assign an untaught concept to an available lesson.
+fact('blues-chorus-bars',9,'In our beginner blues, how many bars make one complete chorus?','Twelve bars.',topic='blues',extra='Here, a chorus means one complete trip through the chord form, not a separate sung refrain.')
+notes[-1].update(source='https://pianowithjonny.com/piano-lessons/blues-piano-masterclass-5-levels-from-beginner-to-pro/',answerVariants=['12','12 bars','twelve','twelve bars'])
+fact('blues-triad-chords',9,'Name the three major chords in our beginner blues in C, in ascending root order from C.','C major, F major and G major.',topic='blues',extra='Lesson 9 uses triads. Seventh chords and other blues variations come later.')
+notes[-1].update(source='https://pianowithjonny.com/piano-lessons/blues-piano-masterclass-5-levels-from-beginner-to-pro/',answerVariants=['C F G','C F and G','C major F major G major','C major F major and G major'])
 reviewed={
  7: 'treble-a4 treble-b4 treble-c5 semitone whole-tone white-semitones major-pattern c-major-scale major-distinct-letters',
  8: 'triad-c-major triad-spelling-a-minor visual-chord-c-major',
- 9: 'triad-spelling-f triad-spelling-g treble-d5 bass-f2 bass-g2 bass-a2',
+ 9: 'triad-spelling-f triad-spelling-g treble-d5 bass-f2 bass-g2 bass-a2 blues-chorus-bars blues-triad-chords',
  10:'triad-bass-root-position triad-bass-first-inversion triad-bass-second-inversion root-not-bass voice-leading voicing-inversion',
  11:'phrase beam-flags eighth-note-shape quarter-eighth-ratio dot-value dotted-quarter-shape eighth-count-44',
  12:'key-signature-scope key-signature-f-line g-signature-f-octaves g-natural-reset generic-interval-count interval-perfect-5 transpose sharp flat-sign natural-sign accidental-bar key-signature-c key-signature-g visual-keysig-c visual-keysig-g'

@@ -1,6 +1,6 @@
 ## Your goal
 
-Play an eight-bar accompaniment using **C–Am–F–G**, repeated twice. Each chord lasts one bar. This is an accompaniment pattern you can later use under a melody or singing.
+Play an eight-bar accompaniment using **C–Am–F–G**, repeated twice. Each chord lasts one bar. Then use C, F and G in **E · First 12-bar blues**. You can choose the blues route after learning the shapes in A and B; you do not have to finish every pop variation first.
 
 ## Add F and G
 
@@ -101,8 +101,44 @@ Use two half-note attacks in each bar, as in A. Learn each four-bar phrase, then
 
 <!-- score: long-accompaniment bars=12-13 hands=both -->
 
+### E · First 12-bar blues
+
+Start E once you can find C, F and G and change between two shapes without losing the slow four-beat count. Begin with the right hand alone if adding the bass makes you stop.
+
+A **12-bar blues** is a repeating chord form. One complete trip through the twelve bars is called a **chorus** here; it does not mean a separate sung refrain. This study uses three major chords and ends on C:
+
+| Bars | Chords, one per bar |
+| --- | --- |
+| 1–4 | C – C – C – C |
+| 5–8 | F – F – C – C |
+| 9–12 | G – F – C – C |
+
+Use the shapes from this lesson: right hand **1–3–5** on C4–E4–G4, F4–A4–C5 or G4–B4–D5. Left little finger **5** moves to C3, F2 or G2. Move each hand as a unit rather than anchoring a finger and stretching.
+
+Play together on **1 and 3**, holding each attack for two beats. This version uses a steady half-note rhythm, not a shuffle. The simpler chords let you learn the form before seventh chords and blues-scale notes arrive.
+
+<!-- score: first-blues bars=1-4 hands=both -->
+
+1. Play the four C bars with the right hand. Count the bar number on the first beat: **1–2–3–4, 2–2–3–4, 3–2–3–4, 4–2–3–4**. This helps you avoid changing after only two C bars. Add the bass when the count stays steady.
+2. Practise F–F–C–C separately. Then join the last C bar of the opening to the first F bar: play bars **4–5**, including the full hold before the move.
+
+<!-- score: first-blues bars=4-8 hands=both -->
+
+3. Learn G–F–C–C. In this last group the first changes happen every bar. Practise **8–10** to connect C→G→F without adding an extra beat for the jumps.
+
+<!-- score: first-blues bars=8-12 hands=both -->
+
+4. Play the whole chorus. Hold the final C through beat 4. Stop there, or begin a second chorus on the next 1. Keep counting during repeated C bars.
+5. Listen to the mini-player for bars 4–8, then try that group without watching it. Check afterwards: did you give each bar its full four beats?
+
+For a **blues-focused session**, spend about 5 minutes finding the shapes in A, 5 minutes on the bass notes in B, and 15–20 minutes on E in groups and joins. C and D can wait for another session. Before moving on, try starting directly at bar 9 and completing the four-bar ending without first playing bars 1–8.
+
+There are several 12-bar variants; a G chord in the final bar is common when leading into another chorus. Keep our C ending for now. Lesson 10 E revisits this form with closer right-hand shapes. Lessons 13–16 are planned to add seventh chords, bass patterns, shuffle rhythm and short improvised answers.
+
+[Piano With Jonny: beginner blues skills](https://pianowithjonny.com/piano-lessons/blues-piano-masterclass-5-levels-from-beginner-to-pro/) gives an optional demonstration and explains beginning with C, F and G triads. Our score is an original course exercise; the more advanced examples on that page are not this lesson's targets.
+
 ## A musical comparison
 
 Play four bars of A and four bars of C at the same quarter-note tempo. C has more individual attacks, but the bars last exactly the same time. This is a change of accompaniment pattern, not necessarily a change of tempo.
 
-Allow 5 minutes for bass preparation, 10 for A, 10 for C and 10–15 for D. Split the work over sessions if needed. The G chord contains G–B–D; playing that chord alone does not require F♯. Lesson 12 will explain the G-major **key signature**, using the F♯ in Lord of the Dance.
+Allow 5 minutes for bass preparation, 10 for A, 10 for C and 10–15 for D, or choose the blues route above. Split the work over sessions if needed. The G chord contains G–B–D; playing that chord alone does not require F♯. Lesson 12 will explain the G-major **key signature**, using the F♯ in Lord of the Dance.
