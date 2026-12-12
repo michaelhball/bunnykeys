@@ -211,6 +211,10 @@ test('course, journal, drafts, checkpoints and settings survive a server restart
   assert.equal((await request('/api/settings', 'PUT', { songView: 'invalid' })).status, 400);
   assert.equal((await request('/api/state')).data.settings.songView, 'notation');
   assert.equal((await request('/api/state')).data.settings.melodyTempo, 105);
+  assert.equal((await request('/api/settings', 'PUT', { songView: 'steps', songHands: 'left' })).status, 200);
+  assert.equal((await request('/api/state')).data.settings.songView, 'steps');
+  assert.equal((await request('/api/state')).data.settings.songHands, 'left');
+  assert.equal((await request('/api/settings', 'PUT', { songHands: 'invalid' })).status, 400);
   const forbidden = await fetch(server.url + '/api/completion/1', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ completed: false }) });
   assert.equal(forbidden.status, 403);
   const foreignOrigin = await fetch(server.url + '/api/completion/1', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Migs-Local': '1', Origin: 'https://example.com' }, body: JSON.stringify({ completed: false }) });

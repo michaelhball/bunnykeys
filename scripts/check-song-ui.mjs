@@ -6,6 +6,8 @@ import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
+import {pianoStepBars} from '../public/piano-view.js';
+import {selectPassage} from '../public/performance.js';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const temp=await mkdtemp(path.join(tmpdir(),'migs-song-ui-'));
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -32,6 +34,54 @@ try {
   const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++serial;const timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout: '+method));},10000);pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params}));});
   const evaluate=async expression=>{const result=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,userGesture:true});if(result.exceptionDetails)throw Error(JSON.stringify(result.exceptionDetails));return result.result.value;};
   await send('Page.enable'); await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1800,deviceScaleFactor:1,mobile:false});
+  async function checkAllSteps(song,slug) {
+    await evaluate('document.querySelector("[data-action=song-view][data-view=steps]").click()');
+    await poll(()=>evaluate('!!document.querySelector(".piano-all-steps")'),'unrolled view');
+    if(slug==='roses-full') await evaluate('{const p=document.querySelector("#song-passage");p.value="verse-1";p.dispatchEvent(new Event("change",{bubbles:true}));}');
+    if(slug==='lord-of-the-dance') await evaluate('{const p=document.querySelector("#song-passage");p.value="full";p.dispatchEvent(new Event("change",{bubbles:true}));}');
+    const passage=await evaluate('document.querySelector("#song-passage").value');
+    const exercise=selectPassage(song.exercise,passage);
+    await evaluate('{const h=document.querySelector("#song-hands");h.value="left";h.dispatchEvent(new Event("change",{bubbles:true}));}');
+    await poll(async()=>(await(await fetch(base+'/api/state')).json()).settings.songHands==='left','saved hand selection');
+    const bars=pianoStepBars(exercise,'left'),frames=bars.flatMap(b=>b.frames);
+    assert.equal(await evaluate('document.querySelectorAll(".steps-bar").length'),bars.length);
+    assert.equal(await evaluate('document.querySelectorAll(".piano-step-frame").length'),frames.length);
+    assert.equal(await evaluate('document.querySelectorAll("[data-step-hand=right]").length'),0);
+    const rendered=await evaluate('[...document.querySelectorAll(".piano-step-frame")].map(f=>({index:Number(f.dataset.first),endIndex:Number(f.dataset.last),notes:[...f.querySelectorAll(".step-press,.step-held")].map(k=>({midi:Number(k.dataset.stepMidi),held:k.classList.contains("step-held"),finger:Number(k.dataset.stepFinger)})).sort((a,b)=>a.midi-b.midi)}))');
+    assert.deepEqual(rendered,frames.map(f=>({index:f.index,endIndex:f.endIndex,notes:f.notes.left.map(n=>({midi:n.midi,held:n.attack===false,finger:n.finger||0})).sort((a,b)=>a.midi-b.midi)})),'each static keyboard agrees with the selected hand, including ties and finger numbers');
+    await evaluate('(async()=>{window.__stepEngine=(await import("/sound.js")).SoundEngine;window.__stepStart=__stepEngine.prototype.start;window.__stepNotes=[];__stepEngine.prototype.start=function(midi,...args){__stepNotes.push(midi);return __stepStart.call(this,midi,...args)};window.__staticFirst=document.querySelector(".piano-step-frame");window.__staticLast=[...document.querySelectorAll(".piano-step-frame")].at(-1)})()');
+    const frame=frames.find(f=>f.notes.left.length);
+    await evaluate(`document.querySelector('.piano-step-frame[data-first="${frame.index}"]').click()`);
+    await poll(()=>evaluate('window.__stepNotes.length>0'),'frame audition');
+    assert.deepEqual(await evaluate('window.__stepNotes'),frame.notes.left.map(n=>n.midi),'audition plays only the selected hand');
+    assert.equal(await evaluate('Number(document.querySelector(".piano-step-frame.is-current").dataset.first)'),frame.index);
+    await evaluate('document.querySelector("[data-action=melody]").click()');
+    await poll(()=>evaluate('document.querySelector("[data-action=melody]").textContent.includes("Stop")'),'listen from frame');
+    await delay(350);
+    await evaluate('document.querySelector("[data-action=melody]").click();__stepEngine.prototype.start=__stepStart;document.querySelector(".piano-all-steps").scrollIntoView({behavior:"instant",block:"start"})');
+    assert.equal(await evaluate('__staticFirst.isConnected&&__staticLast.isConnected'),true,'playback never replaces or removes static frames');
+    assert.equal(await evaluate('document.querySelectorAll(".piano-step-frame").length'),frames.length);
+    await writeFile(path.join(temp,slug+'-all-steps.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    if(slug==='roses-full') {
+      assert.equal(bars[0].number,9);assert.equal(bars.at(-1).number,24);
+      await evaluate('{const s=document.querySelector("#steps-bar");s.value="15";s.dispatchEvent(new Event("change",{bubbles:true}));}');
+      assert.ok(await evaluate('(()=>{const r=document.querySelector("#steps-bar-15").getBoundingClientRect();return r.top>=0&&r.top<window.innerHeight-80})()'),'bar jump');
+      await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+      await evaluate('document.querySelector(".piano-all-steps").scrollIntoView({behavior:"instant",block:"start"})');
+      assert.equal(await evaluate('document.documentElement.scrollWidth<=window.innerWidth'),true,'mobile has no horizontal page overflow');
+      await writeFile(path.join(temp,slug+'-steps-mobile.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+      await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1800,deviceScaleFactor:1,mobile:false});
+    }
+    await evaluate('window.__stepsOldDocument=true');
+    await send('Page.reload');
+    await poll(()=>evaluate('!window.__stepsOldDocument&&!!document.querySelector(".piano-all-steps")&&document.querySelector("#song-hands").value==="left"'),'persisted steps view and left hand');
+    await evaluate('{const h=document.querySelector("#song-hands");h.value="both";h.dispatchEvent(new Event("change",{bubbles:true}));}');
+    await poll(async()=>(await(await fetch(base+'/api/state')).json()).settings.songHands==='both','restore both hands');
+    assert.ok(await evaluate('!!document.querySelector("[data-step-hand=right]")&&!!document.querySelector("[data-step-hand=left]")'));
+    await evaluate('document.querySelector("[data-action=song-view][data-view=notes]").click()');
+    await poll(()=>evaluate('!!document.querySelector(".player-keyboards")'),'existing piano view remains available');
+    assert.equal(await evaluate('document.querySelector(".piano-all-steps")'),null);
+  }
   for (const slug of ['amazing-grace','lord-of-the-dance','fur-elise','dont-stop-believin']) {
     const song=(await (await fetch(base+'/api/songs/'+slug)).json());
     const expectedTitle=song.title;
@@ -98,7 +148,8 @@ try {
         assert.ok(await evaluate('document.querySelectorAll("[data-hand=right] .sounding").length')>0);
       }
     }
-    console.log(slug+': browser checks passed');
+    await checkAllSteps(song,slug);
+    console.log(slug+': browser checks passed, including unrolled keyboards');
   }
   await evaluate('{const t=document.querySelector("#melody-tempo");t.value=90;t.dispatchEvent(new Event("change",{bubbles:true}));}');
   await poll(async()=>(await(await fetch(base+'/api/state')).json()).settings.songTempos?.['dont-stop-believin']===90,'save song tempo');
@@ -157,6 +208,7 @@ try {
     await evaluate('document.querySelector("[data-action=song-tempo-reset]").click()');
     await poll(()=>evaluate('document.querySelector("#melody-tempo").value==='+JSON.stringify(String(roses.tempo.bpm))),'local reference tempo reset');
     console.log(slug+': notation, audio, markers, every keyboard step, fingerings, passages and tempo passed');
+    await checkAllSteps(roses,slug);
   } else {
     assert.equal(await evaluate('document.querySelector("#melody-tempo")'),null,'source-only song has no misleading playback control');
     assert.ok(await evaluate('!!document.querySelector("a[href$=\\"outkast_roses_piano_solo.pdf\\"]")'));
