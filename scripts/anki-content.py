@@ -61,8 +61,8 @@ add('independent-rest',5,'If the left-hand staff shows a rest while the right ha
 # Lesson 6: F and G, steps/skips and broken triad.
 for name,ly,loc in [('F4',"f'",'the bottom space'),('G4',"g'",'the second line from the bottom')]:position(name,ly,'treble',loc,6)
 diagram('step',"c'4 d'4");diagram('skip',"c'4 e'4");diagram('broken-c',"c'4 e'4 g'4")
-add('step-shape',6,'Does this move by step or by skip?'+img('step'),'By step: from a line to the neighbouring space.','Picture a step from middle C up to D.',img('step'),topic='intervals')
-add('skip-shape',6,'Does this move by step or by skip?'+img('skip'),'By skip: C to E passes over D.','Picture the skip from middle C up to E.',img('skip'),topic='intervals')
+add('step-shape',6,'Does this move by step or by skip?'+img('step'),'By step: from a line to the neighbouring space.','On the treble staff, picture a step from middle C (C4) up to D4.',img('step'),topic='intervals')
+add('skip-shape',6,'Does this move by step or by skip?'+img('skip'),'By skip: C to E passes over D.','On the treble staff, picture the skip from middle C (C4) up to E4.',img('skip'),topic='intervals')
 add('c-major-broken',6,'Which three notes make the broken C-major chord in Lesson 6?','C, E and G.','Which chord is outlined by C–E–G?', 'C major.',topic='chords',reference='40')
 add('broken-chord',6,'What makes a chord “broken”?','Its notes are played one after another instead of all together.',extra=img('broken-c'),topic='chords',reference='40')
 # Optional song pack: concepts already explained alongside Für Elise.
