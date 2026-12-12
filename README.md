@@ -84,6 +84,10 @@ Local arrangements live in ignored `data/songs/`. Its `index.json` has the same 
 
 For complex rhythms and ornaments, supply `notation.right` and `notation.left` arrays of LilyPond bars instead of `notes`, with independent `expectedPitches` and `fingerings` arrays for each hand. Chord attacks are ordered from low to high; tied continuations are omitted. This mode checks the attack pitches, finger collisions, total length and explicit bar boundaries. Use only trusted notation inputs: LilyPond is a programming language. Grace-note playback follows LilyPond's MIDI timing; `score_timing.py` links those attacks to the small printed heads and moves tied-note markers without retriggering audio. Passages that start with a grace note should include the preceding beat as a lead-in. Check the rendered PDF against the source and inspect ambiguous notes against audio.
 
+Optional `expectedNotes` checks explicit notation against reviewed `hand`, `midi`, `start` and `beats` values as well. Passage ranges use `from` and `to` bar numbers. `breakAtMarks: true` starts each named section on a new system. For swung subdivisions, set `swing: {"unit":16,"ratio":[2,1]}` (or unit 8): `performance_timing.py` changes playback and exported MIDI together, while preserving the printed notes and moving-dot links. The ratio is a practice approximation; it does not simulate expressive timing.
+
+`piano_fingering.suggest_fingerings(events, fixed)` provides provisional finger choices for reusable transcription workflows, preserving held fingers and ordering chord fingers. Review difficult passages and label suggestions explicitly. `additionalDownloads` can name original PDFs already copied into the private song folder; `metadata.downloadLabels` gives each download a distinct label.
+
 Keep private inputs and outputs in `data/`; the reusable builder is committed. For isolated Chrome verification with local arrangements, run `MIGS_QA_SONGS="$PWD/data/songs" node scripts/check-song-ui.mjs`; it copies only song content into throwaway test data, never your progress or recordings. Run the score-timing regression tests with `uv run --locked python -m unittest discover -s test -p 'test_*.py'`.
 
 ## Validation
@@ -93,7 +97,7 @@ npm run check
 npm test
 ```
 
-`node scripts/check-song-ui.mjs` checks the four playable songs and the Roses source page in headless Chrome, including saved fingering, score playback dots, hand-filtered stepping, per-song tempo persistence/reset and isolation from lessons. It uses a temporary server and profile and leaves screenshots in the printed temporary directory. It requires Node 22+ and Chrome; set `MIGS_CHROME` if Chrome is installed elsewhere.
+`node scripts/check-song-ui.mjs` checks the four public playable songs and the Roses source page in headless Chrome, including saved fingering, score playback dots, hand-filtered stepping, per-song tempo persistence/reset and isolation from lessons. With `MIGS_QA_SONGS`, it also checks both local Roses arrangements when present, including every keyboard step and passage. It uses a temporary server and profile and leaves screenshots in the printed temporary directory. It requires Node 22+ and Chrome; set `MIGS_CHROME` if Chrome is installed elsewhere.
 
 `node scripts/check-flashcard-ui.mjs` verifies the native reviewer, category settings, timing, typed/on-screen/MIDI answers and mobile layout in an isolated Chrome session. `node scripts/check-lesson-ui.mjs` checks all 35 selectable exercises in Lessons 5–12.
 

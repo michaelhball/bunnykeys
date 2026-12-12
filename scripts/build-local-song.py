@@ -11,10 +11,14 @@ order (chords low to high, tied continuations omitted). These independently
 check the engraved MIDI. Inline fingering in the notation is optional.
 mode is major (default) or minor. LilyPond notation inputs must be trusted.
 All generated content stays under ignored data/songs/ by default.
+Optional swing {unit:16,ratio:[2,1]} changes playback and exported MIDI while
+preserving written notation. expectedNotes can independently check exact MIDI
+onsets/durations before swing; each item has hand, midi, start and beats.
 """
 import argparse
 from collections import Counter
 import json
+import math
 from pathlib import Path
 import re
 import shutil
@@ -22,6 +26,7 @@ import subprocess
 import sys
 import tempfile
 from score_output import FINGERING_LAYOUT, write_score_pages, plain_pdf
+from performance_timing import swing_performance, write_performance_midi
 
 ROOT = Path(__file__).resolve().parent.parent
 DURATIONS = {4: '1', 3: '2.', 2: '2', 1.5: '4.', 1: '4', .75: '8.', .5: '8', .375: '16.', .25: '16', .125: '32'}
@@ -112,6 +117,9 @@ def main():
     folder = a.directory / slug; folder.mkdir(parents=True, exist_ok=True)
     explicit = 'notation' in spec
     total = len(spec['notation']['right']) * spec['meter'][0] if explicit else max(n['start'] + n['beats'] for n in spec['notes'])
+    last_bar = math.ceil((total - spec['pickup']) / spec['meter'][0])
+    for passage in spec['passages']:
+        assert 0 <= passage['from'] <= passage['to'] <= last_bar, 'Invalid passage bar range; use from/to'
     source = folder / (slug + '.ly')
     lines = ['\\version "2.26.0"', '\\header { title = ' + quoted(meta['title']) + ' subtitle = ' + quoted(spec.get('subtitle', 'Beginner arrangement')) + ' composer = ' + quoted(meta.get('artist', '')) + ' tagline = ##f }',
              '#(set-global-staff-size 18)', '\\paper { top-margin = 10\\mm bottom-margin = 10\\mm ragged-last-bottom = ##t }', FINGERING_LAYOUT, '\\score { \\new PianoStaff <<']
@@ -119,12 +127,17 @@ def main():
         lines.append('\\new Staff = "' + staff + '" { \\clef ' + clef + ' \\key ' + spec['key'] + ' \\' + spec.get('mode','major') + ' \\numericTimeSignature \\time ' + '/'.join(map(str,spec['meter'])) + ' \\tempo 4 = ' + str(spec.get('tempo',60)))
         if spec['pickup']: lines.append('\\partial ' + DURATIONS[spec['pickup']])
         if explicit:
+            section_start = 1
             for bar, music in enumerate(spec['notation'][hand], 1):
                 mark = spec.get('marks', {}).get(str(bar)) if hand == 'right' else None
                 prefix = '\\mark \\markup ' + quoted(mark) + ' ' if mark else ''
+                if mark and spec.get('breakAtMarks'):
+                    section_start = bar
+                    if bar > 1:
+                        prefix = '\\break ' + prefix
                 # A second break on the bass staff falls after a treble grace
                 # pickup and can strand the ornament on an empty system.
-                ending = ' \\break' if hand == 'right' and bar % spec.get('barsPerLine', 4) == 0 else ''
+                ending = ' \\break' if hand == 'right' and (bar-section_start+1) % spec.get('barsPerLine', 4) == 0 else ''
                 lines.append(prefix + music + f' | \\barNumberCheck #{bar+1}' + ending)
         else:
             lines += staff_lines(spec, hand, total)
@@ -168,14 +181,24 @@ def main():
             time += e['beats']
         if explicit:
             assert all(attack_index[h] == len(spec['expectedPitches'][h]) for h in attack_index), 'Missing MIDI attacks'
+            if 'expectedNotes' in spec:
+                assert actual == Counter((n['hand'], n['start'], n['midi'], n['beats']) for n in spec['expectedNotes']), 'Engraved rhythm differs from reviewed input'
         else:
             assert actual == Counter((n['hand'],n['start'],n['midi'],n['beats']) for n in spec['notes']), 'Engraved MIDI differs from reviewed input'
         assert abs(time - total) < 1e-6, (time, total)
         data['passages'] = spec['passages']; data['fingeringNote'] = spec['fingeringNote']
         performance.write_text(json.dumps(data,separators=(',',':'))+'\n')
         run(sys.executable, 'scripts/link-score.py', str(work/'capture-events.tsv'), str(work/'score'), '--performance', str(performance), '--output', str(folder/f'{slug}-score-map.json'), '--timed')
+        if spec.get('swing'):
+            data = swing_performance(json.loads(performance.read_text()), **spec['swing'])
+            performance.write_text(json.dumps(data, separators=(',', ':'))+'\n')
+            write_performance_midi(data, folder/f'{slug}.midi', spec.get('tempo', 60))
     for key, text in [('notes',spec['notesText']),('practice',spec['practice'])]: (folder/f'{slug}-{key}.md').write_text(text+'\n')
     meta.update(notesFile=f'{slug}-notes.md', practiceFile=f'{slug}-practice.md', exerciseFile=f'{slug}-performance.json', scoreMapFile=f'{slug}-score-map.json', notationFiles=[f'{slug}-page-{i+1}.svg' for i in range(len(pages))], fingeredNotationFiles=[f'{slug}-fingering-page-{i+1}.svg' for i in range(len(pages))], scoreViewBoxes=viewboxes, downloadFiles=[f'{slug}.pdf',f'{slug}.midi'])
+    for filename in spec.get('additionalDownloads', []):
+        assert re.fullmatch(r'[a-z0-9-]+\.pdf', filename) and (folder/filename).is_file(), 'Missing or invalid additional PDF'
+        if filename not in meta['downloadFiles']:
+            meta['downloadFiles'].append(filename)
     index = a.directory/'index.json'
     catalogue = json.loads(index.read_text()) if index.exists() else {'songs':[]}
     catalogue['songs'] = [s for s in catalogue['songs'] if s['id'] != slug] + [meta]
