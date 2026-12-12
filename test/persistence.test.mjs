@@ -225,4 +225,8 @@ test('lesson rendering keeps links useful and escapes unsafe markup', () => {
   assert.match(rendered, /&lt;script&gt;/);
   assert.match(rendered, /rel="noopener noreferrer"/);
   assert.match(rendered, /href="https:\/\/example.com\/lesson"/);
+  const internal = markdown('[Intro](#song/example) · [Lesson](#lesson/24)');
+  assert.match(internal, /href="#song\/example"/);
+  assert.match(internal, /href="#lesson\/24"/);
+  assert.doesNotMatch(internal, /target=/);
 });

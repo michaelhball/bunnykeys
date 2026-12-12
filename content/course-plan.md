@@ -21,9 +21,22 @@ Each lesson contains:
 | 1–6 | Keyboard notes, rhythm, treble and bass clefs, hand coordination, and an eight-measure piece |
 | 7–12 | Scales, intervals, chords, a first 12-bar blues in Lesson 9, inversions, phrasing, playing by ear, key signatures, and transposing |
 | 13–19 | Seventh chords, 12-bar blues, swing, improvisation, jazz progressions, and lead sheets |
-| 20–24 | Classical reading, pop accompaniment, backing tracks, synthesizers, and repertoire review |
+| 20–24 | Classical reading, pop accompaniment, backing tracks, synthesizers, and a Roses repertoire project |
 
 The complete lesson list is in `content/course.json`. Lessons 1–12 are written; Lessons 13–24 are planned. New lessons will use the learner's practice notes and check-ins to set the difficulty.
+
+## Lesson 24: Roses repertoire project (planned)
+
+Use the learner-supplied full piano arrangement after seventh chords (17), accompaniment (21) and offbeat playing (22). This is a staged repertoire lesson across several sessions, not an expectation that the whole arrangement will be mastered immediately. The full song remains available in Songs independently of lesson progress.
+
+- **Preparation:** review E minor's F-sharp key signature, the local D-sharp leading note, chord inversions and ties across beats. Introduce ninths/add9 voicings where needed rather than assuming them from seventh-chord lessons.
+- **Study A — verse accompaniment:** learn the bass pattern alone, prepare the right-hand chord shapes, then add the written syncopated attacks. Provide separate playable examples for each step and an original simplified version before the supplied arrangement.
+- **Study B — chorus:** connect two-bar groups with overlapping joins. Keep bass and melody audible separately, then combine them at a comfortable tempo. Include short listening-and-imitation questions.
+- **Study C — swung sixteenths:** compare even and long–short subdivisions with the same original rhythm. Explain that this score swings sixteenths while eighth-note boundaries remain even; do not confuse it with Lesson 15's swung eighths.
+- **Study D — intro:** isolate register jumps, chromatic runs and hand repositioning in one- and two-bar mini-players. Begin hands separately. Treat the full-speed intro as an optional longer-term extension if it is still too demanding.
+- **Application and checkpoint:** join a verse, chorus and ending; record a comfortable section, identify one timing or fingering issue, and retest it next session. Retain the repertoire review's short accompaniment and improvisation checks.
+
+Every example needs adjacent notation, Listen/Stop, tempo control and explicit practice variations. Use the private PDF arrangement for the lesson's source excerpts and retain the earlier intro version for comparison. Add theory cards only when the corresponding lesson content is written and introduced.
 
 ## Early blues route
 

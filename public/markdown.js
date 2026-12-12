@@ -3,6 +3,7 @@ export function escapeHtml(text) {
 }
 function inline(text) {
   return escapeHtml(text)
+    .replace(/\[([^\]]+)\]\((#[a-z0-9][a-z0-9/-]*)\)/g, '<a href="$2">$1</a>')
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1 ↗</a>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/`([^`]+)`/g, '<code>$1</code>');
