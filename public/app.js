@@ -1,5 +1,6 @@
 import { FlashcardReview } from './flashcards.js';
 import { MidiMonitor } from './midi-monitor.js';
+import { MidiLesson } from './midi-lesson.js';
 import { lessonGuide, lessonBody, scoreReferences, lessonAudioEvents, listeningExercises } from './lesson-guide.js';
 import { PracticeRecorder } from './recording.js';
 import { pianoNavigation, pianoPosition } from './piano-view.js';
@@ -10,7 +11,7 @@ import { musicPlayer, handNotes, notation, lessonStudies } from './music.js';
 import { performancePlayer, selectPassage, lyricIndexAt, referenceTempo, songTempo, tempoReference } from './performance.js';
 
 const $ = selector => document.querySelector(selector);
-let course, state, currentLesson, currentSong, currentExercise, recorder, flashcardReview, midiMonitor, routeVersion = 0;
+let course, state, currentLesson, currentSong, currentExercise, recorder, flashcardReview, midiMonitor, midiLesson, routeVersion = 0;
 const sound = new SoundEngine();
 let metronome = null, beat = 0;
 let melodyTempo = 60, tempoWrites = Promise.resolve();
@@ -145,7 +146,7 @@ async function showLesson(id, today) {
     <article class="card lesson-body" id="lesson-steps">${lessonBody(item, course.lessons, lessonFingering(item.id), melodyTempo)}</article>
     </div>
     <aside class="lesson-aside">${toolsCard()}${checkpoints(item)}${flashcardLessonCard(item)}${lessonNavigation(item)}<section class="card checkin-card"><h2>Record your session</h2><p>Record what improved, where you hesitated, and what you want to practise next.</p><button class="button outline full" data-action="log" data-id="${item.id}">Write a practice note</button>${!isActive ? `<button class="text-button dark" data-action="set-active" data-id="${item.id}">Make this my current lesson</button>` : ''}</section></aside></div>`;
-  updateTimer(); installPianoNavigation();
+  updateTimer(); installPianoNavigation(); installMidiLesson();
 }
 function showCourse() {
   currentLesson = null;
@@ -201,6 +202,7 @@ function renderSongView() {
   if ($('#song-loop')) $('#song-loop').checked = repeatPassage;
 }
 function stopSounds() {
+  midiLesson?.finish(false,'Playback or exercise changed.');
   audioGeneration++;
   clearInterval(metronome); metronome = null; beat = 0;
   melodyPlayer.stop();
@@ -211,9 +213,13 @@ function stopSounds() {
   if ($('[data-action="melody"]')) $('[data-action="melody"]').textContent = '▷ Listen';
 }
 async function route() {
+  const version=++routeVersion;
+  if(midiLesson && !(await midiLesson.leave())) {history.replaceState(null,'',`#lesson/${currentLesson.id}`);toast('Save or download the pending MIDI take before leaving.',true);return;}
+  if(version!==routeVersion)return;
+  midiLesson?.destroy();midiLesson=null;
   flashcardReview?.destroy(); flashcardReview=null;
   midiMonitor?.destroy(); midiMonitor=null;
-  routeVersion++; stopSounds(); currentSong = null; currentExercise = null; currentStep=0;
+  stopSounds(); currentSong = null; currentExercise = null; currentStep=0;
   const hash = location.hash.slice(1) || 'today';
   const section = hash.startsWith('song/') ? 'songs' : ['course', 'journal', 'songs', 'resources', 'flashcards', 'midi'].includes(hash) ? hash : 'today';
   document.querySelectorAll('[data-nav]').forEach(a => { a.classList.toggle('active', a.dataset.nav === section); if (a.dataset.nav === section) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
@@ -230,13 +236,22 @@ async function route() {
   } catch (error) { main.innerHTML = `<section class="card empty-state"><h1>Couldn’t open this page.</h1><p>${esc(error.message)}</p><a class="button primary" href="#today">Return to today’s practice</a></section>`; }
 }
 
+function installMidiLesson() {
+  const connected=!!midiLesson?.monitor.input.access;
+  midiLesson?.destroy();
+  let root=$('#lesson-midi');
+  if(!root){root=document.createElement('details');root.id='lesson-midi';root.className='midi-checker';$('#lesson-player-start').append(root);}
+  const study=lessonStudies(currentLesson).find(s=>s.exercise===currentExercise);
+  midiLesson=new MidiLesson(root,{lesson:currentLesson,study,tempo:melodyTempo,settings:state.settings.midiMonitor,saveSettings:saveMidiSettings,stopPlayback:stopSounds});
+  if(connected)midiLesson.monitor.input.connect(state.settings.midiMonitor?.deviceId).catch(error=>toast(error.message,true));
+}
 async function saveMidiSettings(settings) {
   const result=await api('settings','PUT',{midiMonitor:settings});
   state.settings.midiMonitor=result.settings.midiMonitor;
 }
 function showMidi() {
   currentLesson=null;
-  main.innerHTML=`${intro('MIDI INPUT','MIDI keyboard','See the notes you play, including chords and sustain.')}<section class="card" id="midi-monitor"></section><section class="card"><h2>Practise with MIDI</h2><p><a href="#flashcards">Flashcards and free study</a>: play the note shown on the staff. Staff questions check the octave too.</p><p>To save a take, open <strong>Record practice</strong> below, connect MIDI, select the input, then Record. Saved MIDI can be replayed with the site’s sounds or downloaded.</p><p class="fine">MIDI carries note and pedal messages, not your keyboard’s audio. Computer sound is optional; leave it off to use your keyboard’s own speakers.</p></section>`;
+  main.innerHTML=`${intro('MIDI INPUT','MIDI keyboard','See the notes you play, including chords and sustain.')}<section class="card" id="midi-monitor"></section><section class="card"><h2>Practise with MIDI</h2><p><a href="#flashcards">Flashcards and free study</a>: play the note shown on the staff. Staff questions check the octave too.</p><p><a href="#today">Lessons</a>: open <strong>Check my notes · MIDI</strong> below the exercise. Practise pitches, or make a timed take with optional rhythm and expression targets.</p><p>To save a take, open <strong>Record practice</strong> below, connect MIDI, select the input, then Record. Saved MIDI can be replayed with the site’s sounds or downloaded.</p><p class="fine">MIDI carries note and pedal messages, not your keyboard’s audio. Computer sound is optional; leave it off to use your keyboard’s own speakers.</p></section>`;
   midiMonitor=new MidiMonitor($('#midi-monitor'),{settings:state.settings.midiMonitor,saveSettings:saveMidiSettings});
 }
 async function audioReady() { await sound.ready(state.settings.soundPreset || 'piano'); }
@@ -291,7 +306,7 @@ function previewPiano() {
   updatePianoPosition();
   if (!document.querySelector('.player-keyboards') || !currentExercise?.events[currentStep]) return;
   const event=currentExercise.events[currentStep];
-  document.querySelectorAll('.piano-key').forEach(key=>{key.classList.remove('sounding');key.querySelector('.key-finger').textContent='';});
+  document.querySelectorAll('.piano-key[data-note]').forEach(key=>{key.classList.remove('sounding');key.querySelector('.key-finger').textContent='';});
   for (const hand of ['right','left']) for (const note of handNotes(event,hand)) {
     if (currentExercise.timeline && playingHand!=='both' && playingHand!==hand) continue;
     const key=document.querySelector(`[data-hand="${hand}"] [data-note="${note.midi}"]`);
@@ -429,6 +444,8 @@ async function copyCheckin(id) {
 
 async function selectLessonStudy(studyId) {
   const lessonId=currentLesson.id, version=routeVersion;
+  if(midiLesson && !(await midiLesson.leave())) {toast('Save or download the pending MIDI take before changing exercise.',true);return;}
+  if(version!==routeVersion||currentLesson?.id!==lessonId)return;
   const study=lessonStudies(currentLesson).find(s=>s.id===studyId);
   if (!study) return;
   stopSounds();currentStep=0;currentExercise=study.exercise;
@@ -439,7 +456,7 @@ async function selectLessonStudy(studyId) {
   }
   const view=$('[data-action="lesson-view"][aria-pressed="true"]')?.dataset.view || 'notation';
   if($('#study-instructions'))$('#study-instructions').innerHTML=markdown(study.instructions);
-  $('#lesson-player').innerHTML=musicPlayer(currentExercise,melodyTempo,view,state.settings.soundPreset,lessonFingering(lessonId));installPianoNavigation();
+  $('#lesson-player').innerHTML=musicPlayer(currentExercise,melodyTempo,view,state.settings.soundPreset,lessonFingering(lessonId));installPianoNavigation();installMidiLesson();
   try {const result=await api('settings','PUT',{lessonStudy:{lessonId,studyId:study.id}});state.settings.lessonStudies=result.settings.lessonStudies;}
   catch(error) {toast('Exercise changed, but the selection could not be saved: '+error.message,true);}
   finally {if(picker&&version===routeVersion)picker.querySelectorAll('button').forEach(button=>{button.disabled=false;});}

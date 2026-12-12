@@ -1,3 +1,4 @@
+import { midiPracticeService } from './midi-practice.mjs';
 import { freeStudyService } from './free-study.mjs';
 import { flashcardService } from './flashcards.mjs';
 import { ankiRoute } from './anki.mjs';
@@ -18,6 +19,7 @@ let writing = Promise.resolve();
 async function jsonFile(file) { return JSON.parse(await readFile(file, 'utf8')); }
 async function course() { return jsonFile(path.join(ROOT, 'content', 'course.json')); }
 const flashcards=flashcardService({directory:DATA,notes:await jsonFile(path.join(ROOT,'content/anki/notes.json')),answers:await jsonFile(path.join(ROOT,'content/anki/answers.json')),progress:state});
+const midiPractice=midiPracticeService({directory:DATA,course});
 const freeStudy=freeStudyService({directory:DATA,notes:await jsonFile(path.join(ROOT,'content/anki/notes.json')),progress:state});
 const {catalogue: songs, content: songContent, filePath: songFile} = songLibrary(ROOT, DATA);
 async function state() {
@@ -40,12 +42,12 @@ async function update(change) {
   return job;
 }
 function fail(status, message) { const error = new Error(message); error.status = status; throw error; }
-async function body(req) {
+async function body(req, limit=32768) {
   if (!req.headers['content-type']?.startsWith('application/json')) fail(415, 'Please send JSON.');
   let text = '';
   for await (const chunk of req) {
     text += chunk;
-    if (Buffer.byteLength(text) > 32768) fail(413, 'This entry is too long.');
+    if (Buffer.byteLength(text) > limit) fail(413, 'This entry is too long.');
   }
   try { const data = JSON.parse(text); if (!data || Array.isArray(data) || typeof data !== 'object') throw Error(); return data; }
   catch { fail(400, 'Could not read this entry.'); }
@@ -83,6 +85,7 @@ const server = http.createServer(async (req, res) => {
       if (req.headers.origin && ![`http://127.0.0.1:${port}`, `http://localhost:${port}`].includes(req.headers.origin)) fail(403, 'This request must come from the local app.');
     }
     if (await recordingRoute({req,res,url,dataDirectory:DATA,state,update,fail,reply})) return;
+    if (await midiPractice.route({req,url,body,reply,fail})) return;
     if (await freeStudy.route({req,url,body,reply})) return;
     if (await flashcards.route({req,url,body,reply})) return;
     if (await ankiRoute({req,res,url,state,reply,fail})) return;
@@ -112,7 +115,7 @@ const server = http.createServer(async (req, res) => {
       const manifest = await course();
       const lessons = await Promise.all(manifest.lessons.filter(x => x.file).map(async x => ({ ...x, markdown: await readFile(path.join(ROOT, 'content', 'lessons', x.file), 'utf8') })));
       const songLibrary = await Promise.all((await songs()).songs.map(async item => ({ ...await songContent(item), scores: await Promise.all([...item.notationFiles, ...(item.fingeredNotationFiles || [])].map(async file => ({ file, svg: await readFile(songFile(item, file), 'utf8') }))) })));
-      return reply(200, { exportedAt: new Date().toISOString(), course: manifest, lessons, songs: songLibrary, progress: await state(), flashcards: await flashcards.snapshot(), freeStudy: await freeStudy.snapshot() }, { 'Content-Disposition': 'attachment; filename="migs-keys-backup.json"' });
+      return reply(200, { exportedAt: new Date().toISOString(), course: manifest, lessons, songs: songLibrary, progress: await state(), flashcards: await flashcards.snapshot(), freeStudy: await freeStudy.snapshot(), midiPractice: await midiPractice.snapshot() }, { 'Content-Disposition': 'attachment; filename="migs-keys-backup.json"' });
     }
     if (req.method === 'PUT' && url.pathname === '/api/active') {
       const data = await body(req); const item = await lesson(data.lessonId, true);
@@ -198,6 +201,8 @@ const server = http.createServer(async (req, res) => {
     staticFiles['/piano-view.js'] = ['piano-view.js', 'text/javascript'];
     staticFiles['/midi.js'] = ['midi.js', 'text/javascript'];
     staticFiles['/midi-input.js'] = ['midi-input.js', 'text/javascript'];
+    staticFiles['/midi-assessment.js'] = ['midi-assessment.js', 'text/javascript'];
+    staticFiles['/midi-lesson.js'] = ['midi-lesson.js', 'text/javascript'];
     staticFiles['/midi-monitor.js'] = ['midi-monitor.js', 'text/javascript'];
     staticFiles['/sound.js'] = ['sound.js', 'text/javascript'];
     staticFiles['/performance.js'] = ['performance.js', 'text/javascript'];

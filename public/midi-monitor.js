@@ -49,7 +49,8 @@ export class MidiMonitor {
     if(!enabled)return;
     try {
       await this.sound.ready(this.settings.preset);
-      if(this.disposed||version!==this.soundVersion)return;
+      if(this.disposed)return;
+      if(version!==this.soundVersion){this.sound.preset=this.settings.preset;return;}
       this.audible=true;this.find('sound-status').textContent='Computer sound on. Use headphones connected to your computer.';
     } catch(error) {
       if(this.disposed||version!==this.soundVersion)return;
@@ -73,7 +74,7 @@ export class MidiMonitor {
       if(this.audible)this.voices.set(message.key,this.sound.start(message.midi,{velocity:message.velocity/127}));
     }
     for(const [key,release] of this.voices)if(!this.keys.notes.has(key)){release();this.voices.delete(key);}
-    this.paint();this.onMessage(message,this.keys);
+    this.paint();this.onMessage(message,this.keys,data);
   }
   paint() {
     let first=21,last=108;

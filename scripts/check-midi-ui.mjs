@@ -73,10 +73,60 @@ try {
   await poll(()=>evaluate('document.querySelector("[data-midi=device]").value==="a"'),'reconnect');
   await evaluate('emitMidi([144,60,90]);emitMidi([144,64,70]);emitMidi([144,67,80])');
   const shot=await send('Page.captureScreenshot',{format:'png'});await writeFile(path.join(temp,'live-midi.png'),Buffer.from(shot.data,'base64'));
+
+  // Lesson wait mode: wrong octaves do not advance, correct notes save once.
+  await evaluate('location.hash="#lesson/1"');await poll(()=>evaluate('!!document.querySelector("#lesson-midi")'),'lesson checker');
+  await evaluate('document.querySelector("#lesson-midi").open=true;document.querySelector("#lesson-midi [data-midi=connect]").click()');
+  await poll(()=>evaluate('document.querySelector("#lesson-midi [data-midi=device]").value==="a"'),'lesson input');
+  await evaluate('document.querySelector("[data-practice=start]").click();emitMidi([144,72,80]);emitMidi([128,72,0])');
+  assert.match(await evaluate('document.querySelector("[data-practice=feedback]").textContent'),/not in this note group/);
+  assert.equal(await evaluate('document.querySelectorAll(".midi-current").length'),1,'target dot follows wait-mode note');
+  const lesson=await request('lessons/1');
+  await evaluate(`{for(const e of ${JSON.stringify(lesson.exercise.events)})for(const n of e.right){emitMidi([144,n.midi,80]);emitMidi([128,n.midi,0]);}}`);
+  await poll(async()=>(await request('midi-practice')).sessions.length===1,'wait take saved');
+  let take=(await request('midi-practice')).sessions[0];assert.equal(take.report.complete,true);assert.equal(take.report.mistakes,1);
+  assert.equal((await request('state')).completed.length,0,'practice does not complete lessons');
+  await poll(()=>evaluate('!document.querySelector("[data-practice=start]").disabled'),'ready after save');
+  // Timed take uses a real four-beat count-in, with optional grading enabled.
+  await evaluate(`{
+    const mode=document.querySelector('[data-practice=mode]');mode.value='timed';mode.dispatchEvent(new Event('change',{bubbles:true}));
+    document.querySelector('[data-practice=tempo]').value='180';document.querySelector('[data-practice=click]').checked=false;
+    document.querySelector('[data-practice=rhythm]').checked=true;document.querySelector('[data-practice=dynamics]').value='even';document.querySelector('[data-practice=articulation]').value='connected';
+    document.querySelector('[data-practice=start]').click();
+    let beat=0;for(const e of ${JSON.stringify(lesson.exercise.events)}){for(const n of e.right){setTimeout(()=>emitMidi([144,n.midi,80]),(4+beat)*1000/3);setTimeout(()=>emitMidi([128,n.midi,0]),(4+beat+e.beats*.95)*1000/3);}beat+=e.beats;}
+  }`);
+  await poll(async()=>(await request('midi-practice')).sessions.length===2,'timed take saved');
+  take=(await request('midi-practice')).sessions[0];assert.equal(take.report.pitchScore,100);assert.equal(take.report.rhythm.score,100);assert.equal(take.report.expression.dynamics.score,100);assert.equal(take.report.expression.articulation.score,100);
+  const exportData=await request('export');assert.equal(exportData.midiPractice.sessions.length,2);assert.ok(exportData.midiPractice.sessions[0].events.length);
+  // Changing exercises preserves permission, follows the new hand and stops old takes.
+  await evaluate('location.hash="#lesson/5"');await poll(()=>evaluate('!!document.querySelector("[data-action=lesson-study]")'),'multi-exercise lesson');
+  await evaluate('document.querySelector("#lesson-midi").open=true;document.querySelector("#lesson-midi [data-midi=connect]").click()');
+  await poll(()=>evaluate('document.querySelector("#lesson-midi [data-midi=device]").value==="a"'),'connect exercise A');
+  await evaluate('document.querySelectorAll("[data-action=lesson-study]")[1].click()');
+  await poll(()=>evaluate('document.querySelector("#lesson-midi [data-midi=device]").value==="a"'),'connection retained on exercise switch');
+  await evaluate('document.querySelector("[data-practice=hand]").value="left";document.querySelector("[data-practice=start]").click()');
+  assert.equal(await evaluate('document.querySelectorAll(".midi-target .treble-clef").length'),0);
+  assert.ok(await evaluate('document.querySelectorAll(".midi-target .bass-clef").length'));
+  await evaluate('emitMidi([144,48,75]);midiA.state="disconnected";access.dispatchEvent(new Event("statechange"))');
+  await poll(async()=>(await request('midi-practice')).sessions.length===3,'disconnect saves partial take');
+  assert.equal((await request('midi-practice')).sessions[0].finished,false);
+  await evaluate('midiA.state="connected";access.dispatchEvent(new Event("statechange"))');
+  await poll(()=>evaluate('document.querySelector("#lesson-midi [data-midi=device]").value==="a"'),'input reconnects');
+  await evaluate('document.querySelector("#lesson-midi").scrollIntoView({behavior:"instant"})');
+  const lessonShot=await send('Page.captureScreenshot',{format:'png'});await writeFile(path.join(temp,'lesson-midi.png'),Buffer.from(lessonShot.data,'base64'));
+
+  // An offline save keeps the take and stops navigation until retry/download.
+  await evaluate(`window.realFetch=window.fetch;window.fetch=(url,options)=>url==='/api/midi-practice'&&options?.method==='POST'?Promise.reject(Error('Simulated offline')):window.realFetch(url,options);document.querySelector('[data-practice=start]').click();emitMidi([144,48,80]);emitMidi([128,48,0]);document.querySelector('[data-practice=stop]').click()`);
+  await poll(()=>evaluate('!document.querySelector("[data-practice=retry]").hidden'),'failed save offers retry');
+  await evaluate('location.hash="#course"');await poll(()=>evaluate('location.hash==="#lesson/5"'),'pending take retained on navigation');
+  await evaluate('window.fetch=window.realFetch;document.querySelector("[data-practice=retry]").click()');
+  await poll(async()=>(await request('midi-practice')).sessions.length===4,'retry saves once');
+  await poll(()=>evaluate('!document.querySelector("[data-practice=start]").disabled'),'retry finishes');
+  await evaluate('location.hash="#midi"');await poll(()=>evaluate('!!document.querySelector("#midi-monitor")'),'return to monitor');
   await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
   assert.equal(await evaluate('document.documentElement.scrollWidth<=window.innerWidth'),true,'mobile layout fits');
   assert.deepEqual(errors,[]);
-  console.log('Live MIDI: chords, sustain, device selection, disconnect, sound, cleanup, persistence and mobile layout passed. Screenshots: '+temp);
+  console.log('MIDI: live input, sustain, hotplug, sounds, cleanup, wait/timed lessons, rhythm/expression targets, persistence/export and mobile layout passed. Screenshots: '+temp);
 }finally{
   ws?.close();chrome?.kill();server?.kill();
 }
