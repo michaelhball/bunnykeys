@@ -135,3 +135,9 @@ Run `uv run python scripts/build-journey.py` to rebuild the Journey accompanimen
 Run `uv run python scripts/build-hymns.py` to regenerate the two beginner hymn tunes. `scripts/score_output.py` removes only tagged fingering groups from the default SVGs, preserving score coordinates, and builds plain PDF scores. Higher-level Simple Gifts arrangement helpers are retained in the builder but not published or built by default. Run `uv run python scripts/build-lessons.py` to rebuild the original lesson 7–12 exercises (plus Beethoven’s public-domain Ode to Joy opening). `uv run python scripts/build-music-symbols.py` regenerates the lesson renderer’s vector glyphs. After any content or code change, run the relevant checks and commit and push the completed change to `main`; see `content/learner-guide.md`.
 
 Run `uv run --locked python scripts/build-lessons.py` to regenerate the lesson music and supplementary studies from `scripts/lesson-studies.py`. Run `node scripts/check-lesson-ui.mjs` for isolated Chrome checks of every study, saved selection, score/key views and playback. This does not change the learner's progress.
+
+### Live MIDI keyboard
+
+Open `http://127.0.0.1:4317/#midi`, click **Connect MIDI**, and allow browser access. Connect the adapter's MIDI IN to the keyboard's MIDI OUT, then USB to the computer. Choose the input if more than one appears. Green keys are held; green outlines show pedal sustain. MIDI 60 is middle C (C4). **Hear through computer** enables the selected site sound; the computer's headphone output carries it. MIDI does not carry the keyboard's original audio.
+
+View, sound preset and device selection are saved in `data/progress.json`. Audio starts only after enabling it. Flashcard/free-study input and local MIDI recording remain available. No microphone analysis is connected. Run `node scripts/check-midi-ui.mjs` for isolated Chrome tests with simulated MIDI (no hardware required), alongside `npm test`.

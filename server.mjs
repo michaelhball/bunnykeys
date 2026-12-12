@@ -120,6 +120,10 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === 'PUT' && url.pathname === '/api/settings') {
       const data = await body(req);
+      if (data.midiMonitor !== undefined) {
+        const m=data.midiMonitor;
+        if(!m || !['follow','piano','all'].includes(m.range) || !['piano','electric','organ','pad'].includes(m.preset) || (m.deviceId!==undefined && (typeof m.deviceId!=='string'||m.deviceId.length>500))) fail(400,'Choose a MIDI keyboard view and sound.');
+      }
       if (data.lessonStudy !== undefined) {
         const selected=data.lessonStudy;
         const item=(await course()).lessons.find(l=>l.id===selected?.lessonId && l.file);
@@ -145,7 +149,7 @@ const server = http.createServer(async (req, res) => {
       if (data.lessonFingering !== undefined && (!Number.isInteger(data.lessonFingering?.lessonId) || data.lessonFingering.lessonId < 1 || data.lessonFingering.lessonId > 24 || typeof data.lessonFingering.show !== 'boolean')) fail(400, 'Choose a lesson and whether to show score fingering.');
       if (data.songView !== undefined && !['notes', 'notation'].includes(data.songView)) fail(400, 'Choose note names or sheet music.');
       if (data.timer !== undefined && (!data.timer || !Number.isFinite(data.timer.elapsed) || data.timer.elapsed < 0 || !(data.timer.startedAt === null || (Number.isFinite(data.timer.startedAt) && data.timer.startedAt > 0 && data.timer.startedAt <= Date.now() + 10000)))) fail(400, 'Invalid practice timer.');
-      return reply(200, await update(s => { s.settings ??= emptyState().settings; if (data.lessonStudy !== undefined) {s.settings.lessonStudies ??= {};s.settings.lessonStudies[data.lessonStudy.lessonId]=data.lessonStudy.studyId;} if (data.songTempo !== undefined) { s.settings.songTempos ??= {}; if (data.songTempo.tempo === null) delete s.settings.songTempos[data.songTempo.songId]; else s.settings.songTempos[data.songTempo.songId] = data.songTempo.tempo; } if (data.songFingering !== undefined) { s.settings.songFingerings ??= {}; s.settings.songFingerings[data.songFingering.songId]=data.songFingering.show; } if (data.lyricVerse !== undefined) { s.settings.lyricVerses ??= {}; s.settings.lyricVerses[data.lyricVerse.songId] = data.lyricVerse.verse; } if (data.lessonFingering !== undefined) { s.settings.lessonFingerings ??= {}; s.settings.lessonFingerings[data.lessonFingering.lessonId] = data.lessonFingering.show; } if (data.tempo !== undefined) s.settings.tempo = data.tempo; if (data.melodyTempo !== undefined) s.settings.melodyTempo = data.melodyTempo; if (data.soundPreset !== undefined) s.settings.soundPreset = data.soundPreset; if (data.songView !== undefined) s.settings.songView = data.songView; if (data.timer !== undefined) s.settings.timer = { elapsed: data.timer.elapsed, startedAt: data.timer.startedAt }; }));
+      return reply(200, await update(s => { s.settings ??= emptyState().settings; if(data.midiMonitor !== undefined) s.settings.midiMonitor={range:data.midiMonitor.range,preset:data.midiMonitor.preset,...(data.midiMonitor.deviceId!==undefined?{deviceId:data.midiMonitor.deviceId}:{})}; if (data.lessonStudy !== undefined) {s.settings.lessonStudies ??= {};s.settings.lessonStudies[data.lessonStudy.lessonId]=data.lessonStudy.studyId;} if (data.songTempo !== undefined) { s.settings.songTempos ??= {}; if (data.songTempo.tempo === null) delete s.settings.songTempos[data.songTempo.songId]; else s.settings.songTempos[data.songTempo.songId] = data.songTempo.tempo; } if (data.songFingering !== undefined) { s.settings.songFingerings ??= {}; s.settings.songFingerings[data.songFingering.songId]=data.songFingering.show; } if (data.lyricVerse !== undefined) { s.settings.lyricVerses ??= {}; s.settings.lyricVerses[data.lyricVerse.songId] = data.lyricVerse.verse; } if (data.lessonFingering !== undefined) { s.settings.lessonFingerings ??= {}; s.settings.lessonFingerings[data.lessonFingering.lessonId] = data.lessonFingering.show; } if (data.tempo !== undefined) s.settings.tempo = data.tempo; if (data.melodyTempo !== undefined) s.settings.melodyTempo = data.melodyTempo; if (data.soundPreset !== undefined) s.settings.soundPreset = data.soundPreset; if (data.songView !== undefined) s.settings.songView = data.songView; if (data.timer !== undefined) s.settings.timer = { elapsed: data.timer.elapsed, startedAt: data.timer.startedAt }; }));
     }
     if (req.method === 'PUT' && /^\/api\/checkpoints\/\d+$/.test(url.pathname)) {
       const item = await lesson(url.pathname.split('/').pop(), true); const data = await body(req);
@@ -193,6 +197,8 @@ const server = http.createServer(async (req, res) => {
     staticFiles['/recording.js'] = ['recording.js', 'text/javascript'];
     staticFiles['/piano-view.js'] = ['piano-view.js', 'text/javascript'];
     staticFiles['/midi.js'] = ['midi.js', 'text/javascript'];
+    staticFiles['/midi-input.js'] = ['midi-input.js', 'text/javascript'];
+    staticFiles['/midi-monitor.js'] = ['midi-monitor.js', 'text/javascript'];
     staticFiles['/sound.js'] = ['sound.js', 'text/javascript'];
     staticFiles['/performance.js'] = ['performance.js', 'text/javascript'];
     const file = staticFiles[url.pathname];

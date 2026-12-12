@@ -1,4 +1,5 @@
 import { FlashcardReview } from './flashcards.js';
+import { MidiMonitor } from './midi-monitor.js';
 import { lessonGuide, lessonBody, scoreReferences, lessonAudioEvents, listeningExercises } from './lesson-guide.js';
 import { PracticeRecorder } from './recording.js';
 import { pianoNavigation, pianoPosition } from './piano-view.js';
@@ -9,7 +10,7 @@ import { musicPlayer, handNotes, notation, lessonStudies } from './music.js';
 import { performancePlayer, selectPassage, lyricIndexAt, referenceTempo, songTempo, tempoReference } from './performance.js';
 
 const $ = selector => document.querySelector(selector);
-let course, state, currentLesson, currentSong, currentExercise, recorder, flashcardReview, routeVersion = 0;
+let course, state, currentLesson, currentSong, currentExercise, recorder, flashcardReview, midiMonitor, routeVersion = 0;
 const sound = new SoundEngine();
 let metronome = null, beat = 0;
 let melodyTempo = 60, tempoWrites = Promise.resolve();
@@ -211,22 +212,33 @@ function stopSounds() {
 }
 async function route() {
   flashcardReview?.destroy(); flashcardReview=null;
+  midiMonitor?.destroy(); midiMonitor=null;
   routeVersion++; stopSounds(); currentSong = null; currentExercise = null; currentStep=0;
   const hash = location.hash.slice(1) || 'today';
-  const section = hash.startsWith('song/') ? 'songs' : ['course', 'journal', 'songs', 'resources', 'flashcards'].includes(hash) ? hash : 'today';
+  const section = hash.startsWith('song/') ? 'songs' : ['course', 'journal', 'songs', 'resources', 'flashcards', 'midi'].includes(hash) ? hash : 'today';
   document.querySelectorAll('[data-nav]').forEach(a => { a.classList.toggle('active', a.dataset.nav === section); if (a.dataset.nav === section) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  $('#breadcrumb').textContent = { today: 'Your piano practice', course: 'Your course', journal: 'Practice journal', songs: 'Songs', resources: 'Resources', flashcards: 'Flashcards' }[section];
+  $('#breadcrumb').textContent = { today: 'Your piano practice', course: 'Your course', journal: 'Practice journal', songs: 'Songs', resources: 'Resources', flashcards: 'Flashcards', midi: 'MIDI keyboard' }[section];
   try {
     if (section === 'course') showCourse();
     else if (section === 'journal') showJournal();
     else if (section === 'songs') await showSongs(hash.startsWith('song/') ? hash.slice(5) : null);
     else if (section === 'resources') showResources();
     else if (section === 'flashcards') await showFlashcards();
+    else if (section === 'midi') showMidi();
     else await showLesson(/^lesson\/\d+$/.test(hash) ? Number(hash.split('/')[1]) : state.activeLesson, !hash.startsWith('lesson/'));
     window.scrollTo({ top: 0, behavior: 'instant' });
   } catch (error) { main.innerHTML = `<section class="card empty-state"><h1>Couldn’t open this page.</h1><p>${esc(error.message)}</p><a class="button primary" href="#today">Return to today’s practice</a></section>`; }
 }
 
+async function saveMidiSettings(settings) {
+  const result=await api('settings','PUT',{midiMonitor:settings});
+  state.settings.midiMonitor=result.settings.midiMonitor;
+}
+function showMidi() {
+  currentLesson=null;
+  main.innerHTML=`${intro('MIDI INPUT','MIDI keyboard','See the notes you play, including chords and sustain.')}<section class="card" id="midi-monitor"></section><section class="card"><h2>Practise with MIDI</h2><p><a href="#flashcards">Flashcards and free study</a>: play the note shown on the staff. Staff questions check the octave too.</p><p>To save a take, open <strong>Record practice</strong> below, connect MIDI, select the input, then Record. Saved MIDI can be replayed with the site’s sounds or downloaded.</p><p class="fine">MIDI carries note and pedal messages, not your keyboard’s audio. Computer sound is optional; leave it off to use your keyboard’s own speakers.</p></section>`;
+  midiMonitor=new MidiMonitor($('#midi-monitor'),{settings:state.settings.midiMonitor,saveSettings:saveMidiSettings});
+}
 async function audioReady() { await sound.ready(state.settings.soundPreset || 'piano'); }
 function tone(midi, duration=.7, quiet=false) { return sound.start(midi,{duration,quiet}); }
 function sustainedTone(midi) { return sound.start(midi); }
