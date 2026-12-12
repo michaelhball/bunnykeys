@@ -1,4 +1,4 @@
-import {matchesTheoryAnswer, staffStep, parseKeyName} from './public/flashcard-input.js';
+import {matchesTheoryAnswer, staffStep, parseKeyName, acceptsMidiAnswer} from './public/flashcard-input.js';
 import {createEmptyCard, fsrs} from 'ts-fsrs';
 import {readFile, writeFile, mkdir, rename, copyFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -154,6 +154,7 @@ export function flashcardService({directory,notes,answers={},progress,now=Date.n
   };
   const evaluateAnswer=(card,attempt,data,time)=>{
     if(card.kind==='clef-drawing')reject(400,'Compare your drawing and rate your recall.');
+    if(data.answer?.kind==='midi'&&!acceptsMidiAnswer(card))reject(400,card.kind==='key-name'?'Type the highlighted key’s name. MIDI cannot answer this naming question.':'Answer using the question’s input.');
     let outcome,answer=null,answerText=null,textMatch=null,spellingCorrect=true;
     const elapsed=Math.max(0,time-attempt.started);
     if(card.kind==='note') {
@@ -176,7 +177,7 @@ export function flashcardService({directory,notes,answers={},progress,now=Date.n
         answerText=String(data.answer.value??'').trim();answer=parseKeyName(answerText);
         if(answer===null)reject(400,'Enter a note name, such as A, F# or Gb. No octave is needed.');
         correct=answer===card.keyboard.pitchClass;
-      } else if(data.answer?.kind==='midi'&&['key-name','key-location'].includes(card.kind)) {
+      } else if(data.answer?.kind==='midi'&&card.kind==='key-location') {
         answer=data.answer.value;
         if(!Number.isInteger(answer)||answer<0||answer>127)reject(400,'Select or play a piano key.');
         correct=answer%12===card.keyboard.pitchClass;

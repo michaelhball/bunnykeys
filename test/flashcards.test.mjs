@@ -215,6 +215,23 @@ test('keyboard pictures cover all pitch classes in three layouts; names, clicks 
   r=await service.review({attemptId:a.attemptId,answer:{kind:'midi',value:(c.keyboard.pitchClass+1)%12+60}});assert.equal(r.outcome,'incorrect');
 });
 
+test('naming a highlighted key rejects MIDI without grading or consuming the typed attempt',async t=>{
+  const {service}=await fixture(t);
+  await service.settings({categories:['keyboard-notes'],throughLesson:12,direction:'forward',noteSeconds:0});
+  const deck=await service.overview(),card=deck.cards.find(c=>c.id===deck.queue[0]),attempt=await service.start(card.id);
+  assert.equal(card.kind,'key-name');
+  for(const pitch of [card.keyboard.pitchClass+60,(card.keyboard.pitchClass+1)%12+60]) {
+    const data={attemptId:attempt.attemptId,answer:{kind:'midi',value:pitch}};
+    await assert.rejects(service.check(data),{status:400});
+    await assert.rejects(service.review(data),{status:400});
+  }
+  assert.equal((await service.snapshot()).reviews.length,0);
+  assert.deepEqual((await service.snapshot()).cards,{});
+  const result=await service.check({attemptId:attempt.attemptId,answer:{kind:'name',value:card.acceptedAnswers[0]}});
+  assert.equal(result.outcome,'correct');
+  assert.equal((await service.review({attemptId:attempt.attemptId,grade:'good'})).outcome,'correct');
+});
+
 test('new reverse cards cannot duplicate a fact already queued for early learning',()=>{
   const subset=cards.filter(c=>c.id.startsWith('treble-c4:')),state=emptyReviews();
   state.cards['treble-c4:forward']=schedule(null,'good',START-1000);

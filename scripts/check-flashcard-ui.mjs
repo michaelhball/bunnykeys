@@ -70,6 +70,11 @@ try {
   await poll(()=>evaluate('document.querySelector("#fc-midi-device")?.value==="test-input"'),'MIDI connected');
   await evaluate(`{const e=new Event('midimessage');e.data=new Uint8Array([144,${card.noteMidi},80]);window.__midiPort.dispatchEvent(e);}`);await rate(3,card);
   card=await prepare({categories:['keyboard-notes'],direction:'forward'});
+  assert.equal(await evaluate('!!document.querySelector(".fc-midi-ready")'),false,'naming a pictured key never offers MIDI');
+  before=(await request('export')).flashcards.reviews.length;
+  await evaluate(`{for(const n of [${card.keyboard.pitchClass+60},${(card.keyboard.pitchClass+1)%12+60}])for(const data of [[144,n,80],[128,n,0]]){const e=new Event('midimessage');e.data=new Uint8Array(data);window.__midiPort.dispatchEvent(e);}}`);
+  assert.equal(await evaluate('!!document.querySelector("#fc-answer")&&!document.querySelector(".fc-result")'),true,'MIDI presses leave the naming question unanswered');
+  assert.equal((await request('export')).flashcards.reviews.length,before,'ignored MIDI does not alter the review schedule');
   await typed('#fc-answer',card.acceptedAnswers.at(-1));await rate(4,card);
   // Staff placement is one click; a wrong placement saves Again, with no ratings.
   card=await prepare({categories:['treble-notes','bass-notes'],direction:'reverse'});

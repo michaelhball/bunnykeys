@@ -1,5 +1,8 @@
 import {escapeHtml as esc} from './markdown.js';
 
+// Naming a pictured key requires recalling its name, not copying its location.
+export const acceptsMidiAnswer=card=>['note','key-location'].includes(card?.kind);
+
 export const midiName=midi=>['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][midi%12]+(Math.floor(midi/12)-1);
 export function noteOn(data) {
   return data?.length===3&&(data[0]&240)===144&&data[2]>0&&Number.isInteger(data[1])&&data[1]>=0&&data[1]<=127 ? data[1] : null;
