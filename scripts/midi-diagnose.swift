@@ -12,7 +12,7 @@ func name(_ object: MIDIObjectRef) -> String {
     return "Unnamed"
 }
 var client = MIDIClientRef()
-let status = MIDIClientCreateWithBlock("Migs Keys input diagnostic" as CFString, &client) { _ in }
+let status = MIDIClientCreateWithBlock("bunnykeys input diagnostic" as CFString, &client) { _ in }
 guard status == noErr else {
     print("Could not connect to CoreMIDI: OSStatus \(status)")
     exit(1)
@@ -47,7 +47,7 @@ if let flag = CommandLine.arguments.firstIndex(of: "--listen") {
         let source = MIDIGetSource(i)
         let label = name(source)
         var port = MIDIPortRef()
-        let result = MIDIInputPortCreateWithBlock(client, "Migs Keys read-only input test" as CFString, &port) { list, _ in
+        let result = MIDIInputPortCreateWithBlock(client, "bunnykeys read-only input test" as CFString, &port) { list, _ in
             var packet = UnsafeRawPointer(list).advanced(by: MemoryLayout<MIDIPacketList>.offset(of: \.packet)!).assumingMemoryBound(to: MIDIPacket.self)
             for _ in 0..<list.pointee.numPackets {
                 let bytes = UnsafeRawPointer(packet).advanced(by: MemoryLayout<MIDIPacket>.offset(of: \.data)!).assumingMemoryBound(to: UInt8.self)

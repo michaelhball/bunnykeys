@@ -1,6 +1,6 @@
 # Local flashcard reviews
 
-Open **Flashcards** in Migs Keys. This reviewer uses the same original facts, LilyPond notation and keyboard diagrams as the Anki exports. It maintains its own review history; it does not read or synchronize an Anki collection.
+Open **Flashcards** in bunnykeys. This reviewer uses the same original facts, LilyPond notation and keyboard diagrams as the Anki exports. It maintains its own review history; it does not read or synchronize an Anki collection.
 
 ## Choose a deck
 

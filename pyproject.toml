@@ -1,7 +1,7 @@
 [project]
-name = "migs-keys-tools"
+name = "bunnykeys-tools"
 version = "0.1.0"
-description = "Local score, video, audio and flashcard tools for Migs Keys"
+description = "Local score, video, audio and flashcard tools for bunnykeys"
 requires-python = ">=3.13,<3.14"
 dependencies = ["numpy>=2.2,<3", "Pillow==13.0.0"]
 

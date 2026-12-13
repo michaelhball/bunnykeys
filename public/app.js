@@ -78,7 +78,7 @@ const localAudioPlayer = new MelodyPlayer({
 });
 
 async function api(path, method = 'GET', body) {
-  const response = await fetch(`/api/${path}`, { method, headers: method === 'GET' ? {} : { 'Content-Type': 'application/json', 'X-Migs-Local': '1' }, ...(body ? { body: JSON.stringify(body) } : {}) });
+  const response = await fetch(`/api/${path}`, { method, headers: method === 'GET' ? {} : { 'Content-Type': 'application/json', 'X-Bunnykeys-Local': '1' }, ...(body ? { body: JSON.stringify(body) } : {}) });
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
   return data;
@@ -619,7 +619,7 @@ window.addEventListener('hashchange', () => { if (course && state) route(); });
 window.addEventListener('pagehide', () => {
   stopSounds(); clearTimeout(draftTimeout);
   const draft = formData();
-  if (dialog.open && draft) fetch(`/api/drafts/${formLesson}`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Migs-Local': '1' }, body: JSON.stringify(draft), keepalive: true }).catch(() => {});
+  if (dialog.open && draft) fetch(`/api/drafts/${formLesson}`, { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Bunnykeys-Local': '1' }, body: JSON.stringify(draft), keepalive: true }).catch(() => {});
 });
 async function init() {
   try {

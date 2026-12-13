@@ -9,19 +9,20 @@ import assert from 'node:assert/strict';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const temp=await mkdtemp(path.join(tmpdir(),'migs-lesson-ui-'));
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-const chromePath=process.env.MIGS_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const chromePath=process.env.BUNNYKEYS_CHROME || process.env.MIGS_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 let server,chrome,ws;
 async function poll(fn,label) { for(let i=0;i<100;i++){try{const value=await fn();if(value)return value;}catch{}await delay(100);}throw Error('Timed out: '+label); }
 try {
-  if (process.env.MIGS_QA_SONGS) {
+  const localSongs=process.env.BUNNYKEYS_QA_SONGS || process.env.MIGS_QA_SONGS;
+  if (localSongs) {
     await mkdir(path.join(temp,'data'),{recursive:true});
-    await cp(process.env.MIGS_QA_SONGS,path.join(temp,'data/songs'),{recursive:true});
+    await cp(localSongs,path.join(temp,'data/songs'),{recursive:true});
   }
   let serverOutput='';
-  server=spawn(process.execPath,['server.mjs'],{cwd:root,env:{...process.env,PORT:'0',MIGS_DATA_DIR:path.join(temp,'data')},stdio:['ignore','pipe','pipe']});
+  server=spawn(process.execPath,['server.mjs'],{cwd:root,env:{...process.env,PORT:'0',BUNNYKEYS_DATA_DIR:path.join(temp,'data')},stdio:['ignore','pipe','pipe']});
   server.stdout.on('data',chunk=>serverOutput+=chunk);
   const base=await poll(()=>serverOutput.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0],'local server');
-  await fetch(base+'/api/settings',{method:'PUT',headers:{'Content-Type':'application/json','X-Migs-Local':'1'},body:JSON.stringify({melodyTempo:37})});
+  await fetch(base+'/api/settings',{method:'PUT',headers:{'Content-Type':'application/json','X-Bunnykeys-Local':'1'},body:JSON.stringify({melodyTempo:37})});
   chrome=spawn(chromePath,['--headless','--disable-gpu','--no-first-run','--disable-background-networking','--mute-audio','--autoplay-policy=no-user-gesture-required','--remote-debugging-port=0',`--user-data-dir=${path.join(temp,'chrome')}`,'about:blank'],{stdio:'ignore'});
   const port=await poll(async()=>Number((await readFile(path.join(temp,'chrome/DevToolsActivePort'),'utf8')).split('\n')[0]),'Chrome');
   const targets=await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();

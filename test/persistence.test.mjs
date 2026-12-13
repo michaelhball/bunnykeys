@@ -39,7 +39,7 @@ test('local arrangements replace all song content and survive restart and export
   assert.equal((await (await fetch(server.url+'/api/songs/lord-of-the-dance')).json()).title,'Local study');
 });
 async function launch(directory) {
-  const process = spawn(globalThis.process.execPath, ['server.mjs'], { cwd: root, env: { ...globalThis.process.env, PORT: '0', MIGS_DATA_DIR: directory }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const process = spawn(globalThis.process.execPath, ['server.mjs'], { cwd: root, env: { ...globalThis.process.env, PORT: '0', BUNNYKEYS_DATA_DIR: directory }, stdio: ['ignore', 'pipe', 'pipe'] });
   const url = await new Promise((resolve, reject) => {
     let output = '';
     const timeout = setTimeout(() => { process.kill(); reject(Error(`Server did not start: ${output}`)); }, 10000);
@@ -51,12 +51,12 @@ async function launch(directory) {
 }
 
 test('course, journal, drafts, checkpoints and settings survive a server restart', async t => {
-  const directory = await mkdtemp(path.join(tmpdir(), 'migs-keys-test-'));
+  const directory = await mkdtemp(path.join(tmpdir(), 'bunnykeys-test-'));
   let server;
   t.after(async () => { await server?.stop(); await rm(directory, { recursive: true, force: true }); });
   server = await launch(directory);
   const request = async (endpoint, method = 'GET', data) => {
-    const response = await fetch(server.url + endpoint, { method, headers: method === 'GET' ? {} : { 'Content-Type': 'application/json', 'X-Migs-Local': '1' }, ...(data ? { body: JSON.stringify(data) } : {}) });
+    const response = await fetch(server.url + endpoint, { method, headers: method === 'GET' ? {} : { 'Content-Type': 'application/json', 'X-Bunnykeys-Local': '1' }, ...(data ? { body: JSON.stringify(data) } : {}) });
     return { status: response.status, data: await response.json() };
   };
 
@@ -168,7 +168,7 @@ test('course, journal, drafts, checkpoints and settings survive a server restart
 
   const midiId='12345678-1234-4123-8123-123456789012', audioId='12345678-1234-4123-8123-123456789013';
   const take={duration:1000,events:[{at:0,data:[144,60,90]},{at:500,data:[128,60,0]}]};
-  const upload=async(id,kind,bytes,mime='application/json')=>fetch(server.url+`/api/recordings?id=${id}&kind=${kind}&duration=1000&context=Test`,{method:'POST',headers:{'X-Migs-Local':'1','Content-Type':mime},body:bytes});
+  const upload=async(id,kind,bytes,mime='application/json')=>fetch(server.url+`/api/recordings?id=${id}&kind=${kind}&duration=1000&context=Test`,{method:'POST',headers:{'X-Bunnykeys-Local':'1','Content-Type':mime},body:bytes});
   assert.equal((await upload(midiId,'midi',JSON.stringify(take))).status,201);
   assert.equal((await upload(midiId,'midi',JSON.stringify(take))).status,201);
   assert.equal((await upload(audioId,'audio',new Uint8Array([1,2,3,4]),'audio/webm')).status,201);
@@ -217,7 +217,7 @@ test('course, journal, drafts, checkpoints and settings survive a server restart
   assert.equal((await request('/api/settings', 'PUT', { songHands: 'invalid' })).status, 400);
   const forbidden = await fetch(server.url + '/api/completion/1', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ completed: false }) });
   assert.equal(forbidden.status, 403);
-  const foreignOrigin = await fetch(server.url + '/api/completion/1', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Migs-Local': '1', Origin: 'https://example.com' }, body: JSON.stringify({ completed: false }) });
+  const foreignOrigin = await fetch(server.url + '/api/completion/1', { method: 'PUT', headers: { 'Content-Type': 'application/json', 'X-Bunnykeys-Local': '1', Origin: 'https://example.com' }, body: JSON.stringify({ completed: false }) });
   assert.equal(foreignOrigin.status, 403);
   assert.equal((await fetch(server.url + '/data/progress.json')).status, 404);
   assert.equal((await request('/api/state')).data.sessions.length, 1, 'invalid requests preserve saved history');

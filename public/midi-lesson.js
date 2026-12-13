@@ -3,7 +3,7 @@ import {PitchFollower,practiceSteps,assessTake} from './midi-assessment.js';
 import {notation,noteName,handsFor} from './music.js';
 import {escapeHtml as esc} from './markdown.js';
 
-const api=async(method,data)=>{const response=await fetch('/api/midi-practice',{method,headers:method==='GET'?{}:{'Content-Type':'application/json','X-Migs-Local':'1'},...(data?{body:JSON.stringify(data)}:{})});const value=await response.json();if(!response.ok)throw Error(value.error||'Could not save this take.');return value;};
+const api=async(method,data)=>{const response=await fetch('/api/midi-practice',{method,headers:method==='GET'?{}:{'Content-Type':'application/json','X-Bunnykeys-Local':'1'},...(data?{body:JSON.stringify(data)}:{})});const value=await response.json();if(!response.ok)throw Error(value.error||'Could not save this take.');return value;};
 const pct=n=>n===null?'Not enough notes':`${n}%`;
 export function assessmentSummary(report) {
   if(report.mode==='wait')return `<p><strong>${report.completedSteps} / ${report.steps} note groups played</strong> · ${report.mistakes} wrong-note attempts. Timing was not graded.</p>`;

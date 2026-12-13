@@ -24,6 +24,6 @@ export async function ankiRoute({req,res,url,state,reply,fail}) {
   else if(filename.startsWith('media/')&&manifest.media.includes(filename.slice(6))){file=filename;type='image/png';}
   else fail(404,'Flashcard file not found.');
   const bytes=await readFile(path.join(folder,file));
-  res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache',...(attachment?{'Content-Disposition':`attachment; filename="migs-keys-${attachment}"`}:{})});
+  res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache',...(attachment?{'Content-Disposition':`attachment; filename="bunnykeys-${attachment}"`}:{})});
   res.end(req.method==='HEAD'?undefined:bytes);return true;
 }

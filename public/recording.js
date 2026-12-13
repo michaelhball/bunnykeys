@@ -104,7 +104,7 @@ export class PracticeRecorder {
     this.busy=true;this.controls();
     try{
       const query=new URLSearchParams({id:take.id,kind:take.kind,duration:take.duration,context:take.context});
-      const response=await fetch(`/api/recordings?${query}`,{method:'POST',headers:{'X-Migs-Local':'1','Content-Type':take.blob.type},body:take.blob});
+      const response=await fetch(`/api/recordings?${query}`,{method:'POST',headers:{'X-Bunnykeys-Local':'1','Content-Type':take.blob.type},body:take.blob});
       if(!response.ok)throw new Error((await response.json()).error||'Could not save recording.');
       this.pending=null;this.find('#unsaved-recording').innerHTML='';if(this.fallbackUrl)URL.revokeObjectURL(this.fallbackUrl);
       this.status('Recording saved on this computer.');await this.refresh();

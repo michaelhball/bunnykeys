@@ -1,4 +1,4 @@
-# Migs Keys
+# bunnykeys
 
 A piano course and practice journal that runs on this computer. The server uses Node's built-in HTTP and file modules and a pinned FSRS scheduling library. No account, database service, or frontend build is needed.
 
@@ -7,12 +7,14 @@ A piano course and practice journal that runs on this computer. The server uses 
 Requires Node.js 20 or newer.
 
 ```sh
-cd migs-keys
+cd bunnykeys
 npm ci
 npm start
 ```
 
 Open **http://127.0.0.1:4317**. Keep the server running while using the app. Stop it with Ctrl-C. To choose another port: `PORT=4318 npm start`.
+
+Repository: [michaelhball/bunnykeys](https://github.com/michaelhball/bunnykeys). Set `BUNNYKEYS_DATA_DIR` to use another data folder; the old `MIGS_DATA_DIR` name remains supported. The browser request header also accepts its old name so already-open tabs keep working during the rename.
 
 ## Files
 
@@ -88,7 +90,7 @@ Optional `expectedNotes` checks explicit notation against reviewed `hand`, `midi
 
 `piano_fingering.suggest_fingerings(events, fixed)` provides provisional finger choices for reusable transcription workflows, preserving held fingers and ordering chord fingers. Review difficult passages and label suggestions explicitly. `additionalDownloads` can name original PDFs already copied into the private song folder; `metadata.downloadLabels` gives each download a distinct label.
 
-Keep private inputs and outputs in `data/`; the reusable builder is committed. For isolated Chrome verification with local arrangements, run `MIGS_QA_SONGS="$PWD/data/songs" node scripts/check-song-ui.mjs`; it copies only song content into throwaway test data, never your progress or recordings. Run the score-timing regression tests with `uv run --locked python -m unittest discover -s test -p 'test_*.py'`.
+Keep private inputs and outputs in `data/`; the reusable builder is committed. For isolated Chrome verification with local arrangements, run `BUNNYKEYS_QA_SONGS="$PWD/data/songs" node scripts/check-song-ui.mjs`; it copies only song content into throwaway test data, never your progress or recordings. Run the score-timing regression tests with `uv run --locked python -m unittest discover -s test -p 'test_*.py'`.
 
 ## Validation
 
@@ -97,7 +99,7 @@ npm run check
 npm test
 ```
 
-`node scripts/check-song-ui.mjs` checks the four public playable songs and the Roses source page in headless Chrome, including saved fingering, score playback dots, hand-filtered stepping, per-song tempo persistence/reset and isolation from lessons. With `MIGS_QA_SONGS`, it also checks both local Roses arrangements when present, including every keyboard step and passage, unrolled hand-filtered frames, click-to-hear, saved view/hand choices, and mobile layout. It uses a temporary server and profile and leaves screenshots in the printed temporary directory. It requires Node 22+ and Chrome; set `MIGS_CHROME` if Chrome is installed elsewhere.
+`node scripts/check-song-ui.mjs` checks the four public playable songs and the Roses source page in headless Chrome, including saved fingering, score playback dots, hand-filtered stepping, per-song tempo persistence/reset and isolation from lessons. With `BUNNYKEYS_QA_SONGS`, it also checks both local Roses arrangements when present, including every keyboard step and passage, unrolled hand-filtered frames, click-to-hear, saved view/hand choices, and mobile layout. It uses a temporary server and profile and leaves screenshots in the printed temporary directory. It requires Node 22+ and Chrome; set `BUNNYKEYS_CHROME` if Chrome is installed elsewhere.
 
 `node scripts/check-flashcard-ui.mjs` verifies the native reviewer, category settings, timing, typed/on-screen/MIDI answers and mobile layout in an isolated Chrome session. `node scripts/check-lesson-ui.mjs` checks all 35 selectable exercises in Lessons 5–12.
 

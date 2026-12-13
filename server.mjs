@@ -10,7 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const DATA = process.env.MIGS_DATA_DIR || path.join(ROOT, 'data');
+const DATA = process.env.BUNNYKEYS_DATA_DIR || process.env.MIGS_DATA_DIR || path.join(ROOT, 'data');
 const PORT = Number(process.env.PORT ?? 4317);
 const STATE = path.join(DATA, 'progress.json');
 const emptyState = () => ({ version: 1, activeLesson: 1, completed: [], checkpoints: {}, drafts: {}, sessions: [], recordings: [], settings: { tempo: 60, melodyTempo: 60, songView: 'notes', soundPreset: 'piano', timer: { elapsed: 0, startedAt: null } } });
@@ -81,7 +81,7 @@ const server = http.createServer(async (req, res) => {
     if (![`127.0.0.1:${port}`, `localhost:${port}`].includes(req.headers.host)) fail(403, 'Use the local address printed by the server.');
     const url = new URL(req.url, `http://127.0.0.1:${port}`);
     if (!['GET', 'HEAD'].includes(req.method)) {
-      if (req.headers['x-migs-local'] !== '1') fail(403, 'This request must come from the local app.');
+      if (req.headers['x-bunnykeys-local'] !== '1' && req.headers['x-migs-local'] !== '1') fail(403, 'This request must come from the local app.');
       if (req.headers.origin && ![`http://127.0.0.1:${port}`, `http://localhost:${port}`].includes(req.headers.origin)) fail(403, 'This request must come from the local app.');
     }
     if (await recordingRoute({req,res,url,dataDirectory:DATA,state,update,fail,reply})) return;
@@ -115,7 +115,7 @@ const server = http.createServer(async (req, res) => {
       const manifest = await course();
       const lessons = await Promise.all(manifest.lessons.filter(x => x.file).map(async x => ({ ...x, markdown: await readFile(path.join(ROOT, 'content', 'lessons', x.file), 'utf8') })));
       const songLibrary = await Promise.all((await songs()).songs.map(async item => ({ ...await songContent(item), scores: await Promise.all([...item.notationFiles, ...(item.fingeredNotationFiles || [])].map(async file => ({ file, svg: await readFile(songFile(item, file), 'utf8') }))) })));
-      return reply(200, { exportedAt: new Date().toISOString(), course: manifest, lessons, songs: songLibrary, progress: await state(), flashcards: await flashcards.snapshot(), freeStudy: await freeStudy.snapshot(), midiPractice: await midiPractice.snapshot() }, { 'Content-Disposition': 'attachment; filename="migs-keys-backup.json"' });
+      return reply(200, { exportedAt: new Date().toISOString(), course: manifest, lessons, songs: songLibrary, progress: await state(), flashcards: await flashcards.snapshot(), freeStudy: await freeStudy.snapshot(), midiPractice: await midiPractice.snapshot() }, { 'Content-Disposition': 'attachment; filename="bunnykeys-backup.json"' });
     }
     if (req.method === 'PUT' && url.pathname === '/api/active') {
       const data = await body(req); const item = await lesson(data.lessonId, true);
@@ -223,4 +223,4 @@ server.on('error', error => { console.error(error.code === 'EADDRINUSE' ? `Port 
 await mkdir(DATA, { recursive: true });
 try { await writeFile(STATE, JSON.stringify(emptyState(), null, 2) + '\n', { flag: 'wx', mode: 0o600 }); }
 catch (error) { if (error.code !== 'EEXIST') throw error; }
-server.listen(PORT, '127.0.0.1', () => console.log(`Migs Keys is ready at http://127.0.0.1:${server.address().port}\nProgress is saved in ${DATA}`));
+server.listen(PORT, '127.0.0.1', () => console.log(`bunnykeys is ready at http://127.0.0.1:${server.address().port}\nProgress is saved in ${DATA}`));
