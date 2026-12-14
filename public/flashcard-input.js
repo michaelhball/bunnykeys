@@ -15,28 +15,62 @@ export function answerPiano(clef) {
   return `<div class="fc-piano-scroll"><svg viewBox="0 0 ${whites.length*40} 144" class="fc-piano" role="group" aria-label="Answer by selecting a piano key">${white}${black}</svg></div><p class="fine">C labels mark the octaves. Middle C is C4.</p>`;
 }
 export class FlashcardMidi {
-  constructor({onNote,onStatus}) {this.onNote=onNote;this.onStatus=onStatus;this.ports=[];this.selected='';this.held=new Set();this.disposed=false;
+  constructor({onNote,onStatus,preferred=''}) {
+    Object.assign(this,{onNote,onStatus,preferred});
+    this.ports=[];this.selected='';this.held=new Set();this.disposed=false;
     this.message=e=>{const d=e.data,n=noteOn(d),key=`${d?.[0]&15}:${d?.[1]}`;
       if(n!==null){if(!this.held.has(key)){this.held.add(key);this.onNote(n);}}
       else if(d?.length===3&&((d[0]&240)===128||((d[0]&240)===144&&d[2]===0)))this.held.delete(key);
     };
     this.changed=()=>this.refresh();
   }
+  async autoConnect() {
+    // Don't trigger a permission prompt when opening the deck.
+    if(!navigator.requestMIDIAccess || !navigator.permissions?.query)return;
+    try {
+      const permission=await navigator.permissions.query({name:'midi',sysex:false});
+      if(permission.state==='granted'&&!this.disposed)await this.connect();
+    } catch {
+      // Permission queries and silent access aren't supported everywhere.
+      // Keep the manual enable button available.
+    }
+  }
   async connect() {
+    if(this.disposed||this.access)return;
     if(!navigator.requestMIDIAccess)throw Error('MIDI is unavailable in this browser. Use Chrome or Brave, or answer with the on-screen piano.');
-    const access=await navigator.requestMIDIAccess({sysex:false});if(this.disposed)return;
-    this.access=access;access.addEventListener('statechange',this.changed);this.refresh();
+    this.connecting??=navigator.requestMIDIAccess({sysex:false});
+    try {
+      const access=await this.connecting;
+      if(this.disposed||this.access)return;
+      this.access=access;
+      access.addEventListener('statechange',this.changed);
+      this.refresh();
+    } finally { this.connecting=null; }
   }
   refresh() {
-    const ports=[...this.access.inputs.values()].filter(p=>p.state==='connected');
-    this.select(ports.some(p=>p.id===this.selected)?this.selected:ports[0]?.id||'',ports);
+    this.ports=[...this.access.inputs.values()].filter(p=>p.state==='connected');
+    // Keep the saved choice if a multi-port adapter reconnects one port at a time.
+    const input=this.ports.find(p=>p.id===this.preferred)||
+      this.ports.find(p=>p.id===this.selected)||this.ports[0];
+    if(input!==this.input) {
+      this.input?.removeEventListener('midimessage',this.message);
+      this.held.clear();
+      this.input=input;
+      this.selected=input?.id||'';
+      input?.addEventListener('midimessage',this.message);
+    }
+    this.onStatus(this.ports,this.selected);
   }
-  select(id,ports=[...this.access.inputs.values()].filter(p=>p.state==='connected')) {
-    this.input?.removeEventListener('midimessage',this.message);this.held.clear();this.ports=ports;this.selected=id;
-    this.input=ports.find(p=>p.id===id);this.input?.addEventListener('midimessage',this.message);
-    this.onStatus(ports,id);
+  select(id) {
+    this.preferred=id;
+    this.refresh();
   }
-  destroy(){this.disposed=true;this.input?.removeEventListener('midimessage',this.message);this.access?.removeEventListener('statechange',this.changed);this.held.clear();}
+  destroy(){
+    this.disposed=true;
+    this.input?.removeEventListener('midimessage',this.message);
+    this.access?.removeEventListener('statechange',this.changed);
+    this.held.clear();
+  }
 }
 
 // Only formatting is normalized. Different wording is compared by the learner;

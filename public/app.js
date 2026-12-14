@@ -165,7 +165,10 @@ function flashcardLessonCard(item) {
 }
 async function showFlashcards() {
   currentLesson=null;
-  flashcardReview=new FlashcardReview({root:main,api});
+  flashcardReview=new FlashcardReview({
+    root:main,api,preferred:state.settings.midiMonitor?.deviceId,
+    saveMidiDevice:deviceId=>saveMidiSettings({range:'follow',preset:'piano',...state.settings.midiMonitor,deviceId})
+  });
   await flashcardReview.load();
 }
 function showResources() {

@@ -10,7 +10,8 @@ const when=time=>new Date(time).toLocaleString(undefined,{dateStyle:'medium',tim
 const option=(value,label,current)=>`<option value="${esc(String(value))}" ${String(value)===String(current)?'selected':''}>${esc(label)}</option>`;
 
 export class FlashcardReview {
-  constructor({root,api}) {
+  constructor({root,api,preferred,saveMidiDevice=async()=>{}}) {
+    this.saveMidiDevice=saveMidiDevice;
     this.root=root;this.api=api;this.dead=false;this.tab='study';this.phase='idle';this.generation=0;this.completed=0;
     this.click=e=>this.onClick(e).catch(error=>this.notice(error.message,true));this.change=e=>this.onChange(e);this.submit=e=>this.onSubmit(e);
     this.key=e=>{
@@ -28,7 +29,15 @@ export class FlashcardReview {
     this.drawEvent=e=>{this.staffCursor(e);this.onDraw(e);};for(const name of ['pointerdown','pointermove','pointerup','pointercancel'])this.root.addEventListener(name,this.drawEvent);
     document.addEventListener('visibilitychange',this.visible);
     this.idleRefresh=setInterval(()=>{if(!document.hidden&&this.phase==='idle'&&this.tab==='study'&&!this.refreshing){this.refreshing=true;this.load().catch(error=>this.notice(error.message,true)).finally(()=>this.refreshing=false);}},15000);
-    this.midi=new FlashcardMidi({onNote:n=>{if(this.phase==='question'&&acceptsMidiAnswer(this.card))this.check({answer:{kind:'midi',value:n}});},onStatus:(ports,id)=>{this.midiPorts=ports;this.midiId=id;this.renderMidi();}});
+    this.midi=new FlashcardMidi({
+      preferred,
+      onNote:n=>{
+        if(this.tab==='free')this.free?.playNote(n);
+        else if(this.tab==='study'&&this.phase==='question'&&acceptsMidiAnswer(this.card))this.check({answer:{kind:'midi',value:n}});
+      },
+      onStatus:()=>this.renderMidi()
+    });
+    this.midi.autoConnect();
   }
   async load(){const generation=this.generation;const data=await this.api('flashcards');if(!this.dead&&generation===this.generation){this.data=data;this.render();}}
   destroy(){this.free?.destroy();document.removeEventListener('keydown',this.key);for(const name of ['pointerdown','pointermove','pointerup','pointercancel'])this.root.removeEventListener(name,this.drawEvent);clearInterval(this.idleRefresh);this.dead=true;this.generation++;this.clearTimer();this.midi.destroy();document.removeEventListener('visibilitychange',this.visible);for(const [type,fn] of [['click',this.click],['change',this.change],['submit',this.submit]])this.root.removeEventListener(type,fn);}
@@ -43,21 +52,33 @@ export class FlashcardReview {
     const d=this.data,s=d.settings,limit=s.throughLesson===99?'Full library':`Through Lesson ${s.throughLesson??d.reached}`;
     this.root.innerHTML=`<div class="page-intro"><div><h1>Theory flashcards</h1><p class="lede">${this.tab==='free'?'Note-reading practice':`${esc(limit)} · ${d.stats.selected} cards in your selection. Reviews are saved on this computer.`}</p></div></div>
       <nav class="fc-tabs" aria-label="Flashcard sections">${[['study','Study'],['free','Free study'],['settings','Deck settings']].map(([id,title])=>`<button class="button ${this.tab===id?'primary':'outline'}" data-fc-tab="${id}" aria-pressed="${this.tab===id}">${title}</button>`).join('')}</nav>
-      <div id="fc-notice" role="status"></div><div id="fc-content"></div>`;
-    if(this.tab==='settings')this.renderSettings();else if(this.tab==='free'){this.free=new FreeStudy({root:this.root.querySelector('#fc-content'),api:this.api});this.free.load();}else this.renderStudy();
+      <div id="fc-notice" role="status"></div><div id="fc-content"></div>
+      ${this.tab==='settings'?'':'<details class="card fc-midi"><summary>Keyboard input (MIDI)</summary><div id="fc-midi-controls"></div></details>'}`;
+    if(this.tab==='settings')this.renderSettings();
+    else if(this.tab==='free'){
+      this.free=new FreeStudy({root:this.root.querySelector('#fc-content'),api:this.api,midi:this.midi});
+      this.free.load();
+    }else this.renderStudy();
+    this.renderMidi();
   }
   notice(message,error=false){const el=this.root.querySelector('#fc-notice');if(el){el.textContent=message;el.className=error?'fc-error':'fc-notice';}}
   renderStudy() {
     const {stats}=this.data;
     this.root.querySelector('#fc-content').innerHTML=`<div class="fc-counts" aria-label="Cards ready to study"><span><strong>${stats.newAvailable}</strong> New</span><span><strong>${stats.learning}</strong> Learning</span><span><strong>${stats.review}</strong> Due</span><span class="fc-today"><strong>${stats.reviewedToday}</strong> answered today</span></div>
-      <section class="card fc-study"><div id="fc-question"></div></section>
-      <details class="card fc-midi"><summary>Keyboard input (MIDI)</summary><p>Connect your keyboard, then enable MIDI. Play the note shown on a staff, using the exact octave, or answer a question asking you to find a key. Questions asking you to name a highlighted key require typing.</p><div id="fc-midi-controls"></div><p class="fine">MIDI is used only while this page is open. It does not record audio. Typed and on-screen answers remain available.</p></details>
-`;
-    this.renderMidi();this.renderQuestion();
+      <section class="card fc-study"><div id="fc-question"></div></section>`;
+    this.renderQuestion();
   }
   renderMidi() {
     const el=this.root.querySelector('#fc-midi-controls');if(!el)return;
-    el.innerHTML=this.midi.access?`<label>MIDI device<select id="fc-midi-device">${this.midiPorts?.length?this.midiPorts.map(p=>option(p.id,p.name||'MIDI input',this.midiId)).join(''):'<option>No input connected</option>'}</select></label><p class="fine">${this.midiPorts?.length?'Ready for staff-reading and find-a-key questions. Naming questions use typed answers.':'No MIDI device connected. Plug it in; this list updates automatically.'}</p>`:'<button class="button outline" data-fc="midi">Enable MIDI input</button>';
+    const {input,access,ports,selected}=this.midi;
+    const device=input?.name||'MIDI input';
+    el.previousElementSibling.textContent='Keyboard input (MIDI)'+(input?' · '+device:'');
+    const hint=this.tab==='free'?'Play the note in the octave shown.':'Play staff notes in the octave shown, or play a requested key. Type the name of a highlighted key.';
+    el.innerHTML=access?`<label>MIDI device<select id="fc-midi-device" ${ports.length?'':'disabled'}>${ports.length?ports.map(p=>option(p.id,p.name||'MIDI input',selected)).join(''):'<option>No input connected</option>'}</select></label>
+      <p class="fine">${input?hint:'Plug in your keyboard to connect automatically.'}</p>`:'<button class="button outline" data-fc="midi">Enable MIDI input</button>';
+    // Update hints in place so hotplug never replaces a typed answer or its timer.
+    for(const hint of this.root.querySelectorAll('[data-midi-hint]'))hint.hidden=!input;
+    this.free?.lockControls();
   }
   renderQuestion() {
     const el=this.root.querySelector('#fc-question');if(!el)return;
@@ -74,7 +95,7 @@ export class FlashcardReview {
     const response=el.querySelector('#fc-response');
     if(this.phase==='paused'){response.innerHTML='<p>Question paused. Resume when you are ready; this pause does not count as a wrong answer.</p><button class="button primary" data-fc="resume">Resume question</button>';return;}
     if(this.phase==='question') {
-      if(isNote||isKeyName){response.innerHTML=`<div class="fc-clock"><span id="fc-clock-label">${this.attempt.seconds?`${this.attempt.seconds} seconds`:'Timer off'}</span>${this.attempt.seconds?`<progress id="fc-clock" max="${this.attempt.seconds}" value="${this.attempt.seconds}" aria-label="Seconds remaining"></progress>`:''}</div>${isNote&&this.midi.input?'<p class="fc-midi-ready">MIDI ready — play the note shown on the staff, using the correct octave.</p>':''}
+      if(isNote||isKeyName){response.innerHTML=`<div class="fc-clock"><span id="fc-clock-label">${this.attempt.seconds?`${this.attempt.seconds} seconds`:'Timer off'}</span>${this.attempt.seconds?`<progress id="fc-clock" max="${this.attempt.seconds}" value="${this.attempt.seconds}" aria-label="Seconds remaining"></progress>`:''}</div>${isNote?'<p class="fc-midi-ready" data-midi-hint hidden>MIDI ready · Play the note in the octave shown.</p>':''}
         ${isNote?`<div class="fc-answer-modes"><button class="button small ${this.data.settings.answerMode==='name'?'primary':'outline'}" data-fc-mode="name">Type note name</button><button class="button small ${this.data.settings.answerMode==='piano'?'primary':'outline'}" data-fc-mode="piano">On-screen piano</button></div>`:''}
         <div ${isKeyName||this.data.settings.answerMode==='name'?'':'hidden'}><form id="fc-answer-form"><label for="fc-answer">${isKeyName?'Note name':'Note and octave'}</label><div class="fc-answer-row"><input id="fc-answer" name="note" type="text" placeholder="${isKeyName?'e.g. F#':'e.g. F4'}" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" required aria-describedby="fc-input-hint"><button class="button primary" type="submit">Check answer</button></div><p class="fine" id="fc-input-hint">${isKeyName?'Type the note name without an octave. MIDI input is ignored for this question. For a black key, either sharp or flat spelling is accepted.':'Use English note names A–G and an octave number. C4 is middle C.'}</p></form></div>
         ${isNote?`<div ${this.data.settings.answerMode==='piano'?'':'hidden'}>${answerPiano(card.clef)}</div>`:''}<button class="text-button dark fc-give-up" data-fc="reveal">Show answer — mark Again</button>`;
@@ -82,7 +103,7 @@ export class FlashcardReview {
       } else if(card.kind==='staff-location') {
         response.innerHTML=`<p class="fine">Click or tap a line or space to answer. With a keyboard, Tab to the staff, use ↑ / ↓, and press Enter to answer.</p><div id="fc-placement">${staffAnswer(card.clef,this.selectedStep??null,null,this.staffX)}</div><button class="text-button dark fc-give-up" data-fc="reveal">Show answer — mark Again</button>`;
       } else if(card.kind==='key-location') {
-        response.innerHTML=`<p class="fine">Select a key to answer.${this.midi.input?' You can also play it on your MIDI keyboard.':''}</p>${keyAnswer(card.keyboard)}<button class="text-button dark fc-give-up" data-fc="reveal">Show answer — mark Again</button>`;
+        response.innerHTML=`<p class="fine">Select a key to answer.<span data-midi-hint hidden> You can also play it on your MIDI keyboard.</span></p>${keyAnswer(card.keyboard)}<button class="text-button dark fc-give-up" data-fc="reveal">Show answer — mark Again</button>`;
       } else if(card.kind==='clef-drawing') {
         response.innerHTML='<p class="fine">Draw the clef at the left of the five staff lines, using a mouse, pen or finger. Then compare it with the reference.</p><div id="fc-drawing-area">'+drawingStaff(this.drawing||[],null,true)+'</div><div class="fc-actions"><button class="button outline" data-fc="undo-drawing">Undo stroke</button><button class="button outline" data-fc="clear-drawing">Clear drawing</button><button class="button primary" data-fc="reveal">Compare drawing</button></div>';
       } else if(card.acceptedAnswers?.length) {
@@ -92,6 +113,8 @@ export class FlashcardReview {
       } else {
         response.innerHTML='<p class="fine">Picture or explain your answer, then reveal it and rate your recall.</p><button class="button primary" data-fc="reveal">Show answer</button>';
       }
+      const hint=response.querySelector('[data-midi-hint]');
+      if(hint)hint.hidden=!this.midi.input;
       return;
     }
     const comparison=!automatic&&this.writtenAnswer?`<div class="fc-written"><h3>Your answer</h3><p>${esc(this.writtenAnswer)}</p>${this.textMatch===true?'<p class="fc-text-match">Correct.</p>':this.textMatch===false?'<p class="fc-text-miss">Incorrect. Review the answer below.</p>':''}</div>`:'';
@@ -213,7 +236,10 @@ export class FlashcardReview {
     if(key){let value=t.type==='checkbox'?t.checked:t.value;if(key==='throughLesson')value=value==='auto'?null:Number(value);if(['newPerDay','noteSeconds'].includes(key))value=Number(value);this.setSettings({[key]:value});}
     if(t.dataset.fcCategory){const current=this.data.selectedCategories??s.categories??this.data.categories;this.setSettings({categories:t.checked?[...new Set([...current,t.dataset.fcCategory])]:current.filter(id=>id!==t.dataset.fcCategory)});}
     if(t.dataset.fcPack)this.setSettings({songPacks:t.checked?[...s.songPacks,t.dataset.fcPack]:s.songPacks.filter(id=>id!==t.dataset.fcPack)});
-    if(t.id==='fc-midi-device')this.midi.select(t.value);
+    if(t.id==='fc-midi-device') {
+      this.midi.select(t.value);
+      this.saveMidiDevice(t.value).catch(()=>{if(!this.dead)this.notice('MIDI connected. Could not save the selected input.',true);});
+    }
   }
   revealTheory() {
     this.writtenAnswer=this.root.querySelector('#fc-theory-answer')?.value.trim()||'';

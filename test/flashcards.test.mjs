@@ -95,6 +95,36 @@ test('MIDI checks note-on messages, ignores release/controls, handles devices an
   }finally{if(prior)Object.defineProperty(globalThis,'navigator',prior);else delete globalThis.navigator;}
 });
 
+test('automatic MIDI waits for permission, shares a pending connection and stops on navigation',async t=>{
+  const prior=Object.getOwnPropertyDescriptor(globalThis,'navigator');
+  t.after(()=>{if(prior)Object.defineProperty(globalThis,'navigator',prior);else delete globalThis.navigator;});
+  let requests=0,statuses=0,resolve,permission='prompt';
+  const access=Object.assign(new EventTarget(),{inputs:new Map()});
+  const browser={
+    permissions:{query:async descriptor=>{
+      assert.deepEqual(descriptor,{name:'midi',sysex:false});
+      if(permission==='unsupported')throw Error('Unknown permission');
+      return {state:permission};
+    }},
+    requestMIDIAccess:()=>{requests++;return new Promise(done=>{resolve=done;});}
+  };
+  Object.defineProperty(globalThis,'navigator',{configurable:true,value:browser});
+  const input=new FlashcardMidi({onStatus:()=>statuses++,onNote:()=>assert.fail('unexpected note')});
+  for(permission of ['prompt','denied','unsupported'])await input.autoConnect();
+  assert.equal(requests,0);
+  permission='granted';
+  const auto=input.autoConnect();
+  await Promise.resolve();
+  assert.equal(requests,1);
+  const manual=input.connect();
+  assert.equal(requests,1);
+  input.destroy();
+  resolve(access);
+  await Promise.all([manual,auto]);
+  access.dispatchEvent(new Event('statechange'));
+  assert.equal(statuses,0);
+});
+
 test('starter categories grow with later lessons; explicit exclusions and existing reviews survive restart',async t=>{
   const {service,progress,build}=await fixture(t);
   const starter=['treble-notes','bass-notes','staff-basics','clefs','duration','rests','meter'];

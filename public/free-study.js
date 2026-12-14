@@ -1,5 +1,5 @@
 import {escapeHtml as esc} from './markdown.js';
-import {FlashcardMidi,midiName} from './flashcard-input.js';
+import {midiName} from './flashcard-input.js';
 
 // Draw independently with replacement: no ordering, exclusions or repeat avoidance.
 export const pickFreeNote=(pool,random=Math.random)=>pool.length?pool[Math.floor(random()*pool.length)]:null;
@@ -7,16 +7,19 @@ const local=html=>html.replaceAll('src="migs-','src="/anki/media/migs-');
 const option=(value,label,current)=>`<option value="${value}" ${value===current?'selected':''}>${label}</option>`;
 
 export class FreeStudy {
-  constructor({root,api}) {
+  constructor({root,api,midi}) {
+    this.midi=midi;
     this.root=root;this.api=api;this.phase='idle';this.running=false;this.generation=0;this.completed=0;this.correct=0;
     this.click=e=>this.onClick(e);this.change=e=>this.onChange(e);this.submit=e=>{if(e.target.id==='free-answer-form'){e.preventDefault();this.sendAnswer();}};
     this.key=e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='free-answer'){e.preventDefault();e.target.form.requestSubmit();}};
     this.visibility=()=>{if(this.game?.status==='active')this.tickGame();else if(document.hidden&&this.running)this.pause();};
     root.addEventListener('click',this.click);root.addEventListener('change',this.change);root.addEventListener('submit',this.submit);root.addEventListener('keydown',this.key);document.addEventListener('visibilitychange',this.visibility);
-    this.midi=new FlashcardMidi({onNote:n=>{if(this.phase==='question'&&(!this.game||this.game.input==='midi'))this.answer({answer:{kind:'midi',value:n}});},onStatus:()=>this.renderMidi()});
+  }
+  playNote(n) {
+    if(this.phase==='question'&&(!this.game||this.game.input==='midi'))this.answer({answer:{kind:'midi',value:n}});
   }
   async load() {try {const data=await this.api('free-study');if(this.dead)return;this.data=data;this.render();}catch(e){if(!this.dead)this.root.textContent=e.message;}}
-  destroy() {this.dead=true;this.running=false;this.generation++;this.clearTimers();clearInterval(this.gameClock);this.midi.destroy();document.removeEventListener('visibilitychange',this.visibility);for(const [name,fn] of [['click',this.click],['change',this.change],['submit',this.submit],['keydown',this.key]])this.root.removeEventListener(name,fn);}
+  destroy() {this.dead=true;this.running=false;this.generation++;this.clearTimers();clearInterval(this.gameClock);document.removeEventListener('visibilitychange',this.visibility);for(const [name,fn] of [['click',this.click],['change',this.change],['submit',this.submit],['keydown',this.key]])this.root.removeEventListener(name,fn);}
   clearTimers(){clearTimeout(this.advance);clearInterval(this.clock);}
   notice(message){const el=this.root.querySelector('#free-notice');if(el){el.textContent=message;el.className=message?'fc-error':'';}}
   render() {
@@ -26,11 +29,9 @@ export class FreeStudy {
       <label>Notes<select data-free-setting="scope">${option('covered',`Covered so far · Lesson ${this.data.reached}`,s.scope)}${option('all','All prepared staff notes',s.scope)}</select></label>
       <label>Time limit<select data-free-setting="seconds">${[0,3,5,8,10,15,20,30].map(v=>option(v,v?`${v} seconds per note`:'Off',s.seconds)).join('')}${option('game','30-second game',s.seconds)}</select></label>
       ${s.seconds==='game'?`<label>Answer with<select data-free-setting="gameInput">${option('name','Typing',s.gameInput)}${option('midi','MIDI keyboard',s.gameInput)}</select></label>`:''}</div>
-      <p class="fine">${this.data.pool.length} notes in the pool · Includes notes not yet introduced in reviews.</p><div id="free-game"></div><div id="free-notice" role="alert"></div><div id="free-question"></div></section>
-      <details class="card fc-midi"><summary>Keyboard input (MIDI)</summary><div id="free-midi"></div></details>`;
-    this.renderQuestion();this.renderMidi();this.renderGame();
+      <p class="fine">${this.data.pool.length} notes in the pool · Includes notes not yet introduced in reviews.</p><div id="free-game"></div><div id="free-notice" role="alert"></div><div id="free-question"></div></section>`;
+    this.renderQuestion();this.renderGame();
   }
-  renderMidi(){const el=this.root.querySelector('#free-midi');if(!el)return;el.innerHTML=this.midi.access?`<label>MIDI device<select id="free-midi-device">${this.midi.ports.length?this.midi.ports.map(p=>`<option value="${esc(p.id)}" ${p.id===this.midi.selected?'selected':''}>${esc(p.name||'MIDI input')}</option>`).join(''):'<option>No input connected</option>'}</select></label><p class="fine">Play the displayed note in the correct octave.</p>`:'<button class="button outline" data-free="midi">Enable MIDI input</button>';}
   renderQuestion() {
     const el=this.root.querySelector('#free-question');if(!el)return;
     const stats=`<p class="fine">This session: ${this.completed} answered · ${this.correct} correct</p>`;
@@ -47,6 +48,7 @@ export class FreeStudy {
     const response=el.querySelector('#free-response');
     if(this.phase==='question') {
       response.innerHTML=`${this.attempt.seconds?`<p class="fine" id="free-clock">${this.attempt.seconds} seconds</p>`:''}${this.game?.input==='midi'?'<p>Play the note on your MIDI keyboard.</p>':'<form id="free-answer-form"><label for="free-answer">Note and octave</label><div class="fc-answer-row"><input id="free-answer" placeholder="e.g. F4" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" required><button class="button primary" type="submit">Check answer</button></div></form>'}<button class="text-button dark fc-give-up" data-free="reveal">${this.game?'Skip (−1)':'Show answer'}</button>${this.previous?`<p class="fine ${this.game?(this.previous.outcome==='correct'?'fc-text-match':'fc-text-miss'):''}" role="status">Previous: ${esc(this.previous.noteName)} · ${this.previous.outcome==='correct'?'correct':this.previous.outcome==='incorrect'?'incorrect':this.previous.outcome==='timeout'?'time limit reached':'answer shown'}${this.game?this.previous.outcome==='correct'?' (+1)':' (−1)':''}</p>`:''}`;
+      if(!this.game)response.insertAdjacentHTML('afterbegin',`<p class="fc-midi-ready" data-midi-hint ${this.midi.input?'':'hidden'}>MIDI ready · Play the note in the octave shown.</p>`);
       const input=response.querySelector('#free-answer');if(input){input.value=this.draft||'';input.focus({preventScroll:true});}
     } else if(this.phase==='saving')response.innerHTML='<p role="status">Saving answer…</p>';
     else if(this.phase==='error')response.innerHTML='<p>Answer not confirmed saved.</p><button class="button primary" data-free="retry">Retry</button>';
@@ -61,7 +63,13 @@ export class FreeStudy {
     const records=this.data.gameRecords;
     if(this.game?.status==='active')el.innerHTML=`<div class="free-game-live"><strong id="free-game-clock" aria-label="Seconds remaining">${Math.max(0,(this.gameDeadline-performance.now())/1000).toFixed(1)} s</strong><span>Score <strong id="free-game-score">${this.game.score}</strong></span><span class="fine">Best: ${records.best?.score??'—'}</span><button class="button outline small" data-free="stop-game" ${this.phase==='saving'?'disabled':''}>End game</button></div>`;
     else el.innerHTML=`<p class="fine free-game-rules">30 seconds total. Correct +1 · Wrong −1 · Skip −1. The clock keeps running between notes and if you leave the tab.</p><p class="free-game-best">Personal best: <strong>${records.best?.score??'—'}</strong> <span class="fine">· This note pool · ${this.data.settings.gameInput==='midi'?'MIDI':'Typing'}</span></p>${records.recent.length?`<p class="fine">Recent scores: ${records.recent.map(g=>`<span title="${esc(new Date(g.startedAt).toLocaleString())}">${g.score}</span>`).join(' · ')}</p>`:''}`;
-    this.root.querySelectorAll('[data-free-setting],#free-midi-device,[data-free=midi]').forEach(control=>control.disabled=!!this.preparingGame||this.game?.status==='active');
+    this.lockControls();
+  }
+  lockControls() {
+    const locked=!!this.preparingGame||this.game?.status==='active';
+    this.root.querySelectorAll('[data-free-setting]').forEach(control=>control.disabled=locked);
+    const device=this.root.parentElement?.querySelector('#fc-midi-device,[data-fc=midi]');
+    if(device)device.disabled=locked||!!this.midi.access&&!this.midi.ports.length;
   }
   async preload(pool) {
     const urls=[...new Set(pool.flatMap(card=>[...local(card.front).matchAll(/src="([^"]+)"/g)].map(m=>m[1])))];
@@ -69,7 +77,7 @@ export class FreeStudy {
   }
   async startGame() {
     if(this.preparingGame)return;
-    if(this.data.settings.gameInput==='midi'&&!this.midi.ports.some(p=>p.id===this.midi.selected)){this.notice('Connect a MIDI input below, or choose Typing.');return;}
+    if(this.data.settings.gameInput==='midi'&&!this.midi.input){this.notice('Connect a MIDI input below, or choose Typing.');return;}
     this.clearTimers();clearInterval(this.gameClock);const generation=++this.generation;
     this.preparingGame=true;this.phase='loading';this.previous=null;this.game=null;this.running=false;this.renderQuestion();this.renderGame();this.notice('');
     try {
@@ -138,10 +146,8 @@ export class FreeStudy {
     if(action==='start'){if(this.data.settings.seconds==='game')this.startGame();else this.next();}else if(action==='pause')this.pause();else if(action==='resume')this.next(this.phase==='paused');
     else if(action==='stop-game')this.finishGame(true);else if(action==='finish-game')this.finishGame();
     else if(action==='reveal')this.answer({outcome:'reveal'});else if(action==='retry'){this.running=true;this.answer(null,true);}
-    else if(action==='midi'){try{await this.midi.connect();}catch(e){this.notice(e.message);}}
   }
   async onChange(e) {
-    if(e.target.id==='free-midi-device'){this.midi.select(e.target.value);return;}
     const key=e.target.dataset.freeSetting;if(!key)return;
     const value=key==='seconds'&&e.target.value!=='game'?Number(e.target.value):e.target.value;this.clearTimers();clearInterval(this.gameClock);this.game=null;this.gameResult=null;this.running=false;this.phase='idle';const generation=++this.generation;
     this.root.querySelectorAll('input,button,select').forEach(el=>el.disabled=true);

@@ -37,7 +37,29 @@ try {
   const request=async(endpoint,method='GET',data)=>{const r=await fetch(base+'/api/'+endpoint,{method,headers:method==='GET'?{}:{'Content-Type':'application/json','X-Bunnykeys-Local':'1'},...(data?{body:JSON.stringify(data)}:{})});const result=await r.json();assert.ok(r.ok,JSON.stringify(result));return result;};
   const errors=[];const previousMessage=ws.onmessage;ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);previousMessage(e);};await send('Runtime.enable');
   await request('active','PUT',{lessonId:7});
+  // Simulate a two-port cable and browser permission in this throwaway profile.
+  await send('Page.addScriptToEvaluateOnNewDocument',{source:`
+    window.__midiPort=Object.assign(new EventTarget(),{id:'piano-2',name:'Cable Port 2',state:'connected'});
+    window.__otherPort=Object.assign(new EventTarget(),{id:'piano-1',name:'Cable Port 1',state:'connected'});
+    window.__access=Object.assign(new EventTarget(),{inputs:new Map([['piano-1',__otherPort],['piano-2',__midiPort]])});
+    window.__requests=0;
+    Object.defineProperty(navigator,'permissions',{value:{query:async()=>({state:sessionStorage.midiPermission||'prompt'})}});
+    Object.defineProperty(navigator,'requestMIDIAccess',{value:async()=>{
+      __requests++;
+      sessionStorage.midiPermission='granted';
+      return __access;
+    }});
+    window.__plug=(port,state)=>{port.state=state;__access.dispatchEvent(new Event('statechange'));};
+  `});
   await send('Page.navigate',{url:base+'/#flashcards'});await poll(()=>evaluate('!!document.querySelector("[data-fc=start]")'),'flashcards page');
+  assert.equal(await evaluate('__requests'),0,'no automatic permission prompt');
+  await evaluate(`document.querySelector('.fc-midi').open=true;document.querySelector('[data-fc=midi]').click()`);
+  await poll(()=>evaluate('document.querySelector("#fc-midi-device")?.value==="piano-1"'),'first connection');
+  await evaluate(`{const device=document.querySelector('#fc-midi-device');device.value='piano-2';device.dispatchEvent(new Event('change',{bubbles:true}));}`);
+  await poll(async()=>(await request('state')).settings.midiMonitor?.deviceId==='piano-2','preferred port saved');
+  await evaluate('window.__reloadPending=true');await send('Page.reload');
+  await poll(()=>evaluate('!window.__reloadPending&&document.querySelector("#fc-midi-device")?.value==="piano-2"'),'automatic MIDI on page reload');
+  assert.equal(await evaluate('document.querySelector(".fc-midi summary").textContent.includes("Cable Port 2")'),true);
   const screenshot=async name=>writeFile(path.join(temp,name+'.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
   const digit=async number=>{await send('Input.dispatchKeyEvent',{type:'keyDown',key:String(number),code:'Digit'+number,windowsVirtualKeyCode:48+number});await send('Input.dispatchKeyEvent',{type:'keyUp',key:String(number),code:'Digit'+number,windowsVirtualKeyCode:48+number});};
   const refresh=async()=>{await evaluate('document.querySelector("[data-fc-tab=study]").click()');await poll(()=>evaluate('!!document.querySelector("[data-fc=start]")'),'ready');};
@@ -67,8 +89,14 @@ try {
   await evaluate(`document.querySelector('[data-answer-midi="${card.noteMidi}"]').dispatchEvent(new MouseEvent('click',{bubbles:true}))`);await rate(2,card);
   // MIDI takes the same check/rate path and only answers once while held.
   card=await prepare({categories:['treble-notes'],direction:'forward',answerMode:'name'});
-  await evaluate(`{window.__midiPort=Object.assign(new EventTarget(),{id:'test-input',name:'Simulated piano',state:'connected'});const access=Object.assign(new EventTarget(),{inputs:new Map([['test-input',window.__midiPort]])});Object.defineProperty(navigator,'requestMIDIAccess',{configurable:true,value:async()=>access});document.querySelector('.fc-midi').open=true;document.querySelector('[data-fc=midi]').click();}`);
-  await poll(()=>evaluate('document.querySelector("#fc-midi-device")?.value==="test-input"'),'MIDI connected');
+  await evaluate(`document.querySelector('#fc-answer').value='D';__plug(__midiPort,'disconnected');`);
+  assert.equal(await evaluate('document.querySelector("#fc-midi-device").value'),'piano-1');
+  await evaluate("__plug(__otherPort,'disconnected')");
+  assert.equal(await evaluate('document.querySelector("[data-midi-hint]").hidden'),true);
+  await evaluate("__plug(__otherPort,'connected');__plug(__midiPort,'connected')");
+  assert.equal(await evaluate('document.querySelector("#fc-midi-device").value'),'piano-2','preferred port reclaimed');
+  assert.equal(await evaluate('document.querySelector("#fc-answer").value'),'D','unplug preserves typed answer');
+  assert.equal(await evaluate('document.querySelector("[data-midi-hint]").hidden'),false);
   await evaluate(`{const e=new Event('midimessage');e.data=new Uint8Array([144,${card.noteMidi},80]);window.__midiPort.dispatchEvent(e);}`);await rate(3,card);
   card=await prepare({categories:['keyboard-notes'],direction:'forward'});
   assert.equal(await evaluate('!!document.querySelector(".fc-midi-ready")'),false,'naming a pictured key never offers MIDI');
@@ -113,7 +141,8 @@ try {
   await typed('#fc-theory-answer','not the answer');await poll(()=>evaluate('document.querySelector(".fc-result")?.textContent.startsWith("Incorrect")'),'wrong text');
   assert.equal(await evaluate('document.querySelectorAll("[data-fc-grade]").length'),0);assert.equal((await request('flashcards')).history[0].grade,'again');
   // Drawing uses real pointer input and preserves strokes through pause/resume.
-  card=await prepare({categories:['clefs'],direction:'reverse'},c=>c.kind==='clef-drawing');
+  // Both beginner drawing cards can be buried by their alias siblings on the same day.
+  card=await prepare({categories:['clefs'],direction:'reverse',throughLesson:99},c=>c.kind==='clef-drawing');
   assert.equal(await evaluate('document.querySelectorAll("[data-drawing-pad] line").length'),5);
   const draw=async()=>{const box=await evaluate('{const b=document.querySelector("[data-drawing-pad]").getBoundingClientRect();({x:b.x,y:b.y,width:b.width,height:b.height})}');
     const pts=[[.12,.25],[.18,.2],[.24,.3],[.22,.45],[.14,.6]];
@@ -127,7 +156,7 @@ try {
   await poll(()=>evaluate('!!document.querySelector("[data-drawing-pad]")'),'drawing resumed');await evaluate('delete document.hidden');
   assert.equal(await evaluate('document.querySelectorAll(".fc-drawing-stroke").length'),1);
   await screenshot('draw-clef');await evaluate('document.querySelector("[data-fc=reveal]").click()');
-  assert.equal(await evaluate('document.querySelectorAll(".fc-drawing-comparison svg").length'),2);
+  assert.equal(await evaluate('document.querySelectorAll(".fc-drawing-comparison svg,.fc-drawing-comparison img").length'),2);
   assert.equal(await evaluate('document.querySelectorAll("[data-fc-grade]").length'),4);await screenshot('compare-clef');
   saved=await rate(4,card);assert.ok(saved.drawing[0].length>=5);assert.equal(saved.outcome,'self-rated');
   // A lost check response retains the original answer; a lost rating saves once.
@@ -172,9 +201,9 @@ try {
   await poll(()=>evaluate('!!document.querySelector("[data-free=start]")&&!document.querySelector("[data-free=start]").disabled'),'bass pool ready');
   free=await request('free-study');assert.ok(free.pool.length>0);assert.ok(free.pool.every(c=>c.clef==='bass'));
   await evaluate('document.querySelector("[data-free=start]").click()');await poll(()=>evaluate('!!document.querySelector("#free-answer")'),'bass question despite paused review category');
-  await evaluate(`{window.__freePort=Object.assign(new EventTarget(),{id:'free-input',name:'Simulated free-study piano',state:'connected'});const access=Object.assign(new EventTarget(),{inputs:new Map([['free-input',window.__freePort]])});Object.defineProperty(navigator,'requestMIDIAccess',{configurable:true,value:async()=>access});document.querySelector('.fc-midi').open=true;document.querySelector('[data-free=midi]').click();}`);
-  await poll(()=>evaluate('document.querySelector("#free-midi-device")?.value==="free-input"'),'free MIDI connected');
-  await evaluate(`{const e=new Event('midimessage');e.data=new Uint8Array([144,${free.pool[0].noteMidi},80]);window.__freePort.dispatchEvent(e);}`);
+  assert.equal(await evaluate('document.querySelector("#fc-midi-device").value'),'piano-2','Free study keeps preferred MIDI input');
+  assert.equal(await evaluate('__requests'),1,'one connection across study tabs');
+  await evaluate(`{const e=new Event('midimessage');e.data=new Uint8Array([144,${free.pool[0].noteMidi},80]);window.__midiPort.dispatchEvent(e);}`);
   await poll(()=>evaluate('document.querySelector("#free-response .fc-result")?.textContent.startsWith("Correct")'),'free MIDI answer');
   await poll(()=>evaluate('!!document.querySelector("#free-answer")'),'free continues after MIDI');
   await evaluate('document.querySelector("[data-free-setting=seconds]").value="3";document.querySelector("[data-free-setting=seconds]").dispatchEvent(new Event("change",{bubbles:true}))');
@@ -210,6 +239,8 @@ try {
   await poll(()=>evaluate('!!document.querySelector("#free-game-clock")&&!!document.querySelector("#free-answer")'),'game started');
   assert.equal(await evaluate('!!document.querySelector("[data-free=pause]")'),false,'a speed game cannot pause');
   assert.equal(await evaluate('document.querySelector("[data-free-setting=clef]").disabled'),true,'pool stays fixed for the round');
+  await evaluate(`{const e=new Event('midimessage');e.data=[144,60,90];__midiPort.dispatchEvent(e);}`);
+  assert.equal(await evaluate('!!document.querySelector("#free-answer")&&document.querySelector("#fc-midi-device").disabled'),true,'typing rounds ignore MIDI and keep settings locked');
   const activeGame=(await request('free-study')).activeGame;assert.equal(activeGame.endsAt-activeGame.startedAt,30000);
   for(const [value,score] of [[gameCard.noteName,1],['C8',0],[gameCard.noteName,1]]){
     await typed('#free-answer',value);await poll(()=>evaluate(`document.querySelector("#free-game-score")?.textContent==="${score}"&&!!document.querySelector("#free-answer")`),'game scores and immediately advances');
@@ -237,11 +268,10 @@ try {
   // MIDI has its own record, and ending a round early cannot set a best.
   await evaluate('document.querySelector("[data-free-setting=gameInput]").value="midi";document.querySelector("[data-free-setting=gameInput]").dispatchEvent(new Event("change",{bubbles:true}))');
   await poll(()=>evaluate('document.querySelector(".free-game-best strong")?.textContent==="—"'),'MIDI records are separate');
-  await evaluate(`{window.__gamePort=Object.assign(new EventTarget(),{id:'game-input',name:'Simulated game keyboard',state:'connected'});const access=Object.assign(new EventTarget(),{inputs:new Map([['game-input',window.__gamePort]])});Object.defineProperty(navigator,'requestMIDIAccess',{configurable:true,value:async()=>access});document.querySelector('.fc-midi').open=true;document.querySelector('[data-free=midi]').click();}`);
-  await poll(()=>evaluate('document.querySelector("#free-midi-device")?.value==="game-input"'),'game MIDI enabled');
+  await poll(()=>evaluate('document.querySelector("#fc-midi-device")?.value==="piano-2"'),'MIDI game ready after reload');
   await evaluate('Math.random=()=>0;document.querySelector("[data-free=start]").click()');await poll(()=>evaluate('!!document.querySelector("#free-game-clock")&&!!document.querySelector("[data-free=reveal]")'),'MIDI game question');
   assert.equal(await evaluate('!!document.querySelector("#free-answer")'),false);
-  await evaluate(`{const e=new Event('midimessage');e.data=new Uint8Array([144,${gameCard.noteMidi},80]);window.__gamePort.dispatchEvent(e);}`);
+  await evaluate(`{const e=new Event('midimessage');e.data=new Uint8Array([144,${gameCard.noteMidi},80]);window.__midiPort.dispatchEvent(e);}`);
   await poll(()=>evaluate('document.querySelector("#free-game-score")?.textContent==="1"&&!!document.querySelector("[data-free=reveal]")'),'MIDI point');
   await evaluate('document.querySelector("[data-free=stop-game]").click()');await poll(()=>evaluate('!!document.querySelector(".free-game-result")'),'stopped game');
   assert.equal((await request('free-study')).gameRecords.best,null);

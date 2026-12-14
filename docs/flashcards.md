@@ -50,7 +50,7 @@ Clef identification and alternative names are separate facts: â€œName this clefâ
 
 ## MIDI
 
-Enable MIDI from the Keyboard input panel, grant browser permission, and choose an input. Web MIDI is available in supported browsers such as Chrome/Brave on the local server. Inputs are tracked as devices connect and disconnect. Only note-on messages with nonzero velocity answer a staff-note or keyboard question; note-off, pedal and controller messages do not answer. Repeated note-on messages for a held key are ignored until release. Listeners are removed when leaving Flashcards.
+On first use, open **Keyboard input (MIDI)** and click **Enable MIDI input** to grant browser access. When the browser reports that permission is already granted, Flashcards connects automatically. Study and Free study share the input saved with the MIDI keyboard page. If a preferred input is missing, another connected port works until the preferred one returns. In the 30-second game, choose **MIDI keyboard** under **Answer with** to play a MIDI round. Only note-on messages with nonzero velocity answer a staff-note or find-a-key question. Note-off, pedal and controller messages do not answer. Repeated note-on messages for a held key are ignored until release. Listeners are removed when leaving Flashcards.
 
 MIDI answers do not require microphone access, an audio recording, an Anki add-on or an external service. No SysEx access is requested. This version checks individual pitches, not chord voicings, rhythm or expressive performance. Those can be additional question types later. Automated checks simulate the Web MIDI input event path; physical keyboard and cable setup still need checking with the learner's device.
 
