@@ -49,12 +49,14 @@ export function notation(exercise, showFingering = true, {barOffset = 0, hands =
   const bars = measures(exercise), height = hands.length === 2 ? 300 : 175;
   let html = '';
   for (let row = 0; row < bars.length; row += 2) {
-    const barWidth = bars[row + 1] ? 320 : 640;
+    const single = !bars[row + 1];
+    const width = single ? 490 : 632;
+    const barWidth = (width - 154) / (single ? 1 : 2);
     let drawing = hands.length === 2 ? '<path d="M15 65 C3 65 15 140 3 150 C15 160 3 235 15 235 M20 65 V235" class="staff-line"/>' : '';
     hands.forEach((hand, handIndex) => {
       const bottom = 105 + handIndex * 130, top = bottom - 40;
       drawing += `<text x="12" y="${top - 18}" font-size="12">${hand === 'right' ? 'Right hand' : 'Left hand'}</text>`;
-      for (let y = top; y <= bottom; y += 10) drawing += `<path d="M20 ${y}H775" class="staff-line"/>`;
+      for (let y = top; y <= bottom; y += 10) drawing += `<path d="M20 ${y}H${width - 24}" class="staff-line"/>`;
       const anchor = hand === 'left' ? top + 10 : bottom - 10;
       drawing += `<g class="${hand === 'left' ? 'bass' : 'treble'}-clef" data-anchor-y="${anchor}" transform="translate(27 ${anchor})"><path d="${musicGlyphs[hand === 'left' ? 'bass' : 'treble']}" transform="scale(.04 -.04)" fill="currentColor"/></g>`;
       if (keySharp) drawing += accidental('sharp',76,hand==='left'?top+10:top,'key-signature');
@@ -76,7 +78,7 @@ export function notation(exercise, showFingering = true, {barOffset = 0, hands =
             accidentals.set(pitchId, sharp);
             for (let ly = bottom + 10; ly <= y; ly += 10) drawing += `<path d="M${x - 12} ${ly}h24" class="staff-line"/>`;
             for (let ly = top - 10; ly >= y; ly -= 10) drawing += `<path d="M${x - 12} ${ly}h24" class="staff-line"/>`;
-            drawing += `<ellipse cx="${x}" cy="${y}" rx="${beats === 4 ? 9 : 7}" ry="5" transform="rotate(-20 ${x} ${y})" class="${beats >= 2 ? 'open-note' : 'note-ink'}"/>`;
+            drawing += `<ellipse cx="${x}" cy="${y}" rx="${beats === 4 ? 7 : 6}" ry="${beats >= 2 ? 3.5 : 4.1}" transform="rotate(-15 ${x} ${y})" class="${beats >= 2 ? 'open-note' : 'note-ink'}"/>`;
             if ([1.5, 3].includes(beats)) drawing += `<circle class="augmentation-dot" cx="${x + 14}" cy="${(bottom - y) % 10 === 0 ? y - 5 : y}" r="2"/>`;
             if (showFingering && n.finger) drawing += `<text x="${x + (notes.length > 1 ? (notes.indexOf(n) * 14 - 7) : 0)}" y="${top - 18}" text-anchor="middle" font-size="12" class="score-fingering">${n.finger}</text>`;
           });
@@ -84,7 +86,7 @@ export function notation(exercise, showFingering = true, {barOffset = 0, hands =
             const ys = notes.map(n => noteY(n.midi, bottom, hand));
             const high = Math.min(...ys), low = Math.max(...ys);
             const down = (high + low) / 2 <= bottom - 20;
-            const stemX = x + (down ? -6 : 6), stemStart = down ? high : low, stemEnd = down ? low + 30 : high - 30;
+            const stemX = x + (down ? -5.6 : 5.6), stemStart = down ? high : low, stemEnd = down ? low + 30 : high - 30;
             drawing += `<path d="M${stemX} ${stemStart}V${stemEnd}" class="note-stem"/>`;
             if (beats === .5) drawing += `<path d="M${stemX} ${stemEnd}q14 ${down ? -8 : 8} 4 ${down ? -19 : 19}" class="note-stem"/>`;
           }
@@ -93,7 +95,7 @@ export function notation(exercise, showFingering = true, {barOffset = 0, hands =
         drawing += `<path d="M${130 + (b + 1) * barWidth} ${top}V${bottom}" class="staff-line"/>`;
       }
     });
-    html += `<div class="score-scroll"><svg class="notation-display" viewBox="0 0 800 ${height}" role="img" aria-label="${esc(exercise.title)}. Bars ${barOffset + row + 1} to ${barOffset + Math.min(row + 2, bars.length)}. Four beats per bar.">${drawing}</svg></div>`;
+    html += `<div class="score-scroll"><svg class="notation-display" data-bars="${single ? 1 : 2}" viewBox="0 14 ${width} ${height - 29}" role="img" aria-label="${esc(exercise.title)}. Bars ${barOffset + row + 1} to ${barOffset + Math.min(row + 2, bars.length)}. Four beats per bar.">${drawing}</svg></div>`;
   }
   return html;
 }

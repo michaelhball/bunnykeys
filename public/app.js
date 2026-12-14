@@ -307,6 +307,7 @@ async function route() {
   midiLesson?.destroy();midiLesson=null;
   flashcardReview?.destroy(); flashcardReview=null;
   midiMonitor?.destroy(); midiMonitor=null;
+  if (recorder && !recorder.active && !recorder.busy && !recorder.pending) recorder.root.remove();
   stopSounds(); currentSong = null; currentExercise = null; currentStep=0; stepFrames.clear(); selectedStepFrame=null;
   const hash = location.hash.slice(1) || 'today';
   const section = hash.startsWith('song/') ? 'songs' : ['course', 'journal', 'songs', 'resources', 'flashcards', 'midi'].includes(hash) ? hash : 'today';
@@ -314,7 +315,15 @@ async function route() {
   $('#breadcrumb').textContent = { today: 'Your piano practice', course: 'Your course', journal: 'Practice journal', songs: 'Songs', resources: 'Resources', flashcards: 'Flashcards', midi: 'MIDI keyboard' }[section];
   try {
     if (section === 'course') showCourse();
-    else if (section === 'journal') showJournal();
+    else if (section === 'journal') {
+      showJournal();
+      if (!recorder) {
+        const panel = document.createElement('section');
+        panel.id = 'practice-recordings';
+        recorder = new PracticeRecorder(panel, {sound, prepareSound:audioReady, stopPlayback:stopSounds, context:()=>'Practice', notify:toast});
+      }
+      main.after(recorder.root);
+    }
     else if (section === 'songs') await showSongs(hash.startsWith('song/') ? hash.slice(5) : null);
     else if (section === 'resources') showResources();
     else if (section === 'flashcards') await showFlashcards();
@@ -339,7 +348,7 @@ async function saveMidiSettings(settings) {
 }
 function showMidi() {
   currentLesson=null;
-  main.innerHTML=`${intro('MIDI INPUT','MIDI keyboard','See the notes you play, including chords and sustain.')}<section class="card" id="midi-monitor"></section><section class="card"><h2>Practise with MIDI</h2><p><a href="#flashcards">Flashcards and free study</a>: play the note shown on the staff. Staff questions check the octave too.</p><p><a href="#today">Lessons</a>: open <strong>Check my notes · MIDI</strong> below the exercise. Practise pitches, or make a timed take with optional rhythm and expression targets.</p><p>To save a take, open <strong>Record practice</strong> below, connect MIDI, select the input, then Record. Saved MIDI can be replayed with the site’s sounds or downloaded.</p><p class="fine">MIDI carries note and pedal messages, not your keyboard’s audio. Computer sound is optional; leave it off to use your keyboard’s own speakers.</p></section>`;
+  main.innerHTML=`${intro('MIDI INPUT','MIDI keyboard','See the notes you play, including chords and sustain.')}<section class="card" id="midi-monitor"></section><section class="card"><h2>Practise with MIDI</h2><p><a href="#flashcards">Flashcards and free study</a>: play the note shown on the staff. Staff questions check the octave too.</p><p><a href="#today">Lessons</a>: open <strong>Check my notes · MIDI</strong> below the exercise. Practise pitches, or make a timed take with optional rhythm and expression targets.</p><p>To save a take, open <a href="#journal">Practice journal</a> and expand <strong>Recordings</strong>, connect MIDI, select the input, then Record. Saved MIDI can be replayed with the site’s sounds or downloaded.</p><p class="fine">MIDI carries note and pedal messages, not your keyboard’s audio. Computer sound is optional; leave it off to use your keyboard’s own speakers.</p></section>`;
   midiMonitor=new MidiMonitor($('#midi-monitor'),{settings:state.settings.midiMonitor,saveSettings:saveMidiSettings});
 }
 async function audioReady() { await sound.ready(state.settings.soundPreset || 'piano'); }
@@ -722,10 +731,6 @@ async function init() {
     elapsed = state.settings?.timer?.elapsed || 0; timerStarted = state.settings?.timer?.startedAt || null;
     clearInterval(practiceTimer); if (timerStarted) practiceTimer = setInterval(updateTimer, 1000);
     updateStats(); await route();
-    if (!recorder) {
-      const panel=document.createElement('section');panel.id='practice-recordings';main.after(panel);
-      recorder=new PracticeRecorder(panel,{sound,prepareSound:audioReady,stopPlayback:stopSounds,context:()=>currentSong?.title||(currentLesson?`Lesson ${currentLesson.id}: ${currentLesson.title}`:'Practice'),notify:toast});
-    }
   }
   catch (error) { main.innerHTML = `<section class="card empty-state"><h1>Cannot connect to the server</h1><p>${esc(error.message)}</p><p>Start the local server, then reload this page.</p><button class="button primary" id="reload">Try again</button></section>`; $('#reload').addEventListener('click', init); }
 }

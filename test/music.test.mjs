@@ -47,10 +47,10 @@ test('available lesson exercises have complete bars, matching hand keyboards, an
 test('treble and bass landmarks use the expected staff positions', () => {
   const svg = notation({ title: 'Landmarks', events: [{beats:1,right:[{midi:60}],left:[{midi:48}]},{beats:1,right:[{midi:62}],left:[{midi:50}]},{beats:2,right:[{midi:64}],left:[{midi:52}]}] });
   assert.match(svg, /cx="150" cy="115"/, 'middle C sits on the ledger line below treble staff');
-  assert.match(svg, /cx="304" cy="110"/, 'D4 is below the bottom treble line');
-  assert.match(svg, /cx="458" cy="105"/, 'E4 is the bottom treble line');
+  assert.match(svg, /cx="228" cy="110"/, 'D4 is below the bottom treble line');
+  assert.match(svg, /cx="306" cy="105"/, 'E4 is the bottom treble line');
   assert.match(svg, /cx="150" cy="220"/, 'C3 is the second bass space');
-  assert.match(svg, /cx="304" cy="215"/, 'D3 is the middle bass line');
+  assert.match(svg, /cx="228" cy="215"/, 'D3 is the middle bass line');
 });
 
 test('score playhead is a dot; piano view avoids note-name grids and sheet music',async()=>{

@@ -69,6 +69,20 @@ try {
       })()`);
       assert.ok(ok, 'step '+label);
     };
+    assert.equal(await evaluate('!!document.querySelector("#practice-recordings")'),false);
+    if(lesson.id===8) {
+      await jump('Read a chord');
+      // A rotated bounding rectangle is taller than the ellipse itself.
+      const boxes = await evaluate(`[...document.querySelectorAll(".lesson-task:not([hidden]) ellipse.open-note")].map(e=>{
+        const m=e.getScreenCTM(), x=e.rx.baseVal.value, y=e.ry.baseVal.value;
+        const mid=new DOMPoint(e.cx.baseVal.value,e.cy.baseVal.value).matrixTransform(m);
+        const r=Math.hypot(m.b*x,m.d*y)+parseFloat(getComputedStyle(e).strokeWidth)*Math.hypot(m.b,m.d)/2;
+        return {width:2*Math.hypot(m.a*x,m.c*y),top:mid.y-r,bottom:mid.y+r};
+      }).sort((a,b)=>a.top-b.top)`);
+      assert.equal(boxes.length,3);
+      assert.ok(boxes[0].width>16 && boxes.slice(1).every((b,i)=>b.top>boxes[i].bottom),'legible, separate chord notes '+JSON.stringify(boxes));
+      await writeFile(path.join(temp,'chord.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    }
     if(lesson.id===7) {
       assert.match(await evaluate('document.querySelector("#task-title").textContent'),/Warm up/);
       assert.equal(await evaluate('document.querySelectorAll(".lesson-task:not([hidden]) figure").length'),1);
