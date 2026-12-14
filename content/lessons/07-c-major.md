@@ -1,85 +1,84 @@
-## Your goal
+## Warm up with two bars from Lesson 6
 
-Play one octave of C major, then use its notes in an eight-bar melody. This is the first lesson in which the right hand moves out of its starting position. Work without the left hand.
+**Right hand only for this lesson.** Put your thumb on middle C (C4) and rest one finger over each white key up to G. Play **C D E G | F E D C** once, one note per beat. Try it before pressing Listen. Play as slowly as you need.
 
-## Warm-up from Lesson 6
-
-Use just the two bars printed here. Keep your left hand resting. Put your right thumb on middle C (C4) and rest one finger over each white key up to G4. Play **C D E G | F E D C** once, one note per beat.
-
-Watch the last note of bar 1 and the first note of bar 2. From E, **skip F** and play G with your little finger. Step back to F with your ring finger. G is on the second line from the bottom. F is in the space just below it. If you can play **E–G–F–E** without pausing, the warm-up is done. Otherwise practise just those four notes, then try the two bars again.
+In bar 1, skip F to reach G with your little finger. Start bar 2 by stepping back to F with your ring finger. If you pause between bars, play just **E G F E**, then try both bars again. Move on when the beat stays steady through G and F.
 
 <!-- score: main bars=1-2 hands=right lesson=6 -->
 
-## Lesson 7 · Move past G
+## Move your thumb under your hand
 
-The next exercise starts again on middle C. This time the goal is to play **every white key** up to the next C (C5) and back down. These eight different pitches form the C major scale. A4 is in the second space on the treble staff, B4 is on the middle line and C5 is in the third space.
+In the warm-up your little finger played G. Now you need to reach three white keys farther, up to the next C. To free up fingers, change which finger plays F.
 
-In the warm-up your little finger reached G. To keep going up to C5, you need to move your hand earlier. Try these two bars from Exercise B slowly, without a metronome.
+**First bar.** Start on D with your index finger. Play E with your middle finger. Move your hand right and pass your thumb under to play F. Play G with your index finger. Stop there.
 
-1. **Going up.** Start on D with your index finger. Play E with your middle finger. Move your hand to the right as your thumb passes under to play F. Play G with your index finger.
-2. **Coming down.** Play G again, then F with your thumb. Move your hand left and bring your middle finger over your thumb to play E. Finish on D with your index finger.
+**Second bar.** Play G again, then F with your thumb. Move your hand left and bring your middle finger over your thumb to play E. Finish on D with your index finger.
 
 <!-- score: crossing bars=1-2 hands=right -->
 
-Let your forearm follow your hand. If the crossing feels awkward, pause after E, lift your hand slightly and place your thumb on F. Try the movement again without twisting your wrist.
+Now play both bars together. Listen for a pause or a louder note on E–F or F–E. If you hear one, slow down and let your forearm follow your hand sideways. Move on when those two notes sound as even as the others.
 
-## Exercise A · C major scale
+## Play up the C major scale
 
-Start here with your right thumb back on middle C. Use the scores below and play slowly without a metronome. Bars 1–4 are the scale. The melody starts at bar 5.
+Play every white key from middle C to the next C, one note per beat. This is one octave of the C major scale.
 
-1. **Play up from middle C to C5.** Play one note per beat. After your middle finger plays E, use your thumb on F as you just practised. Finish on C5 with your little finger.
+Play C D E with thumb, index and middle fingers. Pass your thumb under to F. Play G A B C with your four remaining fingers. Stop on C5. On the staff, A4 sits in the second space, B4 on the middle line and C5 in the third space.
 
 <!-- score: main bars=1-2 hands=right -->
 
-2. **Come back down.** Start on C5 with your little finger. When your thumb reaches F, bring your middle finger over to E. Finish with your thumb on middle C.
+## Play back down
+
+Start with your little finger on C5. Play down to F with your thumb. Bring your middle finger over to E, then play D and middle C.
 
 <!-- score: main bars=3-4 hands=right -->
 
-3. **Join the two directions.** Play these four bars without stopping. Your little finger plays **C5 twice**. Play it on **beat 4 of bar 2**, release the key, then play it again on **beat 1 of bar 3**. Listen for two separate notes with no extra beat between them.
+## Join both directions
+
+Play all four bars once, one note per beat. At the end of bar 2 release C5 and play it again on the first beat of bar 3. Check that the beat stays even as you cross between E and F. Use **Listen** to compare.
 
 <!-- score: main bars=1-4 hands=right -->
 
-## Exercise A · Eight-bar melody
+If you still need to stop at the crossing, choose step 2 from the step menu. You can finish here today and start with the melody next time.
 
-1. **Bars 5–8.** Play bars 5–6, then 7–8. These start like the scale. In bar 8, hold D through counts 3 and 4 instead of going straight on to C.
+## Play the first half of the melody
+
+Start on middle C again. Play bars 5–6, then 7–8. This starts like the scale. In bar 8, hold D through counts 3 and 4. Join all four bars when you can count through that last D.
 
 <!-- score: main bars=5-8 hands=right -->
 
-2. **Bars 9–12.** Play C–E–G with fingers 1–3–5 in bar 9. Move the whole hand to the right so your thumb is on F for bar 10. Play F–A–C5 with the same fingers. Come down to F in bar 11, then cross your middle finger over to E for bar 12.
+## Play the second half of the melody
+
+Play C–E–G with fingers 1–3–5 in bar 9. Hold G for two beats. Release it and move your hand right so your thumb plays F on the next beat 1. Play F–A–C5 with the same fingers. Come down to F in bar 11, then cross your middle finger over to E in bar 12. Hold the final C for two beats.
 
 <!-- score: main bars=9-12 hands=right -->
 
-3. **Join bars 8 and 9.** Hold D for two beats, then play C and E. Count **3 4 1 2** aloud.
+## Connect bars 8 and 9
+
+Start on D halfway through bar 8. Hold D for two beats, then play C and E in bar 9. Count **3 4 1 2** aloud. Once C lands on beat 1, play both bars from the beginning of bar 8.
 
 <!-- score: main bars=8-9 hands=right -->
 
-4. **Join bars 9 and 10.** Hold G for two beats. Release it and move your hand so your thumb plays F on the next beat 1. Follow with A on beat 2.
+## Play the eight-bar melody
 
-<!-- score: main bars=9-10 hands=right -->
-
-5. **Play the whole melody.** Start at bar 5. Try it once before listening, then compare your timing with the player below.
+Play bars 5–12 from the score below. Keep counting through the held notes and listen for a steady beat as you move your hand. If you lose your place, practise the bar before and the bar after the gap together, then try the melody again.
 
 <!-- score: main bars=5-12 hands=right -->
 
-## Hear and read
+You’ve finished the main exercise when you can play both halves and the join. To hear the scale and melody together, open **Full exercise**. You can also use MIDI there.
 
-Play C4, then C5. They share a note name but differ in height. Now play C D E F G A B C slowly and sing or hum along if comfortable. The scale sounds settled on its final C.
+## How the scale is built
 
-A **semitone** is the distance to the next keyboard key, including black keys. A **whole tone** is two semitones. E–F and B–C are the neighbouring white-key semitones. The major-scale pattern is **whole, whole, half, whole, whole, whole, half**; “half step” means semitone. You do not need to build scales in other keys yet.
+Play E–F and B–C. Each pair is a **semitone** apart. There is no key between them. Now play C–D. The black key between them makes that distance two semitones, or a **whole tone**.
 
-[Musictheory.net: major scales](https://www.musictheory.net/lessons/21) shows this pattern. Focus on C major and then return to the keyboard.
+Follow the white keys from C to C. The pattern is **whole, whole, half, whole, whole, whole, half**. A half step is a semitone. [Musictheory.net shows this pattern on the keyboard](https://www.musictheory.net/lessons/21).
 
-## Check exercise A
+<!-- extra -->
 
-Find A4, B4 and C5 from the staff without finger numbers. Play the scale slowly, then the eight-bar melody. Log the specific crossing or position change that needs another session. Recheck it tomorrow, even if you continue to Lesson 8 today.
-
-## Apply the scale in other music
-
-The A–D buttons open four separate studies. A contains the scale and melody described above. The other studies let you test the same movements in different musical settings.
+Choose one exercise if you want more practice. Each has its own bar numbers.
 
 ### B · Crossings in short phrases
 
-The first two bars are D–E–F–G, then G–F–E–D. This puts the thumb crossing inside a phrase, rather than always starting from C. Bars 3–4 approach the same movement from C and return to it.
+The first two bars are D–E–F–G, then G–F–E–D. These are the two bars from step 2. Bars 3–4 approach the same movement from C and return to it.
 
 <!-- score: crossing bars=1-4 hands=right -->
 
@@ -87,11 +86,11 @@ First play without a fixed pulse. Notice whether the wrist twists or the thumb r
 
 ### C · Two positions, one melody
 
-This eight-bar melody alternates the notes of C4–E4–G4 and F4–A4–C5. Use fingers 1–3–5 after moving the whole hand into the appropriate position. The descending versions reverse that order. Each bar ends with a half note, so prepare the next position while listening to the held note, then release and move.
+This eight-bar melody alternates the notes of C4–E4–G4 and F4–A4–C5. Use fingers 1–3–5 after moving the whole hand into the appropriate position. The descending versions reverse that order. Each bar ends with a half note. Prepare the next position while listening to the held note, then release and move.
 
 <!-- score: broken-shapes bars=1-4 hands=right -->
 
-Test bars 1–2 and 6–7 as separate joins. These are position changes, rather than the thumb crossing used in the scale.
+Test bars 1–2 and 6–7 as separate joins. Move your whole hand between these shapes.
 
 <!-- score: broken-shapes bars=6-7 hands=right -->
 
@@ -99,14 +98,8 @@ Test bars 1–2 and 6–7 as separate joins. These are position changes, rather 
 
 This new piece combines steps, skips and changes of position. Plan the movements once with **Show fingering**, then hide the numbers and read the pitches. The keyboard view remains available to check a position.
 
-Before bar 2, move the thumb to G4 for the rising G–A–B–C5 group. Before bar 3, prepare finger 5 on C5 for its descending answer. Bars 5–6 use the F4–C5 area; bars 7–8 return toward middle C. Practise each arrival in its musical context, starting one or two notes before it.
+Before bar 2, move the thumb to G4 for the rising G–A–B–C5 group. Before bar 3, prepare finger 5 on C5 for its descending answer. Bars 5–6 use the F4–C5 area. Bars 7–8 return toward middle C. Practise each arrival in its musical context, starting one or two notes before it.
 
 <!-- score: reading-piece bars=1-4 hands=right -->
 
 <!-- score: reading-piece bars=5-8 hands=right -->
-
-## How much to practise
-
-Use about 5 minutes for B, 10 for A, 10 for C, and 10 for D, across one or more sessions. A full lesson can take several days. Test one crossing again after doing a different exercise; this checks recall more effectively than immediately repeating it many times.
-
-Finish by playing one scale and one melody. If the scale is comfortable but the melody is not, keep working on the melody's particular position changes rather than making the scale faster.

@@ -32,7 +32,7 @@ Right thumb on C4; fingers 2–5 over D4–G4. The first note is E4 with finger 
 
 Listen to its first two bars without watching the keyboard. Try to find them by ear, then check the score. If you already remember the tune, hum the intended sound before playing it. The task is to connect sound with keys, not to forget what you have learned.
 
-Read the whole theme, retaining its dotted endings. When the notes are familiar, select B.
+Read the whole theme, retaining its dotted endings. When the notes are familiar, press Next to play the theme in G.
 
 <!-- score: main bars=3-8 hands=right -->
 

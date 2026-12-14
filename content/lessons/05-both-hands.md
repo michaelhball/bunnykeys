@@ -45,7 +45,7 @@ Play both bars twice at a comfortable tempo. Check that the left hand starts onl
 
 ## Continue with three different exercises
 
-Use the exercise buttons above the player. A is the short coordination example described above. B, C and D each load new music, with their own score, keyboard view and numbered instructions.
+Use Next to reach each exercise. A is the short coordination example described above. B, C and D each load new music, with their own score, keyboard view and numbered instructions.
 
 ### B · One hand answers the other
 

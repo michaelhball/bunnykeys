@@ -91,6 +91,10 @@ test('course, journal, drafts, checkpoints and settings survive a server restart
   assert.equal((await request('/api/state')).data.settings.songView, 'notes');
   assert.equal((await request('/api/settings', 'PUT', {lessonFingering:{lessonId:7,show:'yes'}})).status,400);
   await request('/api/settings', 'PUT', {lessonFingering:{lessonId:7,show:true}});
+  for (const step of [{lessonId:7,index:-1},{lessonId:7,index:0.5},{lessonId:13,index:0},null]) {
+    assert.equal((await request('/api/settings','PUT',{lessonStep:step})).status,400);
+  }
+  await request('/api/settings','PUT',{lessonStep:{lessonId:7,index:3}});
   assert.equal((await request('/api/settings','PUT',{lessonStudy:{lessonId:5,studyId:'missing'}})).status,400);
   assert.equal((await request('/api/settings','PUT',{lessonStudy:{lessonId:13,studyId:'main'}})).status,400);
   await request('/api/settings','PUT',{lessonStudy:{lessonId:5,studyId:'short-piece'}});
@@ -199,6 +203,7 @@ test('course, journal, drafts, checkpoints and settings survive a server restart
   assert.equal(saved.settings.timer.elapsed, 42);
   assert.equal(saved.settings.songView, 'notation');
   assert.equal(saved.settings.lessonFingerings['7'], true);
+  assert.equal(saved.settings.lessonSteps[7],3);
   assert.equal(saved.settings.lyricVerses['amazing-grace'],2);
   assert.equal(saved.settings.songFingerings['amazing-grace'],true);
   assert.equal(saved.settings.soundPreset,'electric');

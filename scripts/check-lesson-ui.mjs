@@ -40,7 +40,41 @@ try {
     const studies=[{id:'main',exercise:lesson.exercise},...lesson.studies];
     assert.equal(await evaluate('document.querySelectorAll("#lesson-study button").length'),studies.length);
     assert.ok(await evaluate('document.querySelectorAll("#lesson-steps .lesson-score-reference").length')>0);
+    const jump = async label => {
+      const ok = await evaluate(`(() => {
+        const s=document.querySelector('#task-select');
+        const index=[...s.options].findIndex(x=>x.textContent.includes(${JSON.stringify(label)}));
+        if(index<0)return false;
+        s.selectedIndex=index;s.dispatchEvent(new Event('change',{bubbles:true}));
+        return document.querySelectorAll('.lesson-task:not([hidden])').length===1;
+      })()`);
+      assert.ok(ok, 'step '+label);
+    };
+    assert.equal(await evaluate('document.querySelector("#player-panel").hidden'),true);
+    if(lesson.id===7) {
+      assert.match(await evaluate('document.querySelector("#task-title").textContent'),/Warm up/);
+      assert.equal(await evaluate('document.querySelectorAll(".lesson-task:not([hidden]) figure").length'),1);
+      assert.equal(await evaluate('document.querySelector(".lesson-task:not([hidden]) figure").dataset.sourceLesson'),'6');
+      await writeFile(path.join(temp,'warmup.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+      await evaluate('document.querySelector("[data-action=task-next]").click()');
+      await poll(async()=>(await (await fetch(base+'/api/state')).json()).settings.lessonSteps?.[7]===1,'saved step');
+      await send('Page.reload');
+      await poll(()=>evaluate('document.querySelector("#task-title")?.textContent.includes("thumb under")'),'resume on crossing');
+      await writeFile(path.join(temp,'crossing.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+      await evaluate('document.querySelector("[data-action=guide-fingering]").click()');
+      await poll(()=>evaluate('!!document.querySelector(".lesson-task:not([hidden]) .score-fingering")'),'guide shows fingers');
+      await evaluate('document.querySelector("[data-action=guide-fingering]").click()');
+      await poll(()=>evaluate('!document.querySelector(".lesson-task:not([hidden]) .score-fingering")'),'guide hides fingers');
+      await evaluate('document.querySelector("[data-action=task-back]").click()');
+      assert.match(await evaluate('document.querySelector("#task-title").textContent'),/Warm up/);
+      await jump('Join both directions');
+      await evaluate('document.querySelector(".lesson-task:not([hidden]) [data-action=lesson-reference]").click()');
+      await poll(()=>evaluate('!document.querySelector("#player-panel").hidden'),'open full score');
+      await evaluate('document.querySelector("[data-action=lesson-return]").click()');
+      assert.match(await evaluate('document.querySelector("#task-title").textContent'),/Join both/);
+    }
     if(lesson.id===6) {
+      await jump('B · Steps and skips');
       await evaluate(`document.querySelector('[data-score-reference="steps-skips"][data-bars="3-4"]').scrollIntoView({behavior:'instant',block:'center'})`);
       await writeFile(path.join(temp,'lesson-6-reference.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
       await evaluate(`document.querySelector('[data-score-reference="steps-skips"] [data-action="lesson-reference"]').click()`);
@@ -50,6 +84,7 @@ try {
       await poll(()=>evaluate('!document.querySelector("#lesson-steps .score-fingering")'),'reference fingering hidden');
       await evaluate('document.querySelector("[data-action=lesson-fingering]").click()');
       await poll(()=>evaluate('!!document.querySelector("#lesson-steps .score-fingering")'),'reference fingering shown');
+      await evaluate('document.querySelector("[data-action=lesson-return]").click()');
       await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
       await evaluate(`document.querySelector('[data-score-reference="steps-skips"][data-bars="3-4"]').scrollIntoView({behavior:'instant',block:'center'})`);
       assert.ok(await evaluate('document.documentElement.scrollWidth<=innerWidth'),'no horizontal page overflow');
@@ -58,6 +93,7 @@ try {
       await evaluate(`(async()=>{const {SoundEngine}=await import('/sound.js');const start=SoundEngine.prototype.start;window.__tones=[];SoundEngine.prototype.start=function(midi,options={}){window.__tones.push({midi,...options});return start.call(this,midi,options);};})()`);
       await evaluate(`{const input=document.querySelector('.lesson-audio-tempo');input.value=180;input.dispatchEvent(new Event('change',{bubbles:true}));}`);
       await poll(async()=>(await (await fetch(base+'/api/state')).json()).settings.melodyTempo===180,'local tempo saved');
+      await jump('New notes');
       const local='[data-score-reference="main"][data-bars="1-2"][data-hands="right"]';
       await evaluate(`document.querySelector('${local} [data-action="lesson-audio"]').click()`);
       await poll(()=>evaluate('!!document.querySelector(".lesson-score-reference.audio-playing .score-event.sounding")'),'excerpt playback');
@@ -68,6 +104,7 @@ try {
       await evaluate(`document.querySelector('#lesson-study [data-study="main"]').click()`);
       await poll(()=>evaluate('!document.querySelector("#lesson-study button:disabled")'),'restore exercise A');
       assert.equal(await evaluate('document.querySelectorAll("#lesson-player .notation-display").length'),4,'all eight bars restored');
+      await jump('Listening practice');
       await evaluate(`window.__tones=[];document.querySelector('[data-ear-id="ending"] [data-part="ending"]').click()`);
       await poll(()=>evaluate('!!document.querySelector(".lesson-ear-card.audio-playing")'),'ear count-in');
       assert.equal(await evaluate('document.querySelector("[data-ear-id=ending] .ear-answer").hidden'),true);
@@ -78,6 +115,7 @@ try {
       assert.equal(await evaluate('document.querySelector("[data-ear-id=ending] .ear-answer").hidden'),false);
       await evaluate(`document.querySelector('[data-ear-id="ending"]').scrollIntoView({behavior:'instant',block:'center'})`);
       await writeFile(path.join(temp,'lesson-6-listening.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+      await jump('New notes');
       await evaluate(`document.querySelector('${local} [data-action="lesson-audio"]').click()`);
       await poll(()=>evaluate('!!document.querySelector(".audio-playing")'),'start local again');
       await evaluate('document.querySelector("[data-action=melody]").click()');
@@ -85,6 +123,7 @@ try {
       await evaluate('document.querySelector("[data-action=melody]").click()');
       console.log('Mini-player notes, count-in, hidden answers, independent selection and return to eight bars passed');
     }
+    await evaluate('document.querySelector("[data-action=full-player]").click()');
     for(const study of studies) {
       await evaluate(`document.querySelector('#lesson-study [data-study="${study.id}"]').click()`);
       await poll(()=>evaluate('!document.querySelector("#lesson-study button:disabled")'),'save exercise');
@@ -103,6 +142,7 @@ try {
     await writeFile(path.join(temp,'lesson-'+lesson.id+'.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
     await evaluate('window.__oldLessonDocument=true');await send('Page.reload');
     await poll(()=>evaluate('!window.__oldLessonDocument&&document.querySelector("#lesson-study")?.dataset.study==='+JSON.stringify(studies.at(-1).id)),'saved selection after reload');
+    await evaluate('document.querySelector("[data-action=full-player]").click()');
     await evaluate('document.querySelector("[data-action=melody]").click()');
     await poll(()=>evaluate('!!document.querySelector("#lesson-player .score-event.sounding")'),'playback');
     await evaluate('document.querySelector("[data-action=melody]").click()');

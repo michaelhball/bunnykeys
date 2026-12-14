@@ -48,7 +48,7 @@ Can you find both shapes without the player, start their notes together, and rel
 
 ## Use the chords in three different ways
 
-A introduces the two block-chord shapes. Select B, C or D to load a different score and demonstration rather than improvising an unspecified variation.
+A introduces the two block-chord shapes. The next steps use the same shapes in three short pieces. Each has its own demonstration.
 
 ### B · Broken-chord accompaniment
 

@@ -54,23 +54,30 @@ export function scoreReferences(lesson, lessons = [lesson]) {
   });
 }
 
-export function lessonAudioControls(tempo, actions) {
-  return `<div class="lesson-audio-controls">${actions}<label>Tempo <input class="lesson-audio-tempo" type="number" min="30" max="180" step="1" value="${tempo}"> BPM</label></div><p class="fine lesson-audio-status" role="status" aria-live="polite"></p>`;
+export function lessonAudioControls(tempo, actions, link = '') {
+  return `<div class="lesson-audio-controls">${actions}<label>Tempo <input class="lesson-audio-tempo" type="number" min="30" max="180" step="1" value="${tempo}"> BPM</label>${link}</div><p class="fine lesson-audio-status" role="status" aria-live="polite"></p>`;
 }
 
 export function lessonBody(lesson, lessons, showFingering, tempo = 60) {
-  let html = '', cursor = 0;
+  let html = '', cursor = 0, extra = false;
+  function instructions(text) {
+    const [main, more] = text.split('<!-- extra -->');
+    if (more === undefined) return markdown(main);
+    extra = true;
+    return markdown(main) + '<details class="lesson-extra"><summary>Optional exercises</summary>' + markdown(more);
+  }
   for (const [index, ref] of scoreReferences(lesson, lessons).entries()) {
-    html += markdown(lesson.markdown.slice(cursor, ref.match.index));
+    html += instructions(lesson.markdown.slice(cursor, ref.match.index));
     const label = `${ref.source.id !== lesson.id ? `Lesson ${ref.source.id} · ` : ''}${ref.study.title} · ${ref.from === ref.to ? `bar ${ref.from}` : `bars ${ref.from}–${ref.to}`}`;
     const hands = ref.hands.length === 2 ? 'Both hands' : `${ref.hands[0] === 'right' ? 'Right' : 'Left'} hand`;
     const open = ref.source.id === lesson.id
-      ? `<button class="text-button dark" data-action="lesson-reference" data-study="${esc(ref.study.id)}">Open full exercise in main player ↑</button>`
-      : `<a class="button small outline" href="#lesson/${ref.source.id}">Open Lesson ${ref.source.id}</a>`;
-    html += `<figure class="lesson-score-reference" data-reference-index="${index}" data-score-reference="${esc(ref.study.id)}" data-source-lesson="${ref.source.id}" data-bars="${ref.from}-${ref.to}" data-hands="${ref.hands.join(' ')}"><figcaption>${esc(label)}<span>${hands}</span></figcaption>${notation(ref.exercise, showFingering, {barOffset: ref.from - 1, hands: ref.hands})}${lessonAudioControls(tempo,'<button class="button small outline" data-action="lesson-audio">▷ Listen to these bars</button>')}${open}</figure>`;
+      ? `<button class="text-button dark" data-action="lesson-reference" data-study="${esc(ref.study.id)}">Full exercise</button>`
+      : '';
+    html += `<figure class="lesson-score-reference" data-reference-index="${index}" data-score-reference="${esc(ref.study.id)}" data-source-lesson="${ref.source.id}" data-bars="${ref.from}-${ref.to}" data-hands="${ref.hands.join(' ')}"><figcaption>${esc(label)}<span>${hands}</span></figcaption>${notation(ref.exercise, showFingering, {barOffset: ref.from - 1, hands: ref.hands})}${lessonAudioControls(tempo,'<button class="button small outline" data-action="lesson-audio">▷ Listen to these bars</button>',open)}</figure>`;
     cursor = ref.match.index + ref.match[0].length;
   }
-  return html + markdown(lesson.markdown.slice(cursor)) + listeningPractice(lesson.id, showFingering, tempo);
+  html += instructions(lesson.markdown.slice(cursor));
+  return html + (extra ? '</details>' : '') + listeningPractice(lesson.id, showFingering, tempo);
 }
 
 // Original short phrases, limited to the pitches/rhythms taught by each lesson.
@@ -106,4 +113,37 @@ function listeningPractice(id, showFingering, tempo) {
     const answer=id===1 ? `<p>${activity.exercise.events.map(e=>noteName(e.right[0].midi)).join(' · ')}</p>` : notation(activity.exercise,showFingering);
     return `<section class="lesson-ear-card" data-ear-id="${activity.id}"><h4>${esc(activity.title)}</h4><p>${esc(activity.prompt)}</p><button class="text-button dark" data-action="ear-anchor" data-note-anchor="${anchor}">Hear ${esc(noteName(anchor))} as a reference</button>${opening?`<div class="ear-opening"><p class="fine">Written opening · bar 1</p>${notation(opening,showFingering)}</div>`:''}${lessonAudioControls(tempo,`<button class="button small outline" data-action="ear-audio" data-part="whole">▷ Listen to phrase</button>${opening?'<button class="button small outline" data-action="ear-audio" data-part="ending">▷ Listen to ending</button>':''}`)}<button class="button small outline" data-action="ear-answer" aria-expanded="false">Reveal answer</button><div class="ear-answer" hidden>${answer}<p>${esc(activity.check)}</p></div></section>`;
   }).join('')}</section>`;
+}
+
+// Headings define the practice order. Keep the existing figures in place so
+// their audio still uses the original reference indices, even after a jump.
+export function groupLessonTasks(root) {
+  const tasks = [];
+  let section;
+  const start = title => {
+    section = document.createElement('section');
+    section.className = 'lesson-task';
+    section.dataset.title = title;
+    section.hidden = true;
+    tasks.push(section);
+  };
+  const extra = root.querySelector('.lesson-extra');
+  extra?.remove();
+  for (const node of [...root.children]) {
+    if (node.matches('h3,h4')) {
+      if (node.textContent === 'Your goal') continue;
+      if (section?.dataset.title === 'Introduction') section.dataset.title = node.textContent;
+      else start(node.textContent);
+      node.remove();
+      continue;
+    }
+    if (node.matches('.lesson-listening')) {
+      start('Listening practice');
+      node.querySelector('h3')?.remove();
+    }
+    if (!section) start('Introduction');
+    section.append(node);
+  }
+  root.replaceChildren(...tasks);
+  return {tasks, extra};
 }

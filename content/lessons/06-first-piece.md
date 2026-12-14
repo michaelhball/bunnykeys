@@ -57,7 +57,7 @@ For reference, [Musictheory.net: introduction to chords](https://www.musictheory
 
 ## More music in this lesson
 
-A is the original eight-bar piece. The B, C and D buttons open three separate scores. Use the instructions beside each score while practising.
+A is the original eight-bar piece. The next three steps show exercises B, C and D. Use the instructions beside each score while practising.
 
 ### B · Steps and skips
 
