@@ -23,26 +23,39 @@ Use fingers **1–3–5** for these right-hand shapes:
 
 <!-- score: shape-comparison bars=1-4 hands=right -->
 
-## Exercise A · step by step
+## Move just one note from C to Am
 
-1. Play each right-hand shape slowly. Name all three notes to check that changing their order has preserved the chord.
-2. Alternate C and Am. Notice that C and E stay on the same keys while G moves to A. Both written chords are still rearticulated; no tie is shown.
+Play each right-hand shape slowly. Say the three notes. When you change to Am, C and E stay on the same keys while G moves to A. Release and play all three notes again on each chord.
 
 <!-- score: main bars=1-2 hands=right -->
-3. Add F and G. Practise F→G and G→C without bass, then with the bass notes from Lesson 9.
+
+## Practise F to G and G to C
+
+First play the right hand alone. Then add the two bass notes. Play F to G until both hands arrive together.
 
 <!-- score: main bars=3-4 hands=both -->
 
+Repeat with G to C. Keep the bass quieter than the chords.
+
 <!-- score: main bars=4-5 hands=both -->
-4. Play bars 1–4: C–Am–F–G. As before, play together on 1 and 3, holding each half note for two beats.
+
+## Play the four-bar loop
+
+Play C, Am, F, G. Both hands play on 1 and 3 and hold each half note for two beats. Play these four bars three times in a row. That covers bars 1–12.
 
 <!-- score: main bars=1-4 hands=both -->
-5. Bars 5–12 repeat this loop twice. Keep the changes even, then learn the ending **C–F–G–C** in bars 13–16.
+
+## Learn the ending
+
+Play C, F, G, C. After the first C you go straight to F. If your hand starts to move to Am, practise just the first two bars of this ending.
 
 <!-- score: main bars=13-16 hands=both -->
-6. Join bars 12–13 and play the full 16-bar accompaniment. Make the final C sound like an ending by holding its full written value, then releasing together.
 
-<!-- score: main bars=12-13 hands=both -->
+## Connect the last loop to the ending
+
+Play from the G in bar 12 to the C in bar 13. Once the move feels comfortable, add the F in bar 14. Listen for the steady pulse through both changes.
+
+<!-- score: main bars=12-14 hands=both -->
 
 ## Listen to the changes
 
@@ -52,11 +65,9 @@ Use fingers **1–3–5** for these right-hand shapes:
 
 ## Check exercise A
 
-Play the four shapes from their chord names, then read the 16-bar score. Explain why C–E–A is still A minor and why the low A in the left hand makes the combined chord root position.
+Play the four shapes from their chord names, then play the 16-bar score below. Play the four-bar loop three times, followed by the ending. Hold the final chord for its full two beats. Explain why C–E–A is still A minor and why the low A in the left hand makes the combined chord root position.
 
-## Practise the voicings in different textures
-
-A is the longer block-chord accompaniment. B isolates its four shapes; C and D provide different accompaniment patterns with complete notation and playback.
+<!-- score: main bars=1-16 hands=both -->
 
 ### B · Hear the compact shapes
 
@@ -118,4 +129,4 @@ For today's **blues route**, use 5 minutes on B's chord shapes, 5 minutes on a s
 
 If a chord sounds wrong, stop and name its three notes. If the notes are right but arrive unevenly, prepare the shape with fingertips touching the keys before pressing. If the chord is late, practise the move from the previous shape without the bass, then add the bass back.
 
-Use about 5 minutes for B, 10 for A, 10 for C and 10 for D, or choose the blues route above. Finish by playing the first four bars of your chosen accompaniment from chord names alone, then use the score to check the notes. Record which problem remains: chord spelling, hand movement, coordinated attack or rhythm.
+Use about 5 minutes for B, 10 for A, 10 for C and 10 for D, or use the step menu to return to E for blues practice. Finish by playing the first four bars of your chosen accompaniment from chord names alone, then use the score to check the notes. Record which problem remains: chord spelling, hand movement, coordinated attack or rhythm.

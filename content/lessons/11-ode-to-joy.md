@@ -18,24 +18,33 @@ A dot adds half the original note value. A **dotted quarter** lasts **1½ beats*
 
 [Musictheory.net: note duration](https://www.musictheory.net/lessons/11) and [dots and ties](https://www.musictheory.net/lessons/14) show these shapes. Focus on eighth notes and the single dot today.
 
-## Exercise A · step by step
+## Start the melody
 
-1. Say the notes of bars 1–2, then play them. Every note there is a quarter note.
+Say the notes of bars 1–2, then play them. Every note lasts one beat. Keep repeated notes separate.
 
 <!-- score: main bars=1-2 hands=right -->
-2. Clap bar 4’s attacks while counting eight subdivisions: clap on **1**, **2 &**, and **3**. Keep counting while holding or remaining silent.
-3. Play bar 4 on the piano. Check that the first E is three times as long as the short D which follows it.
+
+## Clap and play bar 4
+
+Count **1 & 2 & 3 & 4 &**. Clap on **1**, **2 &** and **3**. Play the same rhythm on E D D. Hold E three times as long as the first D.
 
 <!-- score: main bars=4 hands=right -->
-4. Learn bars 3–4, then join bars 2–3. Play the first four bars at a steady slow tempo.
 
-<!-- score: main bars=2-3 hands=right -->
+## Join the first four bars
 
-<!-- score: main bars=3-4 hands=right -->
-5. Learn bars 5–8. Bars 5–7 repeat bars 1–3; the final bar changes the ending. Read that difference rather than relying on muscle memory.
+Play bars 3–4 first. Then practise the join from bar 2 into bar 3. Finish by playing all four bars at one steady speed.
+
+<!-- score: main bars=1-4 hands=right -->
+
+## Change the ending
+
+Play bars 5–8. The first three bars repeat the opening. The last bar uses D C C in the rhythm you clapped earlier.
 
 <!-- score: main bars=5-8 hands=right -->
-6. Join bars 4–5, then play all eight bars. Keep the half notes long enough and avoid accelerating through repeated notes.
+
+## Connect the two phrases
+
+Start at bar 4. Count through the held D before beginning the second phrase. Check that the repeated Es in bar 5 stay a full beat apart.
 
 <!-- score: main bars=4-5 hands=right -->
 
@@ -43,15 +52,15 @@ A dot adds half the original note value. A **dotted quarter** lasts **1½ beats*
 
 A **phrase** is a connected musical idea, often moving toward an arrival or pause. Treat bars 1–4 as one phrase and bars 5–8 as its answer. Try slightly more weight near the middle of each phrase and a quieter ending, while keeping the rhythm intact. The demonstration uses a steady tempo; it does not model every expressive choice.
 
+<!-- score: main bars=1-8 hands=right -->
+
 A familiar hymn uses this theme too: **Joyful, Joyful, We Adore Thee**. [Hymnary’s HYMN TO JOY page](https://hymnary.org/tune/hymn_to_joy_beethoven) identifies the Beethoven tune; hymn arrangements can differ in rhythm and key.
 
 ## Check exercise A
 
 Play bar 4 correctly on its own, then start from bar 3 and continue through bar 5. If that join is reliable, play the full melody. Keep finger numbers off unless you need help deciding a movement.
 
-## More rhythm and melody practice
-
-The additional studies retain the same five-note hand position. That keeps the focus on reading durations and shaping a phrase.
+<!-- score: main bars=1-8 hands=right -->
 
 ### B · Quarter, eighth and dotted rhythms
 
@@ -82,5 +91,7 @@ Rehearse bars 8–9: hold the final C for two beats, then play C again to begin 
 ## Listening and recall
 
 Listen to bar 4 of A once. Turn away from the screen, clap its rhythm, and only then compare with the score. If you can clap it but cannot play it, the remaining problem is coordinating pitches with that rhythm; work on the same pattern using just one key, then restore the written pitches.
+
+<!-- score: main bars=4 hands=right -->
 
 Allow 5 minutes for B, 10 for A, 10 for C and 10–15 for D. You can finish the two melodies over separate sessions. In your journal, name the exact count that was early or late, not just the bar number.

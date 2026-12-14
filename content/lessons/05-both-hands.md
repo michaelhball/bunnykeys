@@ -1,51 +1,56 @@
 ## Your goal
 
-Play a right-hand melody while the left hand adds one bass note at the start of each bar. The two keyboard displays show the hands separately.
+Play a right-hand melody while the left hand adds one bass note at the start of each bar.
 
 ## Set up
 
 Put right-hand fingers 1, 2, and 3 on C4, D4, and E4. Put the left little finger (5) on C3, the C one octave below middle C.
 
-The two staves joined by a brace are called the **grand staff**. In this exercise, the top (treble) staff is the right hand and the bottom (bass) staff is the left hand. Notes lined up vertically start together. The new symbol is a **quarter rest**, the zigzag-shaped mark shown above the player. In 4/4 it lasts one beat of silence. A quarter rest on the lower staff means the left hand stays silent for that beat while the right hand continues.
+The two staves joined by a brace are called the **grand staff**. In this exercise, the top (treble) staff is the right hand and the bottom (bass) staff is the left hand. Notes lined up vertically start together. The new symbol is a **quarter rest**, the zigzag on the lower staff after the first note. In 4/4 it lasts one beat of silence. A quarter rest on the lower staff means the left hand stays silent for that beat while the right hand continues.
 
 In this exercise the left C lasts **one beat**. Release it on beat 2. We will add longer held bass notes later.
 
 <!-- score: main bars=1 hands=both -->
 
-## Exercise A · step by step
+## Play the right hand alone
 
-1. **Right hand alone.** Play the melody from Lesson 1 once: C D E D, E D C C. Choose a pace that leaves time to think about the other hand.
+Play the melody from Lesson 1 once. Count four beats in each bar. Leave enough time between notes to say each beat aloud.
 
 <!-- score: main bars=1-2 hands=right -->
-2. **Left hand alone.** Count four beats. Play C3 on 1, release it on 2, then count 2, 3, 4 with no left-hand sound. Repeat.
+
+## Play the left hand alone
+
+Play C3 on 1, release it on 2 and count 2, 3, 4 in silence. Try a second bar. Make sure the next C comes on 1.
 
 <!-- score: main bars=1 hands=left -->
-3. **Both hands, one beat.** Play C3 and C4 together, then release both. Repeat a few times without a metronome. Listen for one combined attack, rather than two separate starts.
-4. **First two beats.** Play both Cs on 1. On 2, release the left C while the right hand plays D. Pause and reset. This release is the new coordination task.
+
+## Put the hands together for two beats
+
+Play C3 and C4 together. Listen for both notes starting at the same instant.
+
+Try just the first two beats. On 1 play both Cs. On 2 release the left C while the right hand plays D. Say **together, right** as you play. Stop after D. Once your hands can do this independently, move on.
 
 <!-- score: main bars=1 hands=both -->
-5. **First bar.** Add right-hand E and D on 3 and 4. Keep the left hand quiet. Then practise the second bar separately, starting with left C3 and right E4 together.
+
+## Finish each bar separately
+
+In bar 1, add right-hand E and D on beats 3 and 4. Keep the left hand silent after beat 1. Stop after the bar. Start bar 2 with left C3 and right E4 together, then let the right hand finish alone.
 
 <!-- score: main bars=1-2 hands=both -->
-6. **Join the bars.** Practise right-hand E, D, E, D across counts 3, 4, 1, 2. Add left C3 only on 1. Then try the whole phrase.
+
+## Join the two bars
+
+Start on beat 3 of bar 1. Play right-hand E D E D across counts **3 4 1 2**. Add left C3 only on 1. Then try the whole phrase.
 
 <!-- score: main bars=1-2 hands=both -->
 
-If both hands stop when the left hand releases, practise only beats 1–2 again. Say “together, right” while you play. Add the remaining beats once that movement feels clear.
+## Play the bass more quietly
 
-## Change the sound
+Play both bars twice. On your second try, make the left C quieter so the melody stands out. Release C3 on beat 2 in each bar. Check that the right hand keeps playing at the same speed.
 
-Try making the left C quieter than the right-hand melody. Listen to whether the melody remains easy to follow. Keep the timing unchanged.
-
-## Check exercise A
-
-Play both bars twice at a comfortable tempo. Check that the left hand starts only on beat 1 and releases on beat 2. Record which transition needs more work. Lesson 6 applies this same coordination to a longer piece.
+<!-- score: main bars=1-2 hands=both -->
 
 [Musictheory.net’s rests lesson](https://www.musictheory.net/lessons/13) shows this new symbol alongside the half rest from Lesson 3.
-
-## Continue with three different exercises
-
-Use Next to reach each exercise. A is the short coordination example described above. B, C and D each load new music, with their own score, keyboard view and numbered instructions.
 
 ### B · One hand answers the other
 

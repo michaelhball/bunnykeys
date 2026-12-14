@@ -20,54 +20,67 @@ Read the excerpts below. A **step** moves to the next line or space, such as E t
 
 All notes in this study are quarter notes, one per beat. The left hand has three quarter rests after each C. Count four beats in every bar.
 
-## Exercise A · step by step
+## Read bars 1–2 with your right hand
 
-1. **Bars 1–2, right hand.** Say the notes, then play. If the move from G at the end of bar 1 to F at the start of bar 2 causes a pause, practise E G F E across that boundary.
+Say the notes, then play. If you pause between the bars, practise E G F E across the bar line. Go back to the start when that feels steady.
 
 <!-- score: main bars=1-2 hands=right -->
-2. **Add the left hand to bars 1–2.** Place its C only on each 1. Keep it quieter than the melody. If coordination breaks down, work on one bar before rejoining them.
+
+## Add a bass note to bars 1–2
+
+Play C3 with your left little finger on beat 1 of each bar. Release it on 2 while the melody continues. If both hands stop, play the first two beats on their own before trying the two bars again.
 
 <!-- score: main bars=1-2 hands=both -->
-3. **Bars 3–4.** Learn the right hand first, then add the same left-hand pattern. Compare the ending of bar 4 with the ending of bar 2.
+
+## Learn bars 3–4
+
+Play the right hand first. Add the same left C on each beat 1. Count all four beats before moving to the next bar.
 
 <!-- score: main bars=3-4 hands=both -->
-4. **Join bars 2–3.** Practise the last two notes of bar 2 and the first two of bar 3. Then start at the beginning of bar 2 and continue through bar 3.
+
+## Join bars 2 and 3
+
+Practise the last two notes of bar 2 and the first two of bar 3. Count **3 4 1 2**. Then play both bars from the beginning of bar 2.
 
 <!-- score: main bars=2-3 hands=both -->
-5. **Bars 5–6, then 7–8.** Repeat the same process. You can leave these for another session if attention is fading.
 
-<!-- score: main bars=5-6 hands=both -->
+## Learn the second half
 
-<!-- score: main bars=7-8 hands=both -->
-6. **Play all eight bars.** Use a tempo at which the hardest join is manageable. Notice the first place that becomes uncertain and work on that short section before another full run.
+Play bars 5–6 with just your right hand. Repeat with the bass. Do the same for bars 7–8, then try these four bars together.
 
-Do not increase speed just because one section is easy. If you want to play faster, change the tempo a little and check whether the joins remain even.
+<!-- score: main bars=5-8 hands=both -->
+
+## Play all eight bars
+
+Pick a speed that lets you play the hardest change without pausing. If you lose your place, practise just the bar before and the bar after that spot. Try all eight bars again.
+
+<!-- score: main bars=1-8 hands=both -->
 
 ## Make a musical choice
 
 Play bars 1–4 at one comfortable volume, then bars 5–8 a little quieter. Alternatively, keep the melody clear and make every bass C quieter. Choose one change at a time and listen to the result.
 
+<!-- score: main bars=1-8 hands=both -->
+
 ## Check exercise A
 
-Try starting at bar 3 or bar 5, rather than always at the beginning. Then play the whole study and note one specific next target: a reading mix-up, a pause, or a note that is too loud.
+Start on bar 3. Stop after bar 4. Then start again on bar 5. Can you begin at either point without going back to the start?
+
+<!-- score: main bars=3-6 hands=both -->
 
 This completes the first block of six lessons. The next block will cover scales, chords, and accompaniment. Your song studies remain available in Songs while we adjust the next block from your journal.
 
 For reference, [Musictheory.net: introduction to chords](https://www.musictheory.net/lessons/40) explains the C-major shape. Focus on its C–E–G example; the other chord qualities are for later lessons.
 
-## More music in this lesson
-
-A is the original eight-bar piece. The next three steps show exercises B, C and D. Use the instructions beside each score while practising.
-
 ### B · Steps and skips
 
-This four-bar right-hand study separates the reading task from coordination. Bars 1–2 mainly move to neighbouring staff positions; bars 3–4 include skips. Before playing bar 3, say C–E–D–F and notice which movements skip a white key. In **Exercise B, bar 4 is E–G–F–C**. G→F is a step; **F→C** is the larger jump back to your thumb. This is a separate four-bar study, not bar 4 of Exercise A’s eight-bar piece.
-
-<!-- score: steps-skips bars=3-4 hands=right -->
-
-After one reading, hide the keyboard view and locate each note on the staff. If a skip causes a wrong note, name its destination rather than moving a guessed number of fingers.
+Play bars 1–2 with the right hand. Name each note as you play it and notice the steps between neighbouring staff positions.
 
 <!-- score: steps-skips bars=1-2 hands=right -->
+
+Now play bars 3–4. In bar 3, say C–E–D–F. Which moves skip a white key? In **Exercise B, bar 4 is E–G–F–C**. G to F is a step. F to C is the larger jump back to your thumb.
+
+<!-- score: steps-skips bars=3-4 hands=right -->
 
 ### C · Melody with longer endings
 
@@ -91,8 +104,8 @@ Practise the transition from the final C of bar 4 to the G beginning bar 5. Both
 
 <!-- score: bass-variation bars=5-8 hands=both -->
 
-## Choose a session route
+## Check the longer notes
 
-For about 30–40 minutes, spend 5 minutes reading B, 10 on A, 5–10 on C, and 10 on D. For a shorter session, choose B plus either A or C; continue with D next time.
+Play the four bars below before pressing **Listen to these bars**. Listen for any difference in how long the last note of each bar lasts. Can you hold each one through beat 4?
 
-For your final check, choose a four-bar excerpt and play it before using its **Listen to these bars** button. Then press Listen and compare the notes and rhythm with your attempt. Record a specific bar and cause of error; “bar 4: released the half note on 4” is more useful than “rhythm needs work”.
+<!-- score: long-notes bars=1-4 hands=right -->

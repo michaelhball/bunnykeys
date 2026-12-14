@@ -51,6 +51,6 @@ Try the phrase before reviewing the table, then play it while counting. Also try
 
 You are ready for Lesson 2 when you can find several Cs, locate D and E beside one of them, and play this phrase at a comfortable, reasonably steady pace across separate visits. Note any repeated errors for your check-in.
 
-An optional demonstration is [Bill Hilton's first beginner lesson on the keyboard](https://www.youtube.com/watch?v=QBH6IpRkVDs). Use it if the key layout or finger numbering would be clearer to see. The assignment is the exercise above.
+An optional demonstration is [Bill Hilton's first beginner lesson on the keyboard](https://www.youtube.com/watch?v=QBH6IpRkVDs). Use it if the key layout or finger numbering would be clearer to see. Practise the eight notes from the first session.
 
 For your check-in, describe what you practised and where you had difficulty. For example: “I tried Lesson 1 twice. Finding the notes is easy. I pause between the fourth and fifth notes. The overlapping groups helped a little. I liked inventing the ending.” Include any discomfort so we can adjust the task.

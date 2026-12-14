@@ -1,6 +1,6 @@
 ## Your goal
 
-Read a key signature, play F-sharps without a sharp printed beside every note, and move a melody from C to G. We will use the F♯ you encountered in **Lord of the Dance** as a practical example. There are five separate exercises available above the main player; spread them across sessions if needed.
+Read a key signature, play F-sharps without a sharp printed beside every note, and move a melody from C to G. We will use the F♯ you encountered in **Lord of the Dance** as a practical example. Work through exercises A to E in order. You can use the step menu to return to any one of them.
 
 ## Where the sharp is written matters
 

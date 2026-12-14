@@ -20,19 +20,25 @@ Noteheads stacked above each other are played together. They share a stem and du
 
 <!-- score: main bars=1 hands=right -->
 
-## Exercise A · step by step
+## Play C and Am for two bars each
 
-1. Play C, E and G separately, then together. Listen for whether one note arrives late. Try again at a comfortable volume with the fingers already touching their keys.
-2. Release and move to A–C–E. Play it separately, then together. Keep the wrist comfortable.
-3. Read bars 1–4: C, C, Am, Am. Count **play, hold, rest, prepare** over 1–2–3–4. Do not count each note in a chord as another beat.
+Play C, E and G separately, then together. Move your hand left and try A, C and E the same way. Check that all three notes start together when you play the chord.
+
+Now read the four bars below. Count **play, hold, rest, prepare** on beats 1–2–3–4. Each chord sounds twice before you change position.
 
 <!-- score: main bars=1-4 hands=right -->
-4. Read bars 5–8: C, Am, Am, C. Rehearse the move from bar 5 to 6 and bar 7 to 8. The chord and the rest must each last two beats.
+
+## Change chords after a single bar
+
+Play C, Am, Am, C. Rehearse bars 5–6, then 7–8. Does the silence last as long as each chord?
 
 <!-- score: main bars=5-8 hands=right -->
-5. Join bars 4–5, then play all eight bars. The left hand can rest throughout this exercise.
 
-<!-- score: main bars=4-5 hands=right -->
+## Join the two halves
+
+Start on the Am in bar 4. Use the two beats of silence to move to C in bar 5. Play the pair once, then start from bar 1 and play all eight bars.
+
+<!-- score: main bars=1-8 hands=right -->
 
 ## Listen
 
@@ -45,10 +51,6 @@ Try playing each chord broken, then together. The pitches stay the same; only th
 ## Check exercise A
 
 Can you find both shapes without the player, start their notes together, and release for the full rest? If so, Lesson 9 adds two more major chords and a simple bass part.
-
-## Use the chords in three different ways
-
-A introduces the two block-chord shapes. The next steps use the same shapes in three short pieces. Each has its own demonstration.
 
 ### B · Broken-chord accompaniment
 

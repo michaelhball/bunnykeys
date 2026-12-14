@@ -7237,15 +7237,15 @@
             "beats": 2,
             "right": [
               {
-                "midi": 57,
+                "midi": 60,
                 "finger": 1
               },
               {
-                "midi": 60,
+                "midi": 64,
                 "finger": 3
               },
               {
-                "midi": 64,
+                "midi": 69,
                 "finger": 5
               }
             ],
@@ -7260,15 +7260,15 @@
             "beats": 2,
             "right": [
               {
-                "midi": 57,
+                "midi": 60,
                 "finger": 1
               },
               {
-                "midi": 60,
+                "midi": 64,
                 "finger": 3
               },
               {
-                "midi": 64,
+                "midi": 69,
                 "finger": 5
               }
             ],
@@ -7421,15 +7421,15 @@
             "beats": 2,
             "right": [
               {
-                "midi": 57,
+                "midi": 60,
                 "finger": 1
               },
               {
-                "midi": 60,
+                "midi": 64,
                 "finger": 3
               },
               {
-                "midi": 64,
+                "midi": 69,
                 "finger": 5
               }
             ],
@@ -7444,15 +7444,15 @@
             "beats": 2,
             "right": [
               {
-                "midi": 57,
+                "midi": 60,
                 "finger": 1
               },
               {
-                "midi": 60,
+                "midi": 64,
                 "finger": 3
               },
               {
-                "midi": 64,
+                "midi": 69,
                 "finger": 5
               }
             ],
@@ -7605,15 +7605,15 @@
             "beats": 2,
             "right": [
               {
-                "midi": 57,
+                "midi": 60,
                 "finger": 1
               },
               {
-                "midi": 60,
+                "midi": 64,
                 "finger": 3
               },
               {
-                "midi": 64,
+                "midi": 69,
                 "finger": 5
               }
             ],
@@ -7628,15 +7628,15 @@
             "beats": 2,
             "right": [
               {
-                "midi": 57,
+                "midi": 60,
                 "finger": 1
               },
               {
-                "midi": 60,
+                "midi": 64,
                 "finger": 3
               },
               {
-                "midi": 64,
+                "midi": 69,
                 "finger": 5
               }
             ],
@@ -7960,15 +7960,15 @@
                 "beats": 4,
                 "right": [
                   {
-                    "midi": 57,
+                    "midi": 60,
                     "finger": 1
                   },
                   {
-                    "midi": 60,
+                    "midi": 64,
                     "finger": 3
                   },
                   {
-                    "midi": 64,
+                    "midi": 69,
                     "finger": 5
                   }
                 ],
@@ -8076,7 +8076,7 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 57,
+                    "midi": 60,
                     "finger": 1
                   }
                 ],
@@ -8091,7 +8091,7 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 60,
+                    "midi": 64,
                     "finger": 3
                   }
                 ],
@@ -8101,7 +8101,7 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 64,
+                    "midi": 69,
                     "finger": 5
                   }
                 ],
@@ -8116,7 +8116,7 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 60,
+                    "midi": 64,
                     "finger": 3
                   }
                 ],
@@ -8520,15 +8520,15 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 57,
+                    "midi": 60,
                     "finger": 1
                   },
                   {
-                    "midi": 60,
+                    "midi": 64,
                     "finger": 3
                   },
                   {
-                    "midi": 64,
+                    "midi": 69,
                     "finger": 5
                   }
                 ],
@@ -8543,15 +8543,15 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 57,
+                    "midi": 60,
                     "finger": 1
                   },
                   {
-                    "midi": 60,
+                    "midi": 64,
                     "finger": 3
                   },
                   {
-                    "midi": 64,
+                    "midi": 69,
                     "finger": 5
                   }
                 ],
@@ -8561,15 +8561,15 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 57,
+                    "midi": 60,
                     "finger": 1
                   },
                   {
-                    "midi": 60,
+                    "midi": 64,
                     "finger": 3
                   },
                   {
-                    "midi": 64,
+                    "midi": 69,
                     "finger": 5
                   }
                 ],
@@ -8584,15 +8584,15 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 57,
+                    "midi": 60,
                     "finger": 1
                   },
                   {
-                    "midi": 60,
+                    "midi": 64,
                     "finger": 3
                   },
                   {
-                    "midi": 64,
+                    "midi": 69,
                     "finger": 5
                   }
                 ],
@@ -8766,15 +8766,15 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 57,
+                    "midi": 60,
                     "finger": 1
                   },
                   {
-                    "midi": 60,
+                    "midi": 64,
                     "finger": 3
                   },
                   {
-                    "midi": 64,
+                    "midi": 69,
                     "finger": 5
                   }
                 ],
@@ -8789,15 +8789,15 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 57,
+                    "midi": 60,
                     "finger": 1
                   },
                   {
-                    "midi": 60,
+                    "midi": 64,
                     "finger": 3
                   },
                   {
-                    "midi": 64,
+                    "midi": 69,
                     "finger": 5
                   }
                 ],
@@ -8807,15 +8807,15 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 57,
+                    "midi": 60,
                     "finger": 1
                   },
                   {
-                    "midi": 60,
+                    "midi": 64,
                     "finger": 3
                   },
                   {
-                    "midi": 64,
+                    "midi": 69,
                     "finger": 5
                   }
                 ],
@@ -8830,15 +8830,15 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 57,
+                    "midi": 60,
                     "finger": 1
                   },
                   {
-                    "midi": 60,
+                    "midi": 64,
                     "finger": 3
                   },
                   {
-                    "midi": 64,
+                    "midi": 69,
                     "finger": 5
                   }
                 ],

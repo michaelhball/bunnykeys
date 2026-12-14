@@ -17,7 +17,7 @@ Use the score below. Find the bottom line first. Then identify notes on that lin
 ## Practise · about 15–20 minutes
 
 1. **Locate the keys.** Put right-hand fingers 1, 2, and 3 on middle C, D, and E. On keyboards without octave labels, use the C nearest the physical centre as a starting guide; ask me if its octave is unclear.
-2. **Read without playing.** Say the first four note names from the staff. Use Piano view and its Next button to check the highlighted keys, then return to the staff.
+2. **Read without playing.** Say the first four note names from the staff. To check your reading, open **Full exercise**, choose **Piano view** and step through the first four keys. Use **Back to current step** to return.
 3. **Play four notes slowly.** Begin with E, using finger 3. Look at the next written note before playing it. If you need to stop, stop; choose a slower pulse on the next attempt.
 
 <!-- score: main bars=1 hands=right -->

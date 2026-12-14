@@ -27,7 +27,9 @@ test('Lesson 6 explains the right exercise and preserves the actual bars and cle
   const section=html.match(/<figure[^>]*data-score-reference="steps-skips"[^>]*data-bars="3-4"[\s\S]*?<\/figure>/)[0];
   assert.match(section,/Bar 3/);assert.match(section,/Bar 4/);assert.doesNotMatch(section,/Bar 1|bass-clef/);
   assert.match(section,/data-study="steps-skips"/);
-  assert.match(html,/<ol start="4">/,'numbered steps continue after inserted scores');
+  assert.match(html,/<h3>Join bars 2 and 3<\/h3>/);
+  const split = lessonBody({...lesson,markdown:'1. First task\n\n<!-- score: main bars=1 hands=right -->\n\n2. Next task'},lessons,false);
+  assert.match(split,/<ol start="2">/,'numbered steps continue after inserted scores');
   assert.match(lessonBody(lesson,lessons,true),/score-fingering/);
   const both=html.match(/<figure[^>]*data-hands="right left"[\s\S]*?<\/figure>/)[0];
   assert.match(both,/treble-clef/);assert.match(both,/bass-clef/);assert.match(both,/quarter-rest/);
@@ -88,4 +90,21 @@ test('listening tasks use complete bars and keep the answer hidden until request
   }
   const g=listeningExercises[12][0].exercise;
   assert.equal(g.keySignature,'G');assert.ok(g.events.some(e=>e.right.some(n=>n.midi===78)));
+});
+
+test('Lesson 10 changes only G to A in the right hand, keeping the Lesson 9 bass',()=>{
+  const ninth=lessons.find(l=>l.id===9), tenth=lessons.find(l=>l.id===10);
+  const keys=e=>e.right.map(n=>n.midi);
+  assert.deepEqual(keys(ninth.exercise.events[2]), [57,60,64]);
+  const shapes=[[60,64,67],[60,64,69],[60,65,69],[59,62,67]];
+  const compact=tenth.studies.find(s=>s.id==='shape-comparison');
+  assert.deepEqual(compact.exercise.events.map(keys),shapes);
+  for (const [i,event] of tenth.exercise.events.slice(0,24).entries()) {
+    assert.deepEqual(keys(event),shapes[Math.floor(i/2)%4]);
+    assert.deepEqual(event.left,ninth.exercise.events[i%8].left);
+  }
+  const broken=tenth.studies.find(s=>s.id==='broken');
+  assert.deepEqual(broken.exercise.events.slice(4,8).flatMap(keys),[60,64,69,64]);
+  const pulse=tenth.studies.find(s=>s.id==='rhythmic-accompaniment');
+  for(const event of pulse.exercise.events.filter(e=>e.left[0]?.midi===45))assert.deepEqual(keys(event),[60,64,69]);
 });

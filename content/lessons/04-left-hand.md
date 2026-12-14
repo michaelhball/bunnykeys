@@ -22,7 +22,7 @@ These are lower notes than the C, D, and E in the treble-clef lessons. A clef ch
 
 ## Practise · about 15–20 minutes
 
-1. **Read before playing.** Find the middle line (D3). The space just below it is C3; the space just above it is E3. Point to each note in the first bar and say its name. Then play C3, D3, and E3 separately. Use the left-hand keyboard display to check which octave is playing.
+1. **Read before playing.** Find the middle line (D3). The space just below it is C3; the space just above it is E3. Point to each note in the first bar and say its name. Then play C3, D3, and E3 separately. For a keyboard view, open **Full exercise** and choose **Piano view**.
 2. Read and play the first bar: C, D, E, D, using 5, 4, 3, 4. Start without the metronome if you need time to find the fingers.
 
 <!-- score: main bars=1 hands=left -->

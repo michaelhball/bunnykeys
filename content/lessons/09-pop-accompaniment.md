@@ -31,40 +31,57 @@ Play bass and chord together on **1**, hold through **2**, then release and play
 
 <!-- score: main bars=1 hands=both -->
 
-## Exercise A · step by step
+## Play F and G with your right hand
 
-1. Learn the right-hand F and G shapes separately. Play their notes broken, then together. Read each shape before checking the piano view.
+Play F A C one note at a time, then together. Move up one white key and play G B D the same way. Try the two bars below with two chords per bar.
 
 <!-- score: main bars=3-4 hands=right -->
-2. Play the right-hand sequence C–Am–F–G. Pause between chords while learning the moves; then try two half notes per bar at a slow steady pace.
+
+## Play all four chords in order
+
+Play C, Am, F, G with your right hand. Pause between shapes while you learn the moves. Then play each chord on beats 1 and 3 without pausing between bars.
 
 <!-- score: main bars=1-4 hands=right -->
-3. Play the left bass sequence alone. Look toward the destination before moving.
+
+## Learn the bass part
+
+Play only the left hand. Look toward the next key before moving. Hold each bass note for two beats.
 
 <!-- score: main bars=1-4 hands=left -->
-4. Combine C for one bar. Then combine C and Am for two bars. Keep the bass quieter than the right hand on acoustic piano.
+
+## Start both hands together
+
+Play the first bar alone. When the bass and chord start together on both 1 and 3, try the two bars in succession. Keep the bass quieter than the right hand.
 
 <!-- score: main bars=1-2 hands=both -->
-5. Practise the harder joins **Am→F** and **G→C** separately. Include beats 3–4 of the old chord and beats 1–2 of the new one. Release before moving; a small gap is acceptable while learning.
+
+## Practise the two largest moves
+
+Play beats 3–4 of Am, then beats 1–2 of F. Release both hands before you move. Repeat until you can land on beat 1.
 
 <!-- score: main bars=2-3 hands=both -->
 
+Now do the same with G going back to C.
+
 <!-- score: main bars=4-5 hands=both -->
-6. Join the four-bar loop, then play both repetitions. Do not speed up until you can prepare the largest move in time.
+
+## Play the chord sequence twice
+
+Play C, Am, F, G twice. The second C starts on beat 1 of bar 5. Listen for an extra beat creeping in as your hands move back to C.
+
+<!-- score: main bars=1-8 hands=both -->
 
 ## Try another sound
 
-Select Electric piano or Organ. On organ, the sound holds at a steady level until release, so listen for clean changes. Velocity may not change its loudness like an acoustic piano. The player’s sound choice changes the demonstration, not your keyboard’s internal sound.
+Open **Full exercise** below and use **Sound** to select Electric piano or Organ. On organ, the sound holds at a steady level until release, so listen for clean changes. Velocity may not change its loudness like an acoustic piano. Press **Back to current step** and listen to these four bars again. The sound setting affects the demonstration only.
+
+<!-- score: main bars=1-4 hands=both -->
 
 [Musictheory.net: chords](https://www.musictheory.net/lessons/40) can help you recognise the stacked-note shapes. Lesson 10 will reduce the right-hand movement without changing these four chords.
 
 ## Check exercise A
 
 Play a complete four-bar loop with no unplanned pauses. If moving both hands at once is still difficult, keep practising two-bar groups before increasing speed.
-
-## Build an accompaniment you can keep playing
-
-The extra exercises use the same four chords. No new chord vocabulary is required. Each selection loads a complete score and a specific set of instructions.
 
 ### B · Bass route
 
@@ -141,4 +158,4 @@ There are several 12-bar variants; a G chord in the final bar is common when lea
 
 Play four bars of A and four bars of C at the same quarter-note tempo. C has more individual attacks, but the bars last exactly the same time. This is a change of accompaniment pattern, not necessarily a change of tempo.
 
-Allow 5 minutes for bass preparation, 10 for A, 10 for C and 10–15 for D, or choose the blues route above. Split the work over sessions if needed. The G chord contains G–B–D; playing that chord alone does not require F♯. Lesson 12 will explain the G-major **key signature**, using the F♯ in Lord of the Dance.
+Allow 5 minutes for bass preparation, 10 for A, 10 for C and 10–15 for D, or use the step menu to return to E for blues practice. Split the work over sessions if needed. The G chord contains G–B–D; playing that chord alone does not require F♯. Lesson 12 will explain the G-major **key signature**, using the F♯ in Lord of the Dance.

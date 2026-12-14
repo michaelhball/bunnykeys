@@ -34,9 +34,28 @@ try {
   const evaluate=async expression=>{const result=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,userGesture:true});if(result.exceptionDetails)throw Error(JSON.stringify(result.exceptionDetails));return result.result.value;};
   await send('Page.enable'); await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1800,deviceScaleFactor:1,mobile:false});
   const course=await (await fetch(base+'/api/course')).json();
-  for(const lesson of course.lessons.filter(l=>l.id>=5&&l.id<=12)) {
+  for(const lesson of course.lessons.filter(l=>l.file)) {
     await send('Page.navigate',{url:base+'/#lesson/'+lesson.id});
-    await poll(()=>evaluate('document.querySelector("h1")?.textContent==='+JSON.stringify(lesson.title)+'&&!!document.querySelector("#lesson-study")'),'lesson '+lesson.id);
+    await poll(()=>evaluate('document.querySelector("h1")?.textContent==='+JSON.stringify(lesson.title)+'&&!!document.querySelector("#task-select")'),'lesson '+lesson.id);
+    const steps=await evaluate(`[...document.querySelectorAll('.lesson-task')].map(t=>({
+      title:t.dataset.title, content:t.textContent.trim().length, visible:!t.hidden, scores:t.querySelectorAll('figure').length
+    }))`);
+    assert.ok(steps.length>=2 && steps.every(t=>t.title && t.content), 'lesson '+lesson.id+' contains no empty tasks');
+    assert.equal(steps.filter(t=>t.visible).length,1);
+    assert.ok(steps[0].visible);
+    assert.equal(await evaluate('document.querySelector("#task-select").length'),steps.length+1);
+    assert.equal(await evaluate('document.querySelector("#player-panel").hidden'),true);
+    if(lesson.id===7)assert.deepEqual(steps.slice(0,9).map(t=>t.scores),Array(9).fill(1));
+    if(lesson.id<5){
+      await evaluate('document.querySelector("[data-action=task-next]").click()');
+      assert.equal(await evaluate('document.querySelector("#task-title").textContent'),steps[1].title);
+      await evaluate('document.querySelector("[data-action=full-player]").click()');
+      assert.equal(await evaluate('document.querySelector("#player-panel").hidden'),false);
+      await evaluate('document.querySelector("[data-action=lesson-return]").click()');
+      assert.equal(await evaluate('document.querySelector("#task-title").textContent'),steps[1].title);
+      console.log('Lesson '+lesson.id+': guide and player return passed');
+      continue;
+    }
     const studies=[{id:'main',exercise:lesson.exercise},...lesson.studies];
     assert.equal(await evaluate('document.querySelectorAll("#lesson-study button").length'),studies.length);
     assert.ok(await evaluate('document.querySelectorAll("#lesson-steps .lesson-score-reference").length')>0);
@@ -50,7 +69,6 @@ try {
       })()`);
       assert.ok(ok, 'step '+label);
     };
-    assert.equal(await evaluate('document.querySelector("#player-panel").hidden'),true);
     if(lesson.id===7) {
       assert.match(await evaluate('document.querySelector("#task-title").textContent'),/Warm up/);
       assert.equal(await evaluate('document.querySelectorAll(".lesson-task:not([hidden]) figure").length'),1);
@@ -123,6 +141,9 @@ try {
       await evaluate('document.querySelector("[data-action=melody]").click()');
       console.log('Mini-player notes, count-in, hidden answers, independent selection and return to eight bars passed');
     }
+    await evaluate(`{const s=document.querySelector('#task-select');s.selectedIndex=s.length-1;s.dispatchEvent(new Event('change',{bubbles:true}));}`);
+    assert.equal(await evaluate('!!document.querySelector("[data-action=complete]").getClientRects().length'),true);
+    assert.equal(await evaluate('document.querySelector("[data-action=task-next]").hidden'),true);
     await evaluate('document.querySelector("[data-action=full-player]").click()');
     for(const study of studies) {
       await evaluate(`document.querySelector('#lesson-study [data-study="${study.id}"]').click()`);
