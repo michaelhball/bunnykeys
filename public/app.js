@@ -63,7 +63,11 @@ const localAudioPlayer = new MelodyPlayer({
       if(status)status.textContent=`Count in: ${event.countIn} of 4`;
       return;
     }
-    for(const hand of ['right','left'])for(const note of handNotes(event,hand))tone(note.midi,duration*.85);
+    const attack = localAudioTarget?.querySelector('[data-synth="attack"]');
+    const pad = attack && {attack:Number(attack.value), cutoff:Number(localAudioTarget.querySelector('[data-synth="cutoff"]').value)};
+    for(const hand of ['right','left'])for(const note of handNotes(event,hand)) {
+      sound.start(note.midi,{duration:duration*.85, ...(pad ? {pad} : {})});
+    }
     localAudioTarget?.querySelectorAll('.score-event').forEach(el=>el.classList.toggle('sounding',Number(el.dataset.sequence)===index-localCountIn+localAudioOffset));
     if(status)status.textContent='Playing';
   },
@@ -437,7 +441,9 @@ async function playLessonAudio(button) {
   const target=button.closest('.lesson-score-reference, .lesson-ear-card');
   if(button.dataset.action==='lesson-audio') {
     const ref=scoreReferences(currentLesson,course.lessons)[Number(target.dataset.referenceIndex)];
-    exercise=ref.exercise;hands=ref.hands;
+    exercise=ref.exercise;
+    hands=button.dataset.part==='bass'?['left']:ref.hands;
+    countIn=!!exercise.countIn;
   } else {
     const activity=listeningExercises[currentLesson.id].find(a=>a.id===target.dataset.earId);
     exercise=activity.exercise;countIn=true;

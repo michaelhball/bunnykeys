@@ -73,7 +73,11 @@ export function lessonBody(lesson, lessons, showFingering, tempo = 60) {
     const open = ref.source.id === lesson.id
       ? `<button class="text-button dark" data-action="lesson-reference" data-study="${esc(ref.study.id)}">Full exercise</button>`
       : '';
-    html += `<figure class="lesson-score-reference" data-reference-index="${index}" data-score-reference="${esc(ref.study.id)}" data-source-lesson="${ref.source.id}" data-bars="${ref.from}-${ref.to}" data-hands="${ref.hands.join(' ')}"><figcaption>${esc(label)}<span>${hands}</span></figcaption>${notation(ref.exercise, showFingering, {barOffset: ref.from - 1, hands: ref.hands})}${lessonAudioControls(tempo,'<button class="button small outline" data-action="lesson-audio">▷ Listen to these bars</button>',open)}</figure>`;
+    const synth = ref.exercise.synth ? '<div class="lesson-audio-controls"><strong>Synth pad</strong><label>Attack<select data-synth="attack"><option value="0.015">Quick</option><option value="0.35">Slow</option></select></label><label>Filter cutoff<select data-synth="cutoff"><option value="650">Low</option><option value="3800">High</option></select></label></div>' : '';
+    const backing = ref.exercise.countIn && ref.hands.length===2
+      ? '<button class="button small outline" data-action="lesson-audio" data-part="bass">▷ Bass only</button>' : '';
+    const play = '<button class="button small outline" data-action="lesson-audio">▷ ' + (ref.exercise.countIn ? 'Listen with count-in' : 'Listen to these bars') + '</button>';
+    html += `<figure class="lesson-score-reference" data-reference-index="${index}" data-score-reference="${esc(ref.study.id)}" data-source-lesson="${ref.source.id}" data-bars="${ref.from}-${ref.to}" data-hands="${ref.hands.join(' ')}"><figcaption>${esc(label)}<span>${hands}</span></figcaption>${notation(ref.exercise, showFingering, {barOffset: ref.from - 1, hands: ref.hands})}${synth}${lessonAudioControls(tempo,play+backing,open)}</figure>`;
     cursor = ref.match.index + ref.match[0].length;
   }
   html += instructions(lesson.markdown.slice(cursor));
@@ -100,7 +104,7 @@ export const listeningExercises = {
 };
 
 export function lessonAudioEvents(exercise, hands = handsFor(exercise), countIn = false) {
-  const music = exercise.events.map(event => ({beats:event.beats,right:hands.includes('right')?event.right||[]:[],left:hands.includes('left')?event.left||[]:[]}));
+  const music = exercise.events.map(event => ({beats:event.beats,...(event.playBeats ? {playBeats:event.playBeats} : {}),right:hands.includes('right')?event.right||[]:[],left:hands.includes('left')?event.left||[]:[]}));
   return [...(countIn ? Array.from({length:4},(_,i)=>({beats:1,countIn:i+1})) : []),...music];
 }
 

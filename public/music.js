@@ -34,13 +34,16 @@ export function keyboardView(exercise, hand) {
   return `<div class="hand-keyboard" data-hand="${hand}"><h3>${hand === 'right' ? 'Right' : 'Left'} hand</h3><p class="hand-guide">1 thumb · 2 index · 3 middle · 4 ring · 5 little finger</p><svg class="piano-display" viewBox="0 0 ${width} 128" role="group" aria-label="${hand} hand keyboard">${whiteKeys}${blackKeys}</svg></div>`;
 }
 
-function noteY(midi, bottom, hand) {
-  const name = noteName(midi);
+function writtenName(note) {
+  return note.flat ? noteName(note.midi + 1)[0] + '♭' + noteName(note.midi + 1).slice(-1) : noteName(note.midi);
+}
+function noteY(note, bottom, hand) {
+  const name = writtenName(note);
   const step = Number(name.slice(-1)) * 7 + 'CDEFGAB'.indexOf(name[0]);
   return bottom - (step - (hand === 'right' ? 30 : 18)) * 5;
 }
 function accidental(sign, x, y, extra='') {
-  const shape=sign==='sharp'?'M-3 -12V12 M3 -14V10 M-7 -4L7 -7 M-7 4L7 1':'M-3 -12V6L3 3 M-3 -3L3 -6V12';
+  const shape=sign==='flat'?'M-3 -16V5C11 -2 3 -9 -3 -2':sign==='sharp'?'M-3 -12V12 M3 -14V10 M-7 -4L7 -7 M-7 4L7 1':'M-3 -12V6L3 3 M-3 -3L3 -6V12';
   return `<g class="written-accidental ${extra}" data-sign="${sign}" transform="translate(${x} ${y})"><path d="${shape}" stroke="currentColor" stroke-width="2" fill="none"/></g>`;
 }
 export function notation(exercise, showFingering = true, {barOffset = 0, hands = handsFor(exercise)} = {}) {
@@ -48,8 +51,9 @@ export function notation(exercise, showFingering = true, {barOffset = 0, hands =
   const keySharp=exercise.keySignature==='G';
   const bars = measures(exercise), height = hands.length === 2 ? 300 : 175;
   let html = '';
-  for (let row = 0; row < bars.length; row += 2) {
-    const single = !bars[row + 1];
+  const perRow = bars.some(bar => bar.length > 8) ? 1 : 2;
+  for (let row = 0; row < bars.length; row += perRow) {
+    const single = perRow === 1 || !bars[row + 1];
     const width = single ? 490 : 632;
     const barWidth = (width - 154) / (single ? 1 : 2);
     let drawing = hands.length === 2 ? '<path d="M15 65 C3 65 15 140 3 150 C15 160 3 235 15 235 M20 65 V235" class="staff-line"/>' : '';
@@ -61,41 +65,49 @@ export function notation(exercise, showFingering = true, {barOffset = 0, hands =
       drawing += `<g class="${hand === 'left' ? 'bass' : 'treble'}-clef" data-anchor-y="${anchor}" transform="translate(27 ${anchor})"><path d="${musicGlyphs[hand === 'left' ? 'bass' : 'treble']}" transform="scale(.04 -.04)" fill="currentColor"/></g>`;
       if (keySharp) drawing += accidental('sharp',76,hand==='left'?top+10:top,'key-signature');
       drawing += `<text x="87" y="${top + 17}" font-size="24" font-family="serif">4</text><text x="87" y="${bottom - 2}" font-size="24" font-family="serif">4</text>`;
-      for (let b = 0; b < 2 && bars[row + b]; b++) {
+      for (let b = 0; b < perRow && bars[row + b]; b++) {
         const accidentals = new Map();
         drawing += `<text x="${130 + b * barWidth}" y="${bottom + 35}" font-size="11">Bar ${barOffset + row + b + 1}</text>`;
         for (const { event, index, beat } of bars[row + b]) {
           const x = 150 + b * barWidth + beat * (barWidth - 24) / 4, beats = eventBeats(event), notes = handNotes(event, hand);
           drawing += `<g class="score-event" data-sequence="${index}"><circle class="score-playhead" cx="${x}" cy="${top - 35}" r="4"/>`;
+          if (!handIndex && event.chord) {
+            drawing += `<text class="chord-symbol" x="${x+10}" y="${top - 32}" font-size="14" font-weight="600">${esc(event.chord)}</text>`;
+          }
           if (!notes.length) {
-            if (beats === 1) drawing += `<g class="quarter-rest" transform="translate(${x - 5} ${top + 20})"><path d="${musicGlyphs.quarterRest}" transform="scale(.04 -.04)" fill="currentColor"/></g>`;
+            if (beats === .5) drawing += `<g class="eighth-rest" transform="translate(${x - 5} ${top + 20})"><path d="${musicGlyphs.eighthRest}" transform="scale(.04 -.04)" fill="currentColor"/></g>`;
+            else if (beats === 1) drawing += `<g class="quarter-rest" transform="translate(${x - 5} ${top + 20})"><path d="${musicGlyphs.quarterRest}" transform="scale(.04 -.04)" fill="currentColor"/></g>`;
             else drawing += `<rect x="${x - 8}" y="${top + (beats === 4 ? 10 : 15)}" width="16" height="5" class="note-ink"/>`;
           }
           notes.forEach(n => {
-            const y = noteY(n.midi, bottom, hand), name = noteName(n.midi), pitchId = name[0] + name.slice(-1), sharp = name.includes('♯');
-            const previous = accidentals.has(pitchId) ? accidentals.get(pitchId) : keySharp && name[0]==='F';
-            if (sharp !== previous) drawing += accidental(sharp?'sharp':'natural',x-24,y,'note-accidental');
-            accidentals.set(pitchId, sharp);
+            const y = noteY(n, bottom, hand), name = writtenName(n), pitchId = name[0] + name.slice(-1);
+            const sign = n.flat ? 'flat' : name.includes('♯') ? 'sharp' : 'natural';
+            const previous = accidentals.get(pitchId) ?? (keySharp && name[0]==='F' ? 'sharp' : 'natural');
+            if (sign !== previous) drawing += accidental(sign, x-17, y, 'note-accidental');
+            accidentals.set(pitchId, sign);
             for (let ly = bottom + 10; ly <= y; ly += 10) drawing += `<path d="M${x - 12} ${ly}h24" class="staff-line"/>`;
             for (let ly = top - 10; ly >= y; ly -= 10) drawing += `<path d="M${x - 12} ${ly}h24" class="staff-line"/>`;
             drawing += `<ellipse cx="${x}" cy="${y}" rx="${beats === 4 ? 7 : 6}" ry="${beats >= 2 ? 3.5 : 4.1}" transform="rotate(-15 ${x} ${y})" class="${beats >= 2 ? 'open-note' : 'note-ink'}"/>`;
             if ([1.5, 3].includes(beats)) drawing += `<circle class="augmentation-dot" cx="${x + 14}" cy="${(bottom - y) % 10 === 0 ? y - 5 : y}" r="2"/>`;
-            if (showFingering && n.finger) drawing += `<text x="${x + (notes.length > 1 ? (notes.indexOf(n) * 14 - 7) : 0)}" y="${top - 18}" text-anchor="middle" font-size="12" class="score-fingering">${n.finger}</text>`;
+            if (showFingering && n.finger) drawing += `<text x="${x + (notes.length > 1 ? ((notes.indexOf(n) - (notes.length - 1) / 2) * 12) : 0)}" y="${top - 18}" text-anchor="middle" font-size="12" class="score-fingering">${n.finger}</text>`;
           });
           if (notes.length && beats !== 4) {
-            const ys = notes.map(n => noteY(n.midi, bottom, hand));
+            const ys = notes.map(n => noteY(n, bottom, hand));
             const high = Math.min(...ys), low = Math.max(...ys);
             const down = (high + low) / 2 <= bottom - 20;
             const stemX = x + (down ? -5.6 : 5.6), stemStart = down ? high : low, stemEnd = down ? low + 30 : high - 30;
             drawing += `<path d="M${stemX} ${stemStart}V${stemEnd}" class="note-stem"/>`;
-            if (beats === .5) drawing += `<path d="M${stemX} ${stemEnd}q14 ${down ? -8 : 8} 4 ${down ? -19 : 19}" class="note-stem"/>`;
+            const flags = beats === .25 ? 2 : beats === .5 ? 1 : 0;
+            for (let f = 0; f < flags; f++) {
+              drawing += `<path d="M${stemX} ${stemEnd + f * (down ? -6 : 6)}q14 ${down ? -8 : 8} 4 ${down ? -19 : 19}" class="note-stem"/>`;
+            }
           }
           drawing += '</g>';
         }
         drawing += `<path d="M${130 + (b + 1) * barWidth} ${top}V${bottom}" class="staff-line"/>`;
       }
     });
-    html += `<div class="score-scroll"><svg class="notation-display" data-bars="${single ? 1 : 2}" viewBox="0 14 ${width} ${height - 29}" role="img" aria-label="${esc(exercise.title)}. Bars ${barOffset + row + 1} to ${barOffset + Math.min(row + 2, bars.length)}. Four beats per bar.">${drawing}</svg></div>`;
+    html += `<div class="score-scroll"><svg class="notation-display" data-bars="${single ? 1 : 2}" viewBox="0 14 ${width} ${height - 29}" role="img" aria-label="${esc(exercise.title)}. Bars ${barOffset + row + 1} to ${barOffset + Math.min(row + perRow, bars.length)}. Four beats per bar.">${drawing}</svg></div>`;
   }
   return html;
 }

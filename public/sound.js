@@ -44,7 +44,7 @@ export class SoundEngine {
     }));
     this.samples=new Map(samples);
   }
-  start(midi,{duration,quiet=false,velocity=1}={}) {
+  start(midi,{duration,quiet=false,velocity=1,pad}={}) {
     const ctx=this.context, now=ctx.currentTime, frequency=440*2**((midi-69)/12);
     const gain=ctx.createGain(), nodes=[gain], sources=[];
     gain.connect(this.master);
@@ -52,7 +52,7 @@ export class SoundEngine {
       const source=ctx.createOscillator();source.type=type;source.frequency.value=frequency*ratio;source.detune.value=detune;
       sources.push(source);nodes.push(source);return source;
     };
-    const preset=quiet?'click':this.preset;
+    const preset=quiet?'click':pad?'pad':this.preset;
     if(preset==='piano') {
       const pitch=[...this.samples.keys()].reduce((best,n)=>Math.abs(n-midi)<Math.abs(best-midi)?n:best);
       const source=ctx.createBufferSource();source.buffer=this.samples.get(pitch);source.playbackRate.value=2**((midi-pitch)/12);source.connect(gain);sources.push(source);nodes.push(source);
@@ -63,9 +63,9 @@ export class SoundEngine {
       modulator.connect(modulation).connect(carrier.frequency);carrier.connect(gain);
       gain.gain.setValueAtTime(.18*velocity,now);gain.gain.exponentialRampToValueAtTime(.012,now+3);
     } else if(preset==='pad') {
-      const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=Math.min(4200,frequency*5);nodes.push(filter);filter.connect(gain);
+      const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=pad?.cutoff ?? Math.min(4200,frequency*5);nodes.push(filter);filter.connect(gain);
       oscillator(1,'sawtooth',-7).connect(filter);oscillator(1,'sawtooth',7).connect(filter);oscillator(.5,'sine').connect(filter);
-      gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(.05*velocity,now+.14);
+      gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(.05*velocity,now+(pad?.attack ?? .14));
     } else if(preset==='organ') {
       for(const [ratio,level] of [[1,.12],[2,.055],[3,.025],[4,.015]]) { const partial=ctx.createGain();partial.gain.value=level;nodes.push(partial);oscillator(ratio).connect(partial).connect(gain); }
       gain.gain.setValueAtTime(0,now);gain.gain.linearRampToValueAtTime(velocity,now+.01);

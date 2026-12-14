@@ -51,7 +51,7 @@ export class MelodyPlayer {
     }, Math.max(0, nextBeat - this.now()));
   }
 
-  currentBeats() { const event = this.notes[this.index]; return typeof event === 'number' ? 1 : event.beats || 1; }
+  currentBeats() { const event = this.notes[this.index]; return typeof event === 'number' ? 1 : event.playBeats || event.beats || 1; }
 
   stop(finished = false) {
     if (this.timer !== null) this.cancel(this.timer);

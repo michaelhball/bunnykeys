@@ -108,3 +108,20 @@ test('Lesson 10 changes only G to A in the right hand, keeping the Lesson 9 bass
   const pulse=tenth.studies.find(s=>s.id==='rhythmic-accompaniment');
   for(const event of pulse.exercise.events.filter(e=>e.left[0]?.midi===45))assert.deepEqual(keys(event),[60,64,69]);
 });
+
+test('swing shifts the offbeat in playback and MIDI while preserving written rhythm', async()=>{
+  const {lessonAudioEvents}=await import('../public/lesson-guide.js');
+  const {practiceSteps}=await import('../public/midi-assessment.js');
+  const {MelodyPlayer}=await import('../public/playback.js');
+  for(const beat of [.5,.25]){
+    const events=Array.from({length:4/beat},(_,i)=>({right:[{midi:60}],beats:beat,playBeats:beat*(i%2?2:4)/3}));
+    const exercise={events}, audio=lessonAudioEvents(exercise), steps=practiceSteps(exercise);
+    const player=new MelodyPlayer({onStop(){},onNote(){},schedule:()=>0,cancel(){}});
+    player.start(audio);
+    assert.equal(player.currentBeats(),beat*4/3);
+    assert.equal(steps[1].start,beat*4/3);
+    assert.equal(steps[2].start,beat*2);
+    assert.equal(steps.at(-1).start+steps.at(-1).beats,4);
+    assert.equal(audio[0].beats,beat);
+  }
+});

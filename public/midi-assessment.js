@@ -3,9 +3,9 @@
 // an assessment of artistic expression. Physical key duration ignores sustain.
 export function practiceSteps(exercise,hand='both') {
   let beat=0;return exercise.events.map((event,index)=>{
-    const beats=typeof event==='number'?1:event.beats||1;
+    const beats=typeof event==='number'?1:event.playBeats||event.beats||1;
     const notes=typeof event==='number'?(hand==='left'?[]:[{midi:event,hand:'right'}]):['right','left'].filter(h=>hand==='both'||h===hand).flatMap(h=>(event[h]||[]).map(n=>({...n,hand:h})));
-    const step={index,start:beat,beats,bar:Math.floor(beat/4)+1,beat:beat%4+1,notes};beat+=beats;return step;
+    const step={index,start:beat,beats,bar:Math.floor(beat/4)+1,beat:beat%4+1,notes};beat=Math.round((beat+beats)*12)/12;return step;
   });
 }
 export class PitchFollower {
