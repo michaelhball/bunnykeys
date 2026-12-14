@@ -302,6 +302,24 @@ test('clef drawing preserves existing IDs and saves strokes only with a self-rat
   assert.deepEqual((await build().snapshot()).reviews,(await service.snapshot()).reviews);
 });
 
+test('Lesson 9 unlocks the playable chord and bass notes for reviews and free study',async()=>{
+  const {freeNotePool}=await import('../free-study.mjs');
+  const {matches}=await import('../flashcards.mjs');
+  const pool=freeNotePool(cards,{scope:'covered',clef:'both'},9);
+  for(const [id,midi] of [['bass-f3',53],['bass-g3',55],['bass-a3',57],['treble-e5',76]]) {
+    const card=pool.find(c=>c.id===id+':forward');
+    assert.equal(card.noteMidi,midi,id);
+    assert.equal(matches(card,defaultSettings(),8),false,id);
+    assert.equal(matches(card,defaultSettings(),9),true,id);
+  }
+  assert.ok(pool.every(c=>c.noteMidi>=48));
+  for(const id of ['bass-f2','bass-g2','bass-a2']) {
+    const card=cards.find(c=>c.id===id+':forward');
+    assert.equal(matches(card,defaultSettings(),24),false,id);
+    assert.equal(matches(card,{...defaultSettings(),throughLesson:99},9),true,id);
+  }
+});
+
 test('automatic reviews through 24 release only topics in the new guide',async()=>{
   const {matches,reachedLesson}=await import('../flashcards.mjs');
   const at=(id,n,throughLesson=null)=>matches(cards.find(c=>c.id===id+':forward'),{...defaultSettings(),throughLesson},reachedLesson({activeLesson:n}));

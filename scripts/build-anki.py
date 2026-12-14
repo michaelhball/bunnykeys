@@ -55,7 +55,9 @@ class CoursePackage(genanki.Package):
                 for key in ('lrnToday','newToday','revToday','timeToday'):deck[key]=[0,0]
         cursor.execute('UPDATE col SET dconf=?,decks=?',(json.dumps(config),json.dumps(decks)))
 course=json.loads((root/'content/course.json').read_text())
-released=max(item['id'] for item in course['lessons'] if item.get('file'))
+# Only the first 12 cumulative exports have reviewed lesson tags in anki-future.py.
+# The website uses its own guidedTopics for the later lessons.
+released=min(12,max(item['id'] for item in course['lessons'] if item.get('file')))
 manifest={'version':1,'releasedThrough':released,'lessons':[],'optional':[],'library':[],'media':[]}
 all_media=set()
 def build(filename,selected,deck_id,deck_name):

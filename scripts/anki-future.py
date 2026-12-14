@@ -207,7 +207,7 @@ notes[-1].update(source='https://pianowithjonny.com/piano-lessons/blues-piano-ma
 reviewed={
  7: 'treble-a4 treble-b4 treble-c5 semitone whole-tone white-semitones major-pattern c-major-scale major-distinct-letters',
  8: 'triad-c-major triad-spelling-a-minor visual-chord-c-major',
- 9: 'triad-spelling-f triad-spelling-g treble-d5 bass-f2 bass-g2 bass-a2 blues-chorus-bars blues-triad-chords',
+ 9: 'triad-spelling-f triad-spelling-g treble-d5 treble-e5 bass-f3 bass-g3 bass-a3 blues-chorus-bars blues-triad-chords',
  10:'triad-bass-root-position triad-bass-first-inversion triad-bass-second-inversion root-not-bass voice-leading voicing-inversion',
  11:'phrase beam-flags eighth-note-shape quarter-eighth-ratio dot-value dotted-quarter-shape eighth-count-44',
  12:'key-signature-scope key-signature-f-line g-signature-f-octaves g-natural-reset generic-interval-count interval-perfect-5 transpose sharp flat-sign natural-sign accidental-bar key-signature-c key-signature-g visual-keysig-c visual-keysig-g'

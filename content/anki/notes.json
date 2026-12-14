@@ -899,7 +899,7 @@
   },
   {
     "id": "treble-e5",
-    "lesson": 20,
+    "lesson": 9,
     "front": "Name this note (include the octave if you know it).<img class=\"notation\" src=\"migs-treble-e5.png\" alt=\"Music notation to identify\">",
     "back": "<b>E5</b> — the top space.",
     "reverse": "Picture or draw <b>E5</b> on a <b>treble</b> staff.",
@@ -959,7 +959,7 @@
   },
   {
     "id": "bass-f2",
-    "lesson": 9,
+    "lesson": 20,
     "front": "Name this note (include the octave if you know it).<img class=\"notation\" src=\"migs-bass-f2.png\" alt=\"Music notation to identify\">",
     "back": "<b>F2</b> — the space below the staff.",
     "reverse": "Picture or draw <b>F2</b> on a <b>bass</b> staff.",
@@ -971,7 +971,7 @@
   },
   {
     "id": "bass-g2",
-    "lesson": 9,
+    "lesson": 20,
     "front": "Name this note (include the octave if you know it).<img class=\"notation\" src=\"migs-bass-g2.png\" alt=\"Music notation to identify\">",
     "back": "<b>G2</b> — the bottom line.",
     "reverse": "Picture or draw <b>G2</b> on a <b>bass</b> staff.",
@@ -983,7 +983,7 @@
   },
   {
     "id": "bass-a2",
-    "lesson": 9,
+    "lesson": 20,
     "front": "Name this note (include the octave if you know it).<img class=\"notation\" src=\"migs-bass-a2.png\" alt=\"Music notation to identify\">",
     "back": "<b>A2</b> — the bottom space.",
     "reverse": "Picture or draw <b>A2</b> on a <b>bass</b> staff.",
@@ -1007,7 +1007,7 @@
   },
   {
     "id": "bass-f3",
-    "lesson": 20,
+    "lesson": 9,
     "front": "Name this note (include the octave if you know it).<img class=\"notation\" src=\"migs-bass-f3.png\" alt=\"Music notation to identify\">",
     "back": "<b>F3</b> — the fourth line.",
     "reverse": "Picture or draw <b>F3</b> on a <b>bass</b> staff.",
@@ -1019,7 +1019,7 @@
   },
   {
     "id": "bass-g3",
-    "lesson": 20,
+    "lesson": 9,
     "front": "Name this note (include the octave if you know it).<img class=\"notation\" src=\"migs-bass-g3.png\" alt=\"Music notation to identify\">",
     "back": "<b>G3</b> — the top space.",
     "reverse": "Picture or draw <b>G3</b> on a <b>bass</b> staff.",
@@ -1031,7 +1031,7 @@
   },
   {
     "id": "bass-a3",
-    "lesson": 20,
+    "lesson": 9,
     "front": "Name this note (include the octave if you know it).<img class=\"notation\" src=\"migs-bass-a3.png\" alt=\"Music notation to identify\">",
     "back": "<b>A3</b> — the top line.",
     "reverse": "Picture or draw <b>A3</b> on a <b>bass</b> staff.",

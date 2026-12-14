@@ -32,7 +32,7 @@ export function parsePitch(value) {
 // lesson numbers. Automatic study should unlock only what the guide teaches.
 // An explicit deck limit still uses the original library tags.
 const guidedTopics = new Map(Object.entries({
-  13:'dominant7-formula spell-c7 spell-f7 spell-g7 visual-chord-c7 bass-f3 bass-g3',
+  13:'dominant7-formula spell-c7 spell-f7 spell-g7 visual-chord-c7',
   14:'blues-form blues-three-chords blues-vs-functional bass-c4',
   15:'swing-eighths swing-not-fixed',
   16:'minor-pentatonic-formula c-minor-pentatonic c-blues-scale motif call-response',
@@ -40,10 +40,10 @@ const guidedTopics = new Map(Object.entries({
   18:'ii-v-i-c guide-tones dm-g-guide',
   19:'lead-sheet',
   20:'alberti-bass',
-  21:'arpeggio bass-a3',
+  21:'arpeggio',
   22:'rhythm-offbeat eighth-rest-shape',
   23:'synth-oscillator synth-filter synth-attack synth-release',
-  24:'key-not-first-note analysis-bass treble-e5 treble-g5 bass-b3 sixteenth-note-shape eighth-sixteenth-ratio'
+  24:'key-not-first-note analysis-bass treble-g5 bass-b3 sixteenth-note-shape eighth-sixteenth-ratio'
 }).flatMap(([lesson,ids])=>ids.split(' ').map(id=>[id,Number(lesson)])));
 function guidedLesson(note) {
   const original=note.pack==='course'?note.lesson:note.alsoLesson;
