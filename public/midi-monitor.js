@@ -14,7 +14,7 @@ export class MidiMonitor {
   constructor(root,{settings={},saveSettings=async()=>{},onMessage=()=>{},onReset=()=>{}}={}) {
     Object.assign(this,{root,saveSettings,onMessage,onReset});
     this.settings={range:'follow',preset:'piano',...settings};
-    this.keys=new MidiKeys();this.sound=new SoundEngine();this.voices=new Map();this.lastNote=60;
+    this.keys=new MidiKeys();this.sound=new SoundEngine({live:true});this.voices=new Map();this.lastNote=60;
     this.input=new MidiInput({onMessage:data=>this.receive(data),onReset:()=>this.reset(),onStatus:(ports,input,error)=>this.status(ports,input,error)});
     root.innerHTML=`<div class="midi-controls"><button class="button primary" data-midi="connect">Connect MIDI</button><label>Input<select data-midi="device" disabled><option>No input connected</option></select></label><label>Keyboard view<select data-midi="range"><option value="follow">Follow playing · 3 octaves</option><option value="piano">Full piano · 88 keys</option><option value="all">All MIDI notes · 0–127</option></select></label></div><p data-midi="status" role="status">Connect your keyboard, then allow MIDI access in the browser.</p><div class="midi-controls"><label class="midi-sound-toggle"><input type="checkbox" data-midi="sound"> Hear through computer</label><label>Sound<select data-midi="preset">${Object.entries(presets).map(([v,label])=>`<option value="${v}">${label}</option>`).join('')}</select></label><button class="button outline small" data-midi="clear">Clear held notes</button></div><p class="fine" data-midi="sound-status"></p><div class="midi-keyboard-scroll" tabindex="0" aria-label="Keyboard; scroll horizontally for more keys" data-midi="keyboard"></div><div class="midi-readout"><p><strong>Held:</strong> <span data-midi="held">—</span></p><p><strong>Sustained:</strong> <span data-midi="sustained">—</span></p><p data-midi="last">Play a key to see its note and velocity.</p></div><p class="fine" data-midi="pedal">Sustain pedal up</p><p class="fine">Filled green = held key · outlined green = held by sustain. Middle C = C4 (MIDI 60). MIDI does not identify fingers or hands.</p>`;
     this.find('range').value=this.settings.range;this.find('preset').value=this.settings.preset;
@@ -51,7 +51,7 @@ export class MidiMonitor {
       await this.sound.ready(this.settings.preset);
       if(this.disposed)return;
       if(version!==this.soundVersion){this.sound.preset=this.settings.preset;return;}
-      this.audible=true;this.find('sound-status').textContent='Computer sound on. Use headphones connected to your computer.';
+      this.audible=true;this.find('sound-status').textContent='Computer sound on. For less delay, use wired headphones or built-in speakers.';
     } catch(error) {
       if(this.disposed||version!==this.soundVersion)return;
       this.find('sound').checked=false;this.find('sound-status').textContent=error.message;
@@ -68,10 +68,10 @@ export class MidiMonitor {
     if(this.disposed||document.hidden)return;
     const message=this.keys.message(data);if(!message)return;
     if(message.type==='on') {
-      this.lastNote=message.midi;
-      this.find('last').textContent=`Last note: ${noteName(message.midi)} · MIDI ${message.midi} · velocity ${message.velocity}/127 · channel ${message.channel+1}`;
       this.voices.get(message.key)?.();this.voices.delete(message.key);
       if(this.audible)this.voices.set(message.key,this.sound.start(message.midi,{velocity:message.velocity/127}));
+      this.lastNote=message.midi;
+      this.find('last').textContent=`Last note: ${noteName(message.midi)} · MIDI ${message.midi} · velocity ${message.velocity}/127 · channel ${message.channel+1}`;
     }
     for(const [key,release] of this.voices)if(!this.keys.notes.has(key)){release();this.voices.delete(key);}
     this.paint();this.onMessage(message,this.keys,data);

@@ -3,14 +3,29 @@ export function soundControl(selected='piano') {
   return `<label class="sound-control">Sound<select id="sound-preset">${Object.entries(presets).map(([id,label])=>`<option value="${id}" ${id===selected?'selected':''}>${label}</option>`).join('')}</select></label>`;
 }
 export class SoundEngine {
-  constructor() { this.preset='piano'; this.samples=new Map(); this.voices=new Set(); }
-  async ready(preset=this.preset) {
-    if (!this.context) {
-      this.context=new AudioContext();
-      this.master=this.context.createGain(); this.master.gain.value=.7;
-      const compressor=this.context.createDynamicsCompressor(); compressor.threshold.value=-12; compressor.ratio.value=5;
-      this.master.connect(compressor).connect(this.context.destination);
+  constructor({live=false}={}) { this.live=live; this.preset='piano'; this.samples=new Map(); this.voices=new Set(); }
+  connectOutput(context) {
+    this.context=context;
+    this.master=context.createGain();
+    if (this.live) {
+      // The compressor buffers 6 ms. For live playing, soften loud chords
+      // sample by sample. Halve the input for headroom and restore it in the curve.
+      this.master.gain.value=.35;
+      const limiter=context.createWaveShaper();
+      limiter.curve=Float32Array.from({length:2049},(_,i)=>{
+        const x=(i-1024)/512;
+        if(Math.abs(x)<=.6)return x;
+        return Math.sign(x)*(.6+.4*Math.tanh((Math.abs(x)-.6)/.4));
+      });
+      this.master.connect(limiter).connect(context.destination);
+    } else {
+      this.master.gain.value=.7;
+      const compressor=context.createDynamicsCompressor(); compressor.threshold.value=-12; compressor.ratio.value=5;
+      this.master.connect(compressor).connect(context.destination);
     }
+  }
+  async ready(preset=this.preset) {
+    if (!this.context) this.connectOutput(new AudioContext({latencyHint:'interactive'}));
     if (this.context.state==='suspended') await this.context.resume();
     if (!presets[preset]) throw new Error('Unknown sound.');
     if (preset==='piano' && !this.samples.size) {

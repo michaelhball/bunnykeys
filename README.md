@@ -140,7 +140,9 @@ Run `uv run --locked python scripts/build-lessons.py` to regenerate the lesson m
 
 ### Live MIDI keyboard
 
-Open `http://127.0.0.1:4317/#midi`, click **Connect MIDI**, and allow browser access. Connect the adapter's MIDI IN to the keyboard's MIDI OUT, then USB to the computer. Choose the input if more than one appears. Green keys are held; green outlines show pedal sustain. MIDI 60 is middle C (C4). **Hear through computer** enables the selected site sound; the computer's headphone output carries it. MIDI does not carry the keyboard's original audio.
+Open `http://127.0.0.1:4317/#midi`, click **Connect MIDI**, and allow browser access. Connect the adapter's MIDI IN to the keyboard's MIDI OUT, then USB to the computer. Choose the input if more than one appears. Green keys are held; green outlines show pedal sustain. MIDI 60 is middle C (C4). MIDI sends playing instructions. Your keyboard produces its own sound locally.
+
+Enable **Hear through computer** to play a bunnykeys sound. Use the computer’s built-in speakers or wired headphones to avoid Bluetooth delay. To hear the keyboard directly, leave this option off and listen through the keyboard’s speakers or headphone jack. Note tracking and MIDI assessment work either way.
 
 View, sound preset and device selection are saved in `data/progress.json`. Audio starts only after enabling it. Flashcard/free-study input and local MIDI recording remain available. No microphone analysis is connected. Run `node scripts/check-midi-ui.mjs` for isolated Chrome tests with simulated MIDI (no hardware required), alongside `npm test`.
 

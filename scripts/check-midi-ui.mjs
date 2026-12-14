@@ -45,6 +45,30 @@ try {
   `});
   await send('Page.navigate',{url:base+'/#midi'});
   await poll(()=>evaluate('!!document.querySelector("[data-midi=connect]")'),'live keyboard');
+  // Use an impulse instead of a piano recording to isolate processing delay
+  // from the instrument's attack, browser buffering and the audio device.
+  const timing=await evaluate(`(async()=>{
+    const {SoundEngine}=await import('/sound.js');
+    const render=async live=>{
+      const context=new OfflineAudioContext(1,1024,48000);
+      const engine=new SoundEngine({live});
+      engine.connectOutput(context);
+      const sample=context.createBuffer(1,1024,48000);
+      sample.getChannelData(0).set([.05,-.05,1,-1]);
+      engine.samples.set(60,sample);
+      for(let i=0;i<8;i++)engine.start(60);
+      const data=(await context.startRendering()).getChannelData(0);
+      return {first:data.findIndex(x=>Math.abs(x)>.0001),start:Array.from(data.slice(0,4))};
+    };
+    return {live:await render(true),playback:await render(false)};
+  })()`);
+  assert.equal(timing.live.first,0,'live MIDI adds no lookahead');
+  const [positive,negative,loud,low]=timing.live.start;
+  assert.ok(Math.abs(positive-.05*8*.65*.7)<.0001 && Math.abs(positive+negative)<.0001,'soft notes retain their gain');
+  assert.ok(loud>.6 && loud<1 && Math.abs(loud+low)<.0001,'loud chords are limited symmetrically');
+  assert.ok(timing.playback.first>0,'regular playback keeps its compressor');
+  console.log('Audio processing delay at 48 kHz (ms)',{live:timing.live.first/48,playback:timing.playback.first/48});
+
   await evaluate('document.querySelector("[data-midi=connect]").click()');
   await poll(()=>evaluate('document.querySelector("[data-midi=status]").textContent.includes("Connected:")'),'connection');
   await evaluate('emitMidi([144,60,90]);emitMidi([144,64,80]);emitMidi([144,67,70])');
