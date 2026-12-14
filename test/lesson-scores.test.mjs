@@ -42,8 +42,8 @@ test('key signatures and local natural signs remain in excerpt context',()=>{
 });
 
 test('early blues studies contain the full form with only taught chords, rhythms and lesson-scoped facts',async()=>{
-  const roots=[48,48,48,48,41,41,48,48,43,41,48,48];
-  const shapes={9:{48:[60,64,67],41:[65,69,72],43:[67,71,74]},10:{48:[60,64,67],41:[60,65,69],43:[59,62,67]}};
+  const roots=[48,48,48,48,53,53,48,48,55,53,48,48];
+  const shapes={9:{48:[60,64,67],53:[65,69,72],55:[67,71,74]},10:{48:[60,64,67],53:[60,65,69],55:[59,62,67]}};
   for(const [number,id,eventsPerBar] of [[9,'first-blues',2],[10,'compact-blues',4]]){
     const lesson=lessons.find(l=>l.id===number),study=lesson.studies.find(s=>s.id===id);
     assert.equal(study.exercise.events.reduce((sum,e)=>sum+e.beats,0),48);
@@ -92,10 +92,38 @@ test('listening tasks use complete bars and keep the answer hidden until request
   assert.equal(g.keySignature,'G');assert.ok(g.events.some(e=>e.right.some(n=>n.midi===78)));
 });
 
+test('all lesson scores and listening exercises fit the C3 keyboard with separate hands',async()=>{
+  const {lessonStudies}=await import('../public/music.js');
+  const {listeningExercises}=await import('../public/lesson-guide.js');
+  for(const lesson of lessons) {
+    for(const study of [...lessonStudies(lesson),...listeningExercises[lesson.id]]) {
+      for(const [i,event] of study.exercise.events.entries()) {
+        const where='Lesson '+lesson.id+' '+study.id+' event '+i;
+        const left=(event.left||[]).map(n=>n.midi), right=(event.right||[]).map(n=>n.midi);
+        assert.ok([...left,...right].every(n=>n>=48),where+' below C3');
+        if(left.length && right.length) assert.ok(Math.max(...left)<Math.min(...right),where+' overlapping hands');
+      }
+    }
+  }
+  assert.deepEqual(listeningExercises[9][0].exercise.events.map(e=>e.left[0].midi),[48,55,57,53]);
+});
+
+test('Lessons 9 and 10 use the same bass pitches and fingers as the four-bar left-hand drill',()=>{
+  const expected=[[48,5],[57,1],[53,2],[55,1]].flatMap(([midi,finger])=>Array(2).fill({beats:2,left:[{midi,finger}]}));
+  for (const lesson of lessons.filter(l=>l.id===9||l.id===10)) {
+    assert.doesNotMatch(lesson.markdown,/\b[AFG]2\b/);
+    const exercises=[lesson.exercise];
+    if(lesson.id===9) exercises.push(lesson.studies.find(s=>s.id==='bass-route').exercise);
+    for(const exercise of exercises) {
+      assert.deepEqual(exercise.events.slice(0,8).map(({left,beats})=>({left,beats})),expected);
+    }
+  }
+});
+
 test('Lesson 10 changes only G to A in the right hand, keeping the Lesson 9 bass',()=>{
   const ninth=lessons.find(l=>l.id===9), tenth=lessons.find(l=>l.id===10);
   const keys=e=>e.right.map(n=>n.midi);
-  assert.deepEqual(keys(ninth.exercise.events[2]), [57,60,64]);
+  assert.deepEqual(keys(ninth.exercise.events[2]), [69,72,76]);
   const shapes=[[60,64,67],[60,64,69],[60,65,69],[59,62,67]];
   const compact=tenth.studies.find(s=>s.id==='shape-comparison');
   assert.deepEqual(compact.exercise.events.map(keys),shapes);
@@ -106,7 +134,9 @@ test('Lesson 10 changes only G to A in the right hand, keeping the Lesson 9 bass
   const broken=tenth.studies.find(s=>s.id==='broken');
   assert.deepEqual(broken.exercise.events.slice(4,8).flatMap(keys),[60,64,69,64]);
   const pulse=tenth.studies.find(s=>s.id==='rhythmic-accompaniment');
-  for(const event of pulse.exercise.events.filter(e=>e.left[0]?.midi===45))assert.deepEqual(keys(event),[60,64,69]);
+  const minor=pulse.exercise.events.filter(e=>e.left[0]?.midi===57);
+  assert.equal(minor.length,4);
+  for(const event of minor)assert.deepEqual(keys(event),[60,64,69]);
 });
 
 test('swing shifts the offbeat in playback and MIDI while preserving written rhythm', async()=>{

@@ -14,20 +14,33 @@ def melody(values,fingers,durations=None):return [event([n],beats=d,rf=[f]) for 
 scale=melody([60,62,64,65,67,69,71,72,72,71,69,67,65,64,62,60],[1,2,3,1,2,3,4,5,5,4,3,2,1,3,2,1])
 melody7=[]
 for ns,fs,ds in [([60,62,64,65],[1,2,3,1],[1]*4),([67,69,71,72],[2,3,4,5],[1]*4),([72,71,69,67],[5,4,3,2],[1]*4),([65,64,62],[1,3,2],[1,1,2]),([60,64,67],[1,3,5],[1,1,2]),([65,69,72],[1,3,5],[1,1,2]),([71,69,67,65],[4,3,2,1],[1]*4),([64,62,60],[3,2,1],[1,1,2])]:melody7+=melody(ns,fs,ds)
-chords={'C':([60,64,67],48),'Am':([60,64,69],45),'F':([60,65,69],41),'G':([59,62,67],43)}
+# The lowest key is C3. Keep the left hand below every right-hand voicing.
+chords={'C':([60,64,67],48),'Am':([60,64,69],57),'F':([60,65,69],53),'G':([59,62,67],55)}
+bass_fingers={'C':5,'Am':1,'F':2,'G':1}
 root_chords={'C':[60,64,67],'Am':[57,60,64],'F':[65,69,72],'G':[67,71,74]}
 # Lesson 8 introduces only C major and A minor before F/G are added in Lesson 9.
 ex8=[]
 for name in ['C','C','Am','Am','C','Am','Am','C']:
  ex8 += [event(root_chords[name],beats=2,rf=[1,3,5]),event(beats=2)]
-# Root-position changes: one bass/chord attack per half bar, all notes release together.
-ex9=[]
-for name in ['C','Am','F','G']*2:
- for _ in range(2):ex9.append(event(root_chords[name],[chords[name][1]],2,[1,3,5],[5]))
+# Use the higher Am in Lesson 9 so the two thumbs never share A3.
+two_hand_roots={**root_chords,'Am':[69,72,76]}
+def accompaniment(order, compact=False, broken=False, staggered=False):
+    result=[]
+    for name in order:
+        pitches,bass=chords[name]
+        if not compact:pitches=two_hand_roots[name]
+        left_finger=[bass_fingers[name]]
+        if broken:
+            for i,j in enumerate([0,1,2,1]):result.append(event([pitches[j]],[bass] if i in (0,2) else [],rf=[[1,3,5][j]],lf=left_finger))
+        elif staggered:
+            for i in range(4):result.append(event(pitches,[bass] if i in (0,2) else [],rf=[1,3,5],lf=left_finger))
+        else:
+            for _ in range(2):result.append(event(pitches,[bass],2,[1,3,5],left_finger))
+    return result
+
+ex9=accompaniment(['C','Am','F','G']*2)
 # Compact inversions reduce RH travel. A 16-bar accompaniment has an ending on C.
-ex10=[]
-for name in ['C','Am','F','G']*3+['C','F','G','C']:
- for _ in range(2):ex10.append(event(chords[name][0],[chords[name][1]],2,[1,3,5],[5]))
+ex10=accompaniment(['C','Am','F','G']*3+['C','F','G','C'],compact=True)
 ode=[([64,64,65,67],[1,1,1,1]),([67,65,64,62],[1,1,1,1]),([60,60,62,64],[1,1,1,1]),([64,62,62],[1.5,.5,2]),([64,64,65,67],[1,1,1,1]),([67,65,64,62],[1,1,1,1]),([60,60,62,64],[1,1,1,1]),([62,60,60],[1.5,.5,2])]
 ex11=[]
 for ns,ds in ode:ex11+=melody(ns,[{60:1,62:2,64:3,65:4,67:5}[n] for n in ns],ds)

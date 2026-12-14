@@ -95,6 +95,15 @@ try {
         await evaluate('document.querySelector(".lesson-task:not([hidden]) '+control+'").click()');
       }
     }
+    if(lesson.id===9) {
+      await jump('Place the left hand');
+      const task='.lesson-task:not([hidden])';
+      const text=await evaluate(`document.querySelector("${task}").textContent`);
+      assert.match(text,/C3.*A3 is on the top line.*F3.*G3 is in the top space/s);
+      assert.doesNotMatch(text,/\b[AFG]2\b/);
+      assert.equal(await evaluate(`document.querySelectorAll("${task} ellipse.open-note").length`),8);
+      await writeFile(path.join(temp,'bass-route.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+    }
     if(lesson.id===8) {
       await jump('Read a chord');
       // A rotated bounding rectangle is taller than the ellipse itself.

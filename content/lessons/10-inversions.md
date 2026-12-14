@@ -16,14 +16,14 @@ Try C then Am with the right hand. Keep the thumb near C4. Watch what happens to
 
 Use fingers **1–3–5** for these right-hand shapes:
 
-| Chord | Right-hand keys | Shape by itself | Left bass with finger 5 |
+| Chord | Right-hand keys | Shape by itself | Left bass (finger) |
 | --- | --- | --- | --- |
-| C | C4 E4 G4 | Root position | C3 |
-| Am | C4 E4 A4 | First inversion | A2 |
-| F | C4 F4 A4 | Second inversion | F2 |
-| G | B3 D4 G4 | First inversion | G2 |
+| C | C4 E4 G4 | Root position | C3 (5) |
+| Am | C4 E4 A4 | First inversion | A3 (1) |
+| F | C4 F4 A4 | Second inversion | F3 (2) |
+| G | B3 D4 G4 | First inversion | G3 (1) |
 
-If your lowest key is C3, keep using the Lesson 9 option of playing both hands one octave higher. For the written shapes use right 1, 3 and 5. On F you can use 1, 2 and 5 if that feels easier. B3 is just left of middle C, in the space below its ledger line.
+Use the same bass notes as in Lesson 9. On Am, your left thumb still plays A3. This time your right thumb plays C4, just two white keys to the right. On F you can use 1, 2 and 5 if that feels easier. B3 is just left of middle C, in the space below its ledger line.
 
 <!-- score: shape-comparison bars=1-4 hands=right -->
 
@@ -115,7 +115,7 @@ Release and play each written chord again even when it shares notes with the pre
 
 ### C · Compact broken-chord accompaniment
 
-Use **lowest–middle–highest–middle** in the right hand, one note per beat. The left root sounds on 1 and 3 for one beat, then rests. For Am, the right-hand line is C4–E4–A4–E4 while the bass is A2. The lowest right-hand note is C, but the complete harmony has A underneath it.
+Use **lowest–middle–highest–middle** in the right hand, one note per beat. The left root sounds on 1 and 3 for one beat, then rests. For Am, the right-hand line is C4–E4–A4–E4 while the bass is A3. The lowest right-hand note is C, but the complete harmony has A underneath it.
 
 <!-- score: broken bars=1-4 hands=both -->
 

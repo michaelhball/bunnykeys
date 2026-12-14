@@ -1,5 +1,7 @@
 # Continuing this piano course
 
+The keyboard starts at **C3 (MIDI 48)** at normal pitch. Write lessons, optional studies and listening exercises within that range. Give each hand its own keys when playing together. Use the same pitches for notation, audio and MIDI checks.
+
 Project renamed to **bunnykeys** on 2026-12-13. The local checkout is `/Users/michaelball/projects/bunnykeys`; the remote is `https://github.com/michaelhball/bunnykeys`, on `main`. The existing Codex chat is titled bunnykeys but still needs to be attached to the new folder in the app. Its old checkout path contains only a relocation note so the current workspace remains valid; it is not a second checkout. Do not use a symlink as a Codex writable root. Use the new path for all project commands and links. After the chat is attached to the new folder, the old placeholder directory can be removed. Keep Anki GUIDs, model/deck IDs and media filenames stable across branding changes; their legacy prefixes are intentional. Existing reviews and private song files remain in the same `data/` directory.
 
 The learner is beginning piano and music reading. Do not assume guitar knowledge. Their main interests are jazz, blues, classical, pop, and eventually synthesizers. They want the assistant to manage a coherent, adaptable course through check-ins, selecting specific videos, books, or exercises only when they serve the current lesson.

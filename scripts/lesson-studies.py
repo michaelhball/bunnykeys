@@ -16,19 +16,6 @@ def tune(bars, fingers=None, bass=False, bass_beats=(0,)):
             result.append(event([n],[48] if bass and beat in bass_beats else [],rf=[handfinger],lf=[5]))
     return result
 
-def accompaniment(order, compact=False, broken=False, staggered=False):
-    result=[]
-    for name in order:
-        pitches,bass=chords[name]
-        if not compact:pitches=root_chords[name]
-        if broken:
-            for i,j in enumerate([0,1,2,1]):result.append(event([pitches[j]],[bass] if i in (0,2) else [],rf=[[1,3,5][j]],lf=[5]))
-        elif staggered:
-            for i in range(4):result.append(event(pitches,[bass] if i in (0,2) else [],rf=[1,3,5],lf=[5]))
-        else:
-            for _ in range(2):result.append(event(pitches,[bass],2,[1,3,5],[5]))
-    return result
-
 for item in course['lessons']:
     if 5<=item['id']<=12:
         item['studies']=[]
@@ -54,11 +41,11 @@ main_steps={
 2. Sound each chord on count 1, hold through 2, release on 3 and use counts 3–4 to prepare the next shape.
 3. Learn bars 1–4: C, C, Am, Am. Then bars 5–8: C, Am, Am, C. Check that the three notes start together.
 4. After one accurate full reading, select B to turn the same chords into a moving accompaniment.''',
-9:'''1. Right fingers 1–3–5 play the four root-position shapes in the table below. Left finger 5 moves to each bass root.
+9:'''1. Use right fingers 1–3–5 for C4–E4–G4, A4–C5–E5, F4–A4–C5 and G4–B4–D5. Play C3, A3, F3 and G3 with left fingers 5, 1, 2 and 1.
 2. Read C–Am–F–G with the right hand first. Add one bass note and chord together on 1 and again on 3; hold each for two beats.
 3. Practise Am→F over beats 3–4–1–2, then G→C over the same counts. Look toward the next shape before moving.
 4. Play both four-bar cycles. Select B if the bass jumps are uncertain, or C for the broken-chord version.''',
-10:'''1. Right hand: C–E–G, C–E–A, C–F–A, B–D–G. Use 1–3–5, moving the whole hand slightly. Left hand uses the bass roots from Lesson 9.
+10:'''1. Right hand: C–E–G, C–E–A, C–F–A, B–D–G. Use 1–3–5, moving the whole hand slightly. Play C3, A3, F3 and G3 with left fingers 5, 1, 2 and 1 as in Lesson 9.
 2. Play bars 1–4 without bass, then add bass and chord together on counts 1 and 3.
 3. Bars 5–12 repeat that loop. The ending in bars 13–16 is C–F–G–C. Practise the join from bar 12 into 13.
 4. Compare the distance your right hand travels with Lesson 9. Then select C to hear the compact shapes as broken chords.''',
@@ -146,11 +133,10 @@ study(8,'melody','D · Melody made from the two chords',phrase8,'''1. Right hand
 3. Learn bars 1–4 first. Bars 5–8 rearrange the notes; read the skips rather than assuming the same rising pattern.
 4. Join the eight bars. Then play C major and A minor as block chords once each and hear how the melody's notes fit those shapes.''')
 # 9: bass preparation, arpeggiation and a distinct longer progression.
-bass9=[]
-for n in [48,45,41,43]:bass9 += [event(left=[n],beats=2,lf=[5]),event(left=[n],beats=2,lf=[5])]
-study(9,'bass-route','B · Bass route',bass9,'''1. Left hand only. Move little finger 5 between C3, A2, F2 and G2. Locate all four before playing.
+bass9=[event(left=[chords[name][1]],beats=2,lf=[bass_fingers[name]]) for name in ['C','Am','F','G'] for _ in range(2)]
+study(9,'bass-route','B · Bass route',bass9,'''1. Left hand only. Play C3, A3, F3 and G3 with fingers 5, 1, 2 and 1. Shift one white key to the right for A3 and back for F3.
 2. Each note sounds on 1 and 3, lasting two beats each time. Release before moving; look toward the next key.
-3. Practise the last G2 into the first C3, then the A2→F2 move. Use the bass-clef landmarks below to read the destination.
+3. Practise G3 back to C3, then A3 down to F3. Check that your index finger lands on F3.
 4. Return to A and add the right-hand chords for just one four-bar cycle. Keep the bass quieter than the chords.''')
 study(9,'broken','C · Broken chords with bass',accompaniment(['C','Am','F','G']*2,broken=True),'''1. Right hand plays the root, middle, top, middle note of each shape: for C, C4–E4–G4–E4 with 1–3–5–3. Each is one beat.
 2. Left hand plays the matching root on 1 and 3 for one beat, releasing on 2 and 4. This differs from A's two-beat bass notes.
@@ -162,7 +148,7 @@ study(9,'long-accompaniment','D · Sixteen-bar accompaniment',accompaniment(['C'
 4. Play the whole accompaniment once. On another pass, make bars 9–12 quieter, then return to the earlier level for the ending. Keep the tempo unchanged.''')
 # A complete blues form using only the chords and rhythms already taught in 9.
 blues_order=['C']*4+['F']*2+['C']*2+['G','F','C','C']
-study(9,'first-blues','E · First 12-bar blues',accompaniment(blues_order),'''1. Right hand 1–3–5 plays C4–E4–G4, F4–A4–C5 or G4–B4–D5. Left finger 5 moves to C3, F2 or G2. Leave Am out.
+study(9,'first-blues','E · First 12-bar blues',accompaniment(blues_order),'''1. Right hand 1–3–5 plays C4–E4–G4, F4–A4–C5 or G4–B4–D5. Use left finger 5 on C3, 2 on F3 and 1 on G3. Leave Am out.
 2. Play the right hand alone on counts 1 and 3, holding each chord for two beats. Read C–C–C–C, then F–F–C–C, then G–F–C–C. Each chord name is one complete bar.
 3. Add the left root on the same attacks. Learn the three four-bar groups, then overlap bars 4–5 and 8–10 so the changes do not interrupt the pulse.
 4. Play all twelve bars slowly. One trip through this form is one chorus. Hold the final C through count 4; for another chorus, return to bar 1 on the next beat. This is a straight-rhythm triad version; seventh chords and shuffle come later.''')
@@ -174,7 +160,7 @@ study(10,'shape-comparison','B · Hear the compact shapes',shapes10,'''1. Right 
 3. Release and rearticulate each chord; common notes are not tied. Prepare the small shift into the G shape.
 4. Play the same chord names in Lesson 9's root-position shapes, then return here. Listen for the same chord identities with a different ordering of notes.''')
 study(10,'broken','C · Compact broken-chord accompaniment',accompaniment(['C','Am','F','G','C','F','G','C'],compact=True,broken=True),'''1. Right hand uses the compact shapes from the table. Play lowest, middle, highest, middle with 1–3–5–3, one note per beat.
-2. Left finger 5 plays the chord root on 1 and 3 for one beat, then rests on 2 and 4. The bass root may differ from the lowest right-hand note.
+2. Play the left-hand root on 1 and 3 for one beat, then rests on 2 and 4. The bass root may differ from the lowest right-hand note.
 3. Practise Am→F and F→G separately. Check each chord's note names before adding the bass.
 4. Play the four-bar loop and its different C–F–G–C ending. Keep the melody notes even while moving the left hand to the new roots.''')
 study(10,'rhythmic-accompaniment','D · Chords above a lighter bass',accompaniment(['C','Am','F','G','Am','F','G','C'],compact=True,staggered=True),'''1. Play the compact right-hand chord on every numbered beat: 1, 2, 3, 4. Each lasts one beat.
@@ -182,7 +168,7 @@ study(10,'rhythmic-accompaniment','D · Chords above a lighter bass',accompanime
 3. The first four bars are C–Am–F–G; the answer is Am–F–G–C. Practise G→Am at the join between bars 4 and 5.
 4. Play all eight bars on acoustic piano, then try electric piano. Keep the written attacks identical; compare the sound rather than changing the rhythm.''')
 study(10,'compact-blues','E · Twelve-bar blues with compact chords',accompaniment(blues_order,compact=True,staggered=True),'''1. Keep the 12-bar order from Lesson 9: C–C–C–C | F–F–C–C | G–F–C–C. Each name is one bar, not one beat.
-2. Right hand 1–3–5 plays C4–E4–G4 for C, C4–F4–A4 for F, and B3–D4–G4 for G. Left finger 5 uses C3, F2 or G2. Move the hands without holding a stretch.
+2. Right hand 1–3–5 plays C4–E4–G4 for C, C4–F4–A4 for F, and B3–D4–G4 for G. Use left finger 5 on C3, 2 on F3 and 1 on G3. Move the hands without holding a stretch.
 3. Play the right-hand chord on every numbered beat, one beat long. Add a quieter left root on 1 and 3; release it on 2 and 4. Practise one C bar, then the F and G bars separately.
 4. Join bars 4–5, 6–7 and 8–10 before playing the complete chorus. Compare with Lesson 9 E: the form is unchanged, but the right-hand moves are smaller and its chord rhythm is more active. These quarter notes stay even; do not guess a shuffle rhythm yet.''')
 # 11: rhythm examples and a second melody, ending in a complete 16-bar study.

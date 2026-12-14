@@ -9,21 +9,28 @@ All four right-hand shapes are in root position, with fingers **1–3–5**:
 | Chord | Right-hand keys | Left-hand bass |
 | --- | --- | --- |
 | C | C4 E4 G4 | C3 |
-| Am | A3 C4 E4 | A2 |
-| F | F4 A4 C5 | F2 |
-| G | G4 B4 D5 | G2 |
+| Am | A4 C5 E5 | A3 |
+| F | F4 A4 C5 | F3 |
+| G | G4 B4 D5 | G3 |
 
-Play the F chord and move the whole hand up one white key for G. The new high note D5 is on the fourth treble line from the bottom. Play each chord on beats 1 and 3, holding it for two beats.
+For Am, move the shape you learnt in Lesson 8 **one octave higher**. Your right thumb plays A4, leaving A3 free for your left hand. E5 sits in the top space of the treble staff.
+
+Try the two bars below with your right hand. Play F on beats 1 and 3, holding for two beats each time. Move your whole hand up one white key for G and repeat the rhythm. D5 is on the fourth treble line from the bottom.
 
 <!-- score: main bars=3-4 hands=right -->
 
 ## Place the left hand
 
-Start with little finger **5 on C3**, as in Lesson 4. For this exercise, move the whole left hand and use 5 for each bass note. Do not stretch to leave it on C3.
+Keep your keyboard at normal pitch. Rest your left little finger on **C3**, your lowest key, with the other fingers over D3, E3, F3 and G3.
 
-**A2** is two white-key steps left of C3. **F2** is farther left, immediately before a group of three black keys; **G2** is its next white key. In bass clef: **F2 is the space below the staff; G2 is the bottom line; A2 is the bottom space; C3 is the second space**. Find all four before starting.
+Play one bar per note. Press on **1**, hold through **2**, press again on **3** and hold through **4**.
 
-If your keyboard starts on C3, move **both hands** one octave higher throughout this lesson. Your left hand plays C4, A3, F3 and G3. Your right hand starts on C5, E5 and G5. An octave-down setting can bring the sound back to the written pitch. MIDI checks expect the written octave.
+1. **C3** · Play with your little finger (5).
+2. **A3** · Release C3. Shift your hand one white key to the right so your thumb (1) moves from G3 to A3.
+3. **F3** · Shift back one white key and play with your index finger (2).
+4. **G3** · Keep your hand in place and play with your thumb (1).
+
+Follow the bass staff below. C3 is in the second space from the bottom. A3 is on the top line. F3 is on the line between the clef dots and G3 is in the top space.
 
 <!-- score: bass-route bars=1-4 hands=left -->
 
@@ -53,13 +60,13 @@ Play only the left hand. Look toward the next key before moving. Hold each bass 
 
 ## Start both hands together
 
-Play the first bar alone. When the bass and chord start together on both 1 and 3, try the two bars in succession. Keep the bass quieter than the right hand.
+Play the first bar alone. Play C3 with your left little finger and C4–E4–G4 with your right hand on beats 1 and 3. Release and move both hands to the right for bar 2. Your left thumb plays A3 while your right hand plays A4–C5–E5. Keep the bass quieter than the right hand.
 
 <!-- score: main bars=1-2 hands=both -->
 
 ## Move from Am to F
 
-Play beats 3–4 of Am, then beats 1–2 of F. Release both hands before you move. Repeat until you can land on beat 1.
+Play beats 3–4 of Am, then beats 1–2 of F. Release both hands. Move your right thumb down from A4 to F4 and change from your left thumb on A3 to your index finger on F3. Repeat until you can land together on beat 1.
 
 <!-- score: main bars=2-3 hands=both -->
 
@@ -123,7 +130,7 @@ Lesson 10 uses the same blues form with less movement in your right hand. [Piano
 
 ### B · Bass route
 
-Play C3, A2, F2 and G2 with the left hand alone. Each sounds twice in its bar, on counts 1 and 3. Move the whole hand with finger 5 rather than holding a wide stretch. Read the bass-clef location, find the key, then look ahead before the next move.
+Play C3, A3, F3 and G3 with left fingers 5, 1, 2 and 1. Play each note on counts 1 and 3. Shift your hand one white key to the right for A3 and back for F3.
 
 <!-- score: bass-route bars=1-4 hands=left -->
 

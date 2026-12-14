@@ -5028,22 +5028,22 @@
             "beats": 2,
             "right": [
               {
-                "midi": 57,
+                "midi": 69,
                 "finger": 1
               },
               {
-                "midi": 60,
+                "midi": 72,
                 "finger": 3
               },
               {
-                "midi": 64,
+                "midi": 76,
                 "finger": 5
               }
             ],
             "left": [
               {
-                "midi": 45,
-                "finger": 5
+                "midi": 57,
+                "finger": 1
               }
             ]
           },
@@ -5051,22 +5051,22 @@
             "beats": 2,
             "right": [
               {
-                "midi": 57,
+                "midi": 69,
                 "finger": 1
               },
               {
-                "midi": 60,
+                "midi": 72,
                 "finger": 3
               },
               {
-                "midi": 64,
+                "midi": 76,
                 "finger": 5
               }
             ],
             "left": [
               {
-                "midi": 45,
-                "finger": 5
+                "midi": 57,
+                "finger": 1
               }
             ]
           },
@@ -5088,8 +5088,8 @@
             ],
             "left": [
               {
-                "midi": 41,
-                "finger": 5
+                "midi": 53,
+                "finger": 2
               }
             ]
           },
@@ -5111,8 +5111,8 @@
             ],
             "left": [
               {
-                "midi": 41,
-                "finger": 5
+                "midi": 53,
+                "finger": 2
               }
             ]
           },
@@ -5134,8 +5134,8 @@
             ],
             "left": [
               {
-                "midi": 43,
-                "finger": 5
+                "midi": 55,
+                "finger": 1
               }
             ]
           },
@@ -5157,8 +5157,8 @@
             ],
             "left": [
               {
-                "midi": 43,
-                "finger": 5
+                "midi": 55,
+                "finger": 1
               }
             ]
           },
@@ -5212,22 +5212,22 @@
             "beats": 2,
             "right": [
               {
-                "midi": 57,
+                "midi": 69,
                 "finger": 1
               },
               {
-                "midi": 60,
+                "midi": 72,
                 "finger": 3
               },
               {
-                "midi": 64,
+                "midi": 76,
                 "finger": 5
               }
             ],
             "left": [
               {
-                "midi": 45,
-                "finger": 5
+                "midi": 57,
+                "finger": 1
               }
             ]
           },
@@ -5235,22 +5235,22 @@
             "beats": 2,
             "right": [
               {
-                "midi": 57,
+                "midi": 69,
                 "finger": 1
               },
               {
-                "midi": 60,
+                "midi": 72,
                 "finger": 3
               },
               {
-                "midi": 64,
+                "midi": 76,
                 "finger": 5
               }
             ],
             "left": [
               {
-                "midi": 45,
-                "finger": 5
+                "midi": 57,
+                "finger": 1
               }
             ]
           },
@@ -5272,8 +5272,8 @@
             ],
             "left": [
               {
-                "midi": 41,
-                "finger": 5
+                "midi": 53,
+                "finger": 2
               }
             ]
           },
@@ -5295,8 +5295,8 @@
             ],
             "left": [
               {
-                "midi": 41,
-                "finger": 5
+                "midi": 53,
+                "finger": 2
               }
             ]
           },
@@ -5318,8 +5318,8 @@
             ],
             "left": [
               {
-                "midi": 43,
-                "finger": 5
+                "midi": 55,
+                "finger": 1
               }
             ]
           },
@@ -5341,8 +5341,8 @@
             ],
             "left": [
               {
-                "midi": 43,
-                "finger": 5
+                "midi": 55,
+                "finger": 1
               }
             ]
           }
@@ -5386,8 +5386,8 @@
                 "right": [],
                 "left": [
                   {
-                    "midi": 45,
-                    "finger": 5
+                    "midi": 57,
+                    "finger": 1
                   }
                 ]
               },
@@ -5396,8 +5396,8 @@
                 "right": [],
                 "left": [
                   {
-                    "midi": 45,
-                    "finger": 5
+                    "midi": 57,
+                    "finger": 1
                   }
                 ]
               },
@@ -5406,8 +5406,8 @@
                 "right": [],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -5416,8 +5416,8 @@
                 "right": [],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -5426,8 +5426,8 @@
                 "right": [],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -5436,8 +5436,8 @@
                 "right": [],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               }
@@ -5445,7 +5445,7 @@
             "keySignature": "C",
             "description": "4/4: four quarter-note beats per bar. Choose a comfortable tempo; the written rhythm stays the same."
           },
-          "instructions": "1. Left hand only. Move little finger 5 between C3, A2, F2 and G2. Locate all four before playing.\n2. Each note sounds on 1 and 3, lasting two beats each time. Release before moving; look toward the next key.\n3. Practise the last G2 into the first C3, then the A2→F2 move. Use the bass-clef landmarks below to read the destination.\n4. Return to A and add the right-hand chords for just one four-bar cycle. Keep the bass quieter than the chords."
+          "instructions": "1. Left hand only. Play C3, A3, F3 and G3 with fingers 5, 1, 2 and 1. Shift one white key to the right for A3 and back for F3.\n2. Each note sounds on 1 and 3, lasting two beats each time. Release before moving; look toward the next key.\n3. Practise G3 back to C3, then A3 down to F3. Check that your index finger lands on F3.\n4. Return to A and add the right-hand chords for just one four-bar cycle. Keep the bass quieter than the chords."
         },
         {
           "id": "broken",
@@ -5507,14 +5507,14 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 57,
+                    "midi": 69,
                     "finger": 1
                   }
                 ],
                 "left": [
                   {
-                    "midi": 45,
-                    "finger": 5
+                    "midi": 57,
+                    "finger": 1
                   }
                 ]
               },
@@ -5522,7 +5522,7 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 60,
+                    "midi": 72,
                     "finger": 3
                   }
                 ],
@@ -5532,14 +5532,14 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 64,
+                    "midi": 76,
                     "finger": 5
                   }
                 ],
                 "left": [
                   {
-                    "midi": 45,
-                    "finger": 5
+                    "midi": 57,
+                    "finger": 1
                   }
                 ]
               },
@@ -5547,7 +5547,7 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 60,
+                    "midi": 72,
                     "finger": 3
                   }
                 ],
@@ -5563,8 +5563,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -5588,8 +5588,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -5613,8 +5613,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -5638,8 +5638,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -5707,14 +5707,14 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 57,
+                    "midi": 69,
                     "finger": 1
                   }
                 ],
                 "left": [
                   {
-                    "midi": 45,
-                    "finger": 5
+                    "midi": 57,
+                    "finger": 1
                   }
                 ]
               },
@@ -5722,7 +5722,7 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 60,
+                    "midi": 72,
                     "finger": 3
                   }
                 ],
@@ -5732,14 +5732,14 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 64,
+                    "midi": 76,
                     "finger": 5
                   }
                 ],
                 "left": [
                   {
-                    "midi": 45,
-                    "finger": 5
+                    "midi": 57,
+                    "finger": 1
                   }
                 ]
               },
@@ -5747,7 +5747,7 @@
                 "beats": 1,
                 "right": [
                   {
-                    "midi": 60,
+                    "midi": 72,
                     "finger": 3
                   }
                 ],
@@ -5763,8 +5763,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -5788,8 +5788,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -5813,8 +5813,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -5838,8 +5838,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -5929,8 +5929,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -5952,8 +5952,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -6021,8 +6021,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -6044,8 +6044,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -6053,22 +6053,22 @@
                 "beats": 2,
                 "right": [
                   {
-                    "midi": 57,
+                    "midi": 69,
                     "finger": 1
                   },
                   {
-                    "midi": 60,
+                    "midi": 72,
                     "finger": 3
                   },
                   {
-                    "midi": 64,
+                    "midi": 76,
                     "finger": 5
                   }
                 ],
                 "left": [
                   {
-                    "midi": 45,
-                    "finger": 5
+                    "midi": 57,
+                    "finger": 1
                   }
                 ]
               },
@@ -6076,22 +6076,22 @@
                 "beats": 2,
                 "right": [
                   {
-                    "midi": 57,
+                    "midi": 69,
                     "finger": 1
                   },
                   {
-                    "midi": 60,
+                    "midi": 72,
                     "finger": 3
                   },
                   {
-                    "midi": 64,
+                    "midi": 76,
                     "finger": 5
                   }
                 ],
                 "left": [
                   {
-                    "midi": 45,
-                    "finger": 5
+                    "midi": 57,
+                    "finger": 1
                   }
                 ]
               },
@@ -6113,8 +6113,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -6136,8 +6136,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -6159,8 +6159,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -6182,8 +6182,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -6237,22 +6237,22 @@
                 "beats": 2,
                 "right": [
                   {
-                    "midi": 57,
+                    "midi": 69,
                     "finger": 1
                   },
                   {
-                    "midi": 60,
+                    "midi": 72,
                     "finger": 3
                   },
                   {
-                    "midi": 64,
+                    "midi": 76,
                     "finger": 5
                   }
                 ],
                 "left": [
                   {
-                    "midi": 45,
-                    "finger": 5
+                    "midi": 57,
+                    "finger": 1
                   }
                 ]
               },
@@ -6260,22 +6260,22 @@
                 "beats": 2,
                 "right": [
                   {
-                    "midi": 57,
+                    "midi": 69,
                     "finger": 1
                   },
                   {
-                    "midi": 60,
+                    "midi": 72,
                     "finger": 3
                   },
                   {
-                    "midi": 64,
+                    "midi": 76,
                     "finger": 5
                   }
                 ],
                 "left": [
                   {
-                    "midi": 45,
-                    "finger": 5
+                    "midi": 57,
+                    "finger": 1
                   }
                 ]
               },
@@ -6297,8 +6297,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -6320,8 +6320,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -6389,8 +6389,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -6412,8 +6412,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -6466,46 +6466,46 @@
               {
                 "beats": 2,
                 "right": [
+                  {
+                    "midi": 69,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 72,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 76,
+                    "finger": 5
+                  }
+                ],
+                "left": [
                   {
                     "midi": 57,
                     "finger": 1
-                  },
-                  {
-                    "midi": 60,
-                    "finger": 3
-                  },
-                  {
-                    "midi": 64,
-                    "finger": 5
-                  }
-                ],
-                "left": [
-                  {
-                    "midi": 45,
-                    "finger": 5
                   }
                 ]
               },
               {
                 "beats": 2,
                 "right": [
+                  {
+                    "midi": 69,
+                    "finger": 1
+                  },
+                  {
+                    "midi": 72,
+                    "finger": 3
+                  },
+                  {
+                    "midi": 76,
+                    "finger": 5
+                  }
+                ],
+                "left": [
                   {
                     "midi": 57,
                     "finger": 1
-                  },
-                  {
-                    "midi": 60,
-                    "finger": 3
-                  },
-                  {
-                    "midi": 64,
-                    "finger": 5
-                  }
-                ],
-                "left": [
-                  {
-                    "midi": 45,
-                    "finger": 5
                   }
                 ]
               },
@@ -6527,8 +6527,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -6550,8 +6550,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -6815,8 +6815,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -6838,8 +6838,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -6861,8 +6861,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -6884,8 +6884,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -6999,8 +6999,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -7022,8 +7022,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -7045,8 +7045,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -7068,8 +7068,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -7169,10 +7169,10 @@
             "keySignature": "C",
             "description": "4/4: four quarter-note beats per bar. Choose a comfortable tempo; the written rhythm stays the same."
           },
-          "instructions": "1. Right hand 1–3–5 plays C4–E4–G4, F4–A4–C5 or G4–B4–D5. Left finger 5 moves to C3, F2 or G2. Leave Am out.\n2. Play the right hand alone on counts 1 and 3, holding each chord for two beats. Read C–C–C–C, then F–F–C–C, then G–F–C–C. Each chord name is one complete bar.\n3. Add the left root on the same attacks. Learn the three four-bar groups, then overlap bars 4–5 and 8–10 so the changes do not interrupt the pulse.\n4. Play all twelve bars slowly. One trip through this form is one chorus. Hold the final C through count 4; for another chorus, return to bar 1 on the next beat. This is a straight-rhythm triad version; seventh chords and shuffle come later."
+          "instructions": "1. Right hand 1–3–5 plays C4–E4–G4, F4–A4–C5 or G4–B4–D5. Use left finger 5 on C3, 2 on F3 and 1 on G3. Leave Am out.\n2. Play the right hand alone on counts 1 and 3, holding each chord for two beats. Read C–C–C–C, then F–F–C–C, then G–F–C–C. Each chord name is one complete bar.\n3. Add the left root on the same attacks. Learn the three four-bar groups, then overlap bars 4–5 and 8–10 so the changes do not interrupt the pulse.\n4. Play all twelve bars slowly. One trip through this form is one chorus. Hold the final C through count 4; for another chorus, return to bar 1 on the next beat. This is a straight-rhythm triad version; seventh chords and shuffle come later."
         }
       ],
-      "practiceInstructions": "1. Right fingers 1–3–5 play the four root-position shapes in the table below. Left finger 5 moves to each bass root.\n2. Read C–Am–F–G with the right hand first. Add one bass note and chord together on 1 and again on 3; hold each for two beats.\n3. Practise Am→F over beats 3–4–1–2, then G→C over the same counts. Look toward the next shape before moving.\n4. Play both four-bar cycles. Select B if the bass jumps are uncertain, or C for the broken-chord version.",
+      "practiceInstructions": "1. Use right fingers 1–3–5 for C4–E4–G4, A4–C5–E5, F4–A4–C5 and G4–B4–D5. Play C3, A3, F3 and G3 with left fingers 5, 1, 2 and 1.\n2. Read C–Am–F–G with the right hand first. Add one bass note and chord together on 1 and again on 3; hold each for two beats.\n3. Practise Am→F over beats 3–4–1–2, then G→C over the same counts. Look toward the next shape before moving.\n4. Play both four-bar cycles. Select B if the bass jumps are uncertain, or C for the broken-chord version.",
       "sessionNote": "About 30–40 minutes of material; split across sessions as needed."
     },
     {
@@ -7251,8 +7251,8 @@
             ],
             "left": [
               {
-                "midi": 45,
-                "finger": 5
+                "midi": 57,
+                "finger": 1
               }
             ]
           },
@@ -7274,8 +7274,8 @@
             ],
             "left": [
               {
-                "midi": 45,
-                "finger": 5
+                "midi": 57,
+                "finger": 1
               }
             ]
           },
@@ -7297,8 +7297,8 @@
             ],
             "left": [
               {
-                "midi": 41,
-                "finger": 5
+                "midi": 53,
+                "finger": 2
               }
             ]
           },
@@ -7320,8 +7320,8 @@
             ],
             "left": [
               {
-                "midi": 41,
-                "finger": 5
+                "midi": 53,
+                "finger": 2
               }
             ]
           },
@@ -7343,8 +7343,8 @@
             ],
             "left": [
               {
-                "midi": 43,
-                "finger": 5
+                "midi": 55,
+                "finger": 1
               }
             ]
           },
@@ -7366,8 +7366,8 @@
             ],
             "left": [
               {
-                "midi": 43,
-                "finger": 5
+                "midi": 55,
+                "finger": 1
               }
             ]
           },
@@ -7435,8 +7435,8 @@
             ],
             "left": [
               {
-                "midi": 45,
-                "finger": 5
+                "midi": 57,
+                "finger": 1
               }
             ]
           },
@@ -7458,8 +7458,8 @@
             ],
             "left": [
               {
-                "midi": 45,
-                "finger": 5
+                "midi": 57,
+                "finger": 1
               }
             ]
           },
@@ -7481,8 +7481,8 @@
             ],
             "left": [
               {
-                "midi": 41,
-                "finger": 5
+                "midi": 53,
+                "finger": 2
               }
             ]
           },
@@ -7504,8 +7504,8 @@
             ],
             "left": [
               {
-                "midi": 41,
-                "finger": 5
+                "midi": 53,
+                "finger": 2
               }
             ]
           },
@@ -7527,8 +7527,8 @@
             ],
             "left": [
               {
-                "midi": 43,
-                "finger": 5
+                "midi": 55,
+                "finger": 1
               }
             ]
           },
@@ -7550,8 +7550,8 @@
             ],
             "left": [
               {
-                "midi": 43,
-                "finger": 5
+                "midi": 55,
+                "finger": 1
               }
             ]
           },
@@ -7619,8 +7619,8 @@
             ],
             "left": [
               {
-                "midi": 45,
-                "finger": 5
+                "midi": 57,
+                "finger": 1
               }
             ]
           },
@@ -7642,8 +7642,8 @@
             ],
             "left": [
               {
-                "midi": 45,
-                "finger": 5
+                "midi": 57,
+                "finger": 1
               }
             ]
           },
@@ -7665,8 +7665,8 @@
             ],
             "left": [
               {
-                "midi": 41,
-                "finger": 5
+                "midi": 53,
+                "finger": 2
               }
             ]
           },
@@ -7688,8 +7688,8 @@
             ],
             "left": [
               {
-                "midi": 41,
-                "finger": 5
+                "midi": 53,
+                "finger": 2
               }
             ]
           },
@@ -7711,8 +7711,8 @@
             ],
             "left": [
               {
-                "midi": 43,
-                "finger": 5
+                "midi": 55,
+                "finger": 1
               }
             ]
           },
@@ -7734,7 +7734,30 @@
             ],
             "left": [
               {
-                "midi": 43,
+                "midi": 55,
+                "finger": 1
+              }
+            ]
+          },
+          {
+            "beats": 2,
+            "right": [
+              {
+                "midi": 60,
+                "finger": 1
+              },
+              {
+                "midi": 64,
+                "finger": 3
+              },
+              {
+                "midi": 67,
+                "finger": 5
+              }
+            ],
+            "left": [
+              {
+                "midi": 48,
                 "finger": 5
               }
             ]
@@ -7770,18 +7793,18 @@
                 "finger": 1
               },
               {
-                "midi": 64,
+                "midi": 65,
                 "finger": 3
               },
               {
-                "midi": 67,
+                "midi": 69,
                 "finger": 5
               }
             ],
             "left": [
               {
-                "midi": 48,
-                "finger": 5
+                "midi": 53,
+                "finger": 2
               }
             ]
           },
@@ -7803,31 +7826,8 @@
             ],
             "left": [
               {
-                "midi": 41,
-                "finger": 5
-              }
-            ]
-          },
-          {
-            "beats": 2,
-            "right": [
-              {
-                "midi": 60,
-                "finger": 1
-              },
-              {
-                "midi": 65,
-                "finger": 3
-              },
-              {
-                "midi": 69,
-                "finger": 5
-              }
-            ],
-            "left": [
-              {
-                "midi": 41,
-                "finger": 5
+                "midi": 53,
+                "finger": 2
               }
             ]
           },
@@ -7849,8 +7849,8 @@
             ],
             "left": [
               {
-                "midi": 43,
-                "finger": 5
+                "midi": 55,
+                "finger": 1
               }
             ]
           },
@@ -7872,8 +7872,8 @@
             ],
             "left": [
               {
-                "midi": 43,
-                "finger": 5
+                "midi": 55,
+                "finger": 1
               }
             ]
           },
@@ -8082,8 +8082,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 45,
-                    "finger": 5
+                    "midi": 57,
+                    "finger": 1
                   }
                 ]
               },
@@ -8107,8 +8107,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 45,
-                    "finger": 5
+                    "midi": 57,
+                    "finger": 1
                   }
                 ]
               },
@@ -8132,8 +8132,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -8157,8 +8157,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -8182,8 +8182,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -8207,8 +8207,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -8282,8 +8282,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -8307,8 +8307,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -8332,8 +8332,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -8357,8 +8357,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -8426,7 +8426,7 @@
             "keySignature": "C",
             "description": "4/4: four quarter-note beats per bar. Choose a comfortable tempo; the written rhythm stays the same."
           },
-          "instructions": "1. Right hand uses the compact shapes from the table. Play lowest, middle, highest, middle with 1–3–5–3, one note per beat.\n2. Left finger 5 plays the chord root on 1 and 3 for one beat, then rests on 2 and 4. The bass root may differ from the lowest right-hand note.\n3. Practise Am→F and F→G separately. Check each chord's note names before adding the bass.\n4. Play the four-bar loop and its different C–F–G–C ending. Keep the melody notes even while moving the left hand to the new roots."
+          "instructions": "1. Right hand uses the compact shapes from the table. Play lowest, middle, highest, middle with 1–3–5–3, one note per beat.\n2. Play the left-hand root on 1 and 3 for one beat, then rests on 2 and 4. The bass root may differ from the lowest right-hand note.\n3. Practise Am→F and F→G separately. Check each chord's note names before adding the bass.\n4. Play the four-bar loop and its different C–F–G–C ending. Keep the melody notes even while moving the left hand to the new roots."
         },
         {
           "id": "rhythmic-accompaniment",
@@ -8534,8 +8534,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 45,
-                    "finger": 5
+                    "midi": 57,
+                    "finger": 1
                   }
                 ]
               },
@@ -8575,8 +8575,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 45,
-                    "finger": 5
+                    "midi": 57,
+                    "finger": 1
                   }
                 ]
               },
@@ -8616,8 +8616,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -8657,8 +8657,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -8698,8 +8698,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -8739,8 +8739,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -8780,8 +8780,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 45,
-                    "finger": 5
+                    "midi": 57,
+                    "finger": 1
                   }
                 ]
               },
@@ -8821,8 +8821,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 45,
-                    "finger": 5
+                    "midi": 57,
+                    "finger": 1
                   }
                 ]
               },
@@ -8862,8 +8862,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -8903,8 +8903,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -8944,8 +8944,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -8985,8 +8985,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -9448,8 +9448,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -9489,8 +9489,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -9530,8 +9530,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -9571,8 +9571,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -9776,8 +9776,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -9817,8 +9817,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 43,
-                    "finger": 5
+                    "midi": 55,
+                    "finger": 1
                   }
                 ]
               },
@@ -9858,8 +9858,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -9899,8 +9899,8 @@
                 ],
                 "left": [
                   {
-                    "midi": 41,
-                    "finger": 5
+                    "midi": 53,
+                    "finger": 2
                   }
                 ]
               },
@@ -10090,10 +10090,10 @@
             "keySignature": "C",
             "description": "4/4: four quarter-note beats per bar. Choose a comfortable tempo; the written rhythm stays the same."
           },
-          "instructions": "1. Keep the 12-bar order from Lesson 9: C–C–C–C | F–F–C–C | G–F–C–C. Each name is one bar, not one beat.\n2. Right hand 1–3–5 plays C4–E4–G4 for C, C4–F4–A4 for F, and B3–D4–G4 for G. Left finger 5 uses C3, F2 or G2. Move the hands without holding a stretch.\n3. Play the right-hand chord on every numbered beat, one beat long. Add a quieter left root on 1 and 3; release it on 2 and 4. Practise one C bar, then the F and G bars separately.\n4. Join bars 4–5, 6–7 and 8–10 before playing the complete chorus. Compare with Lesson 9 E: the form is unchanged, but the right-hand moves are smaller and its chord rhythm is more active. These quarter notes stay even; do not guess a shuffle rhythm yet."
+          "instructions": "1. Keep the 12-bar order from Lesson 9: C–C–C–C | F–F–C–C | G–F–C–C. Each name is one bar, not one beat.\n2. Right hand 1–3–5 plays C4–E4–G4 for C, C4–F4–A4 for F, and B3–D4–G4 for G. Use left finger 5 on C3, 2 on F3 and 1 on G3. Move the hands without holding a stretch.\n3. Play the right-hand chord on every numbered beat, one beat long. Add a quieter left root on 1 and 3; release it on 2 and 4. Practise one C bar, then the F and G bars separately.\n4. Join bars 4–5, 6–7 and 8–10 before playing the complete chorus. Compare with Lesson 9 E: the form is unchanged, but the right-hand moves are smaller and its chord rhythm is more active. These quarter notes stay even; do not guess a shuffle rhythm yet."
         }
       ],
-      "practiceInstructions": "1. Right hand: C–E–G, C–E–A, C–F–A, B–D–G. Use 1–3–5, moving the whole hand slightly. Left hand uses the bass roots from Lesson 9.\n2. Play bars 1–4 without bass, then add bass and chord together on counts 1 and 3.\n3. Bars 5–12 repeat that loop. The ending in bars 13–16 is C–F–G–C. Practise the join from bar 12 into 13.\n4. Compare the distance your right hand travels with Lesson 9. Then select C to hear the compact shapes as broken chords.",
+      "practiceInstructions": "1. Right hand: C–E–G, C–E–A, C–F–A, B–D–G. Use 1–3–5, moving the whole hand slightly. Play C3, A3, F3 and G3 with left fingers 5, 1, 2 and 1 as in Lesson 9.\n2. Play bars 1–4 without bass, then add bass and chord together on counts 1 and 3.\n3. Bars 5–12 repeat that loop. The ending in bars 13–16 is C–F–G–C. Practise the join from bar 12 into 13.\n4. Compare the distance your right hand travels with Lesson 9. Then select C to hear the compact shapes as broken chords.",
       "sessionNote": "About 30–40 minutes of material; split across sessions as needed."
     },
     {
