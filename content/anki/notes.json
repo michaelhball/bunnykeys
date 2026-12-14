@@ -134,11 +134,11 @@
   {
     "id": "staff-count-direction",
     "lesson": 2,
-    "front": "When naming a staff line or space by number, where do you start?",
+    "front": "When you number the lines and spaces on this staff, do you start at the top or the bottom?<img class=\"notation\" src=\"migs-staff.png\" alt=\"Music notation to identify\">",
     "back": "At the bottom.",
     "reverse": "",
     "reverseAnswer": "",
-    "extra": "",
+    "extra": "Count upwards. The lowest line is line 1. The gap just above it is space 1. Count the five lines and four spaces separately.",
     "topic": "staff",
     "source": "https://www.musictheory.net/lessons/10",
     "pack": "course"

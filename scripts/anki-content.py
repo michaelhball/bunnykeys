@@ -26,7 +26,7 @@ add('bpm',1,'What does BPM stand for?','Beats per minute.',extra='Check which no
 diagram('staff','s1',clef='none');diagram('treble-clef','s1')
 add('staff-lines',2,'How many horizontal lines are in one standard staff?'+img('staff'),'Five.',topic='staff')
 add('staff-spaces',2,'How many spaces lie <b>between</b> the five staff lines?'+img('staff'),'Four.',topic='staff')
-add('staff-count-direction',2,'When naming a staff line or space by number, where do you start?','At the bottom.',topic='staff')
+add('staff-count-direction',2,'When you number the lines and spaces on this staff, do you start at the top or the bottom?'+img('staff'),'At the bottom.',extra='Count upwards. The lowest line is line 1. The gap just above it is space 1. Count the five lines and four spaces separately.',topic='staff')
 add('treble-clef-name',2,'Name this clef.'+img('treble-clef'),'Treble clef.','What does the treble clef look like?',img('treble-clef'),'Its curl identifies G4 on the second line from the bottom.','clefs')
 add('treble-clef-alias',2,'The treble clef is also named after a letter. What is that name?','G clef.','Which clef is also called the G clef?','Treble clef.',topic='clefs')
 add('treble-anchor',2,'Which pitch does the treble clef curl identify?','G4, on the second line from the bottom.',topic='clefs')
