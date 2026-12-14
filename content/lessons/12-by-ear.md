@@ -54,7 +54,7 @@ Learn bars 1–4 in G, then bars 5–8. Compare the last two bars in C and G. Na
 
 ## C · G-major scale
 
-Play **G4 A4 B4 C5 D5 E5 F♯5 G5** with fingers **1 2 3 1 2 3 4 5**. Descend with **5 4 3 2 1 3 2 1**. The top G sounds twice in the exercise, once at each direction's start. The left hand rests.
+Play **G4 A4 B4 C5 D5 E5 F♯5 G5** with fingers **1 2 3 1 2 3 4 5**. Descend with **5 4 3 2 1 3 2 1**. Play G5 with your little finger on beat 4 of bar 2. Release it and play it again on beat 1 of bar 3 to start coming down. The left hand rests.
 
 <!-- score: g-scale bars=1-4 hands=right -->
 
