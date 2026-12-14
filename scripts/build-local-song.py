@@ -2,9 +2,9 @@
 
 uv run --locked python scripts/build-local-song.py data/songs/arrangement.json
 
-Input: metadata (id/title/etc.), meter [numerator,4], pickup, key, tempo,
+Input: metadata (id/title/etc.), meter [numerator,4 or 8], pickup, key, tempo,
 notes [{hand,midi,start,beats,finger}], passages, optional marks {bar:label},
-practice and notesText. Times are quarter-note units. Supply reviewed fingerings.
+practice and notesText. Times count the meter denominator. Supply reviewed fingerings.
 For ornaments, notation {right:[LilyPond bars],left:[LilyPond bars]} replaces
 notes. Supply expectedPitches and fingerings arrays for each hand, in attack
 order (chords low to high, tied continuations omitted). These independently
@@ -44,7 +44,11 @@ def run(*args):
 
 def validate(spec):
     assert re.fullmatch(r'[a-z0-9-]+', spec['metadata']['id']), 'Invalid song ID'
-    assert spec['meter'][1] == 4 and spec['meter'][0] > 0, 'Quarter-note meters only'
+    unit = spec['meter'][1]
+    assert unit in (4, 8) and spec['meter'][0] > 0
+    if unit == 8:
+        assert 'notation' not in spec and not spec.get('swing'), 'Use a straight note list for eighth-note meters'
+    grid = 32 // unit
     assert 0 <= spec['pickup'] < spec['meter'][0]
     assert re.fullmatch(r'[a-g](?:is|es)?', spec['key']), 'Invalid key'
     assert spec.get('mode', 'major') in ('major', 'minor'), 'Invalid key mode'
@@ -62,7 +66,7 @@ def validate(spec):
     for n in spec['notes']:
         assert n['hand'] in ('right', 'left') and 21 <= n['midi'] <= 108
         assert n['start'] >= 0 and n['beats'] > 0 and 1 <= n['finger'] <= 5
-        assert n['start'] * 8 == int(n['start'] * 8) and n['beats'] * 8 == int(n['beats'] * 8), 'Use thirty-second-note grid'
+        assert n['start'] * grid == int(n['start'] * grid) and n['beats'] * grid == int(n['beats'] * grid), 'Use thirty-second-note grid'
     for hand in ('right', 'left'):
         ends = {}
         for n in sorted((n for n in spec['notes'] if n['hand'] == hand), key=lambda n:n['start']):
@@ -75,6 +79,7 @@ def validate(spec):
 def staff_lines(spec, hand, total):
     meter, pickup = spec['meter'][0], spec['pickup']
     notes = [n for n in spec['notes'] if n['hand'] == hand]
+    durations = {quarters * spec['meter'][1] / 4: symbol for quarters, symbol in DURATIONS.items()}
     bars = [0] + ([pickup] if pickup else [])
     while bars[-1] < total: bars.append(min(total, bars[-1] + meter))
     lines = []
@@ -84,7 +89,7 @@ def staff_lines(spec, hand, total):
         tokens = []
         for a, b in zip(boundaries, boundaries[1:]):
             while a < b:
-                duration = max(d for d in DURATIONS if d <= b - a)
+                duration = max(d for d in durations if d <= b - a)
                 sounding = sorted((n for n in notes if n['start'] <= a < n['start'] + n['beats']), key=lambda n:n['midi'])
                 heads = []
                 for n in sounding:
@@ -92,11 +97,11 @@ def staff_lines(spec, hand, total):
                     if n['start'] == a: head += '-' + str(n['finger'])
                     if n['start'] + n['beats'] > a + duration: head += '~'
                     heads.append(head)
-                if not heads: token = 'r' + DURATIONS[duration]
-                elif len(heads) > 1: token = '<' + ' '.join(heads) + '>' + DURATIONS[duration]
+                if not heads: token = 'r' + durations[duration]
+                elif len(heads) > 1: token = '<' + ' '.join(heads) + '>' + durations[duration]
                 else:
                     n = sounding[0]
-                    token = pitch(n['midi']) + DURATIONS[duration]
+                    token = pitch(n['midi']) + durations[duration]
                     if n['start'] == a: token += '-' + str(n['finger'])
                     if n['start'] + n['beats'] > a + duration: token += '~'
                 tokens.append(token)
@@ -124,8 +129,8 @@ def main():
     lines = ['\\version "2.26.0"', '\\header { title = ' + quoted(meta['title']) + ' subtitle = ' + quoted(spec.get('subtitle', 'Beginner arrangement')) + ' composer = ' + quoted(meta.get('artist', '')) + ' tagline = ##f }',
              '#(set-global-staff-size 18)', '\\paper { top-margin = 10\\mm bottom-margin = 10\\mm ragged-last-bottom = ##t }', FINGERING_LAYOUT, '\\score { \\new PianoStaff <<']
     for hand, staff, clef in [('right','up','treble'), ('left','down','bass')]:
-        lines.append('\\new Staff = "' + staff + '" { \\clef ' + clef + ' \\key ' + spec['key'] + ' \\' + spec.get('mode','major') + ' \\numericTimeSignature \\time ' + '/'.join(map(str,spec['meter'])) + ' \\tempo 4 = ' + str(spec.get('tempo',60)))
-        if spec['pickup']: lines.append('\\partial ' + DURATIONS[spec['pickup']])
+        lines.append('\\new Staff = "' + staff + '" { \\clef ' + clef + ' \\key ' + spec['key'] + ' \\' + spec.get('mode','major') + ' \\numericTimeSignature \\time ' + '/'.join(map(str,spec['meter'])) + ' \\tempo ' + str(spec['meter'][1]) + ' = ' + str(spec.get('tempo',60)))
+        if spec['pickup']: lines.append('\\partial ' + DURATIONS[spec['pickup'] * 4 / spec['meter'][1]])
         if explicit:
             section_start = 1
             for bar, music in enumerate(spec['notation'][hand], 1):
@@ -203,6 +208,6 @@ def main():
     catalogue = json.loads(index.read_text()) if index.exists() else {'songs':[]}
     catalogue['songs'] = [s for s in catalogue['songs'] if s['id'] != slug] + [meta]
     temporary = index.with_suffix('.tmp'); temporary.write_text(json.dumps(catalogue,ensure_ascii=False,indent=2)+'\n'); temporary.replace(index)
-    print(f'Installed {slug}: {sum(actual.values())} verified notes, {len(pages)} pages, {total} quarter-note beats.')
+    print(f'Installed {slug}: {sum(actual.values())} verified notes, {len(pages)} pages, {total} beats.')
 
 if __name__ == '__main__': main()

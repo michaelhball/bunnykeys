@@ -41,7 +41,8 @@ test('swung counts show written sixteenths while playback times are unchanged',(
 });
 
 test('every public song attack survives unrolling, with continuous time and complete event coverage',async()=>{
-  for(const slug of ['fur-elise','dont-stop-believin','amazing-grace','lord-of-the-dance']) {
+  const library=JSON.parse(await readFile(new URL('../content/songs.json',import.meta.url)));
+  for(const {id:slug} of library.songs.filter(s=>s.exerciseFile)) {
     const source=JSON.parse(await readFile(new URL(`../content/songs/${slug}-performance.json`,import.meta.url)));
     const exercise=selectPassage(source,'full');
     for(const hand of ['right','left']) {

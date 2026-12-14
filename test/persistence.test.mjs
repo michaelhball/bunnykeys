@@ -105,7 +105,7 @@ test('course, journal, drafts, checkpoints and settings survive a server restart
   assert.equal((await request('/api/settings','PUT',{songFingering:{songId:'amazing-grace',show:'yes'}})).status,400);
   await request('/api/settings','PUT',{songFingering:{songId:'amazing-grace',show:true}});
   const library = await request('/api/songs');
-  assert.deepEqual(library.data.songs.map(song => song.id), ['dont-stop-believin', 'fur-elise', 'amazing-grace', 'lord-of-the-dance', 'roses']);
+  assert.deepEqual(library.data.songs.map(song => song.id), ['dont-stop-believin', 'fur-elise', 'amazing-grace', 'lord-of-the-dance', 'roses', 'silent-night', 'o-come-all-ye-faithful', 'joy-to-the-world', 'god-rest-ye-merry-gentlemen', 'carol-of-the-bells']);
   const roses=await request('/api/songs/roses');
   assert.equal(roses.data.exercise,undefined);
   assert.match(roses.data.practice,/outkast_roses_piano_solo\.pdf/);
@@ -162,7 +162,7 @@ test('course, journal, drafts, checkpoints and settings survive a server restart
   assert.equal(exported.data.lessons.length, 12);
   assert.equal(exported.data.flashcards.reviews.length,1);
   assert.deepEqual(exported.data.flashcards.settings.categories,['fingers']);
-  assert.equal(exported.data.songs.length, 5);
+  assert.equal(exported.data.songs.length, library.data.songs.length);
   assert.deepEqual(exported.data.progress.settings.songTempos,{'fur-elise':90});
   assert.match(exported.data.songs[1].scores[0].svg, /<svg/);
   assert.match(exported.data.songs[1].noteNames, /D♯5/);

@@ -83,7 +83,9 @@ try {
     await poll(()=>evaluate('!!document.querySelector(".player-keyboards")'),'existing piano view remains available');
     assert.equal(await evaluate('document.querySelector(".piano-all-steps")'),null);
   }
-  for (const slug of ['amazing-grace','lord-of-the-dance','fur-elise','dont-stop-believin']) {
+  const christmas = (await (await fetch(base+'/api/songs')).json()).songs.filter(s=>s.category==='Christmas');
+  assert.equal(christmas.length,5);
+  for (const slug of [...christmas.map(s=>s.id),'amazing-grace','lord-of-the-dance','fur-elise','dont-stop-believin']) {
     const song=(await (await fetch(base+'/api/songs/'+slug)).json());
     const expectedTitle=song.title;
     await send('Page.navigate',{url:base+'/#song/'+slug});
@@ -96,7 +98,7 @@ try {
     await poll(()=>evaluate('!!document.querySelector(".full-score-page")'),'score view');
     await poll(()=>evaluate('[...document.querySelectorAll(".full-score-page")].every(x=>x.complete&&x.naturalWidth>0)'),'score images');
     assert.equal(await evaluate('document.querySelector(".player-keyboards")===null'),true);
-    if (slug==='amazing-grace'||slug==='lord-of-the-dance') {
+    if (slug==='amazing-grace'||slug==='lord-of-the-dance'||song.category==='Christmas') {
       assert.equal(await evaluate('document.querySelector("#song-passage").value'),'full');
       assert.equal(await evaluate('document.querySelector("[data-action=song-fingering]").getAttribute("aria-pressed")'),'false');
       assert.equal(await evaluate('document.querySelector(".full-score-page").src.includes("fingering-page")'),false);
@@ -120,6 +122,13 @@ try {
         await writeFile(path.join(temp,slug+'-page-'+(i+1)+'.png'),Buffer.from(pageShot.data,'base64'));
       }
       await evaluate('document.querySelector("[data-action=melody]").click()');
+      if (song.category==='Christmas') {
+        await evaluate('document.querySelector("[data-action=song-view][data-view=notes]").click()');
+        await poll(()=>evaluate('!!document.querySelector("#piano-position")'),'carol piano view');
+        await evaluate('{const h=document.querySelector("#song-hands");h.value="right";h.dispatchEvent(new Event("change",{bubbles:true}));}');
+        await poll(()=>evaluate('!!document.querySelector("[data-hand=right] .sounding")'),'carol right hand');
+        assert.equal(await evaluate('document.querySelectorAll("[data-hand=left] .sounding").length'),0);
+      }
       if (slug==='amazing-grace') {
         await evaluate('document.querySelector("[data-action=song-view][data-view=notes]").click()');
         await poll(()=>evaluate('!!document.querySelector("#piano-position")'),'piano navigation');

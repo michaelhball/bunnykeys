@@ -212,7 +212,7 @@ test('song fingering is opt-in and removing it preserves score geometry and lyri
       const fingered=await readFile(new URL('../content/songs/'+song.fingeredNotationFiles[i],import.meta.url),'utf8');
       assert.doesNotMatch(plain,/class="score-fingering"/); assert.match(fingered,/class="score-fingering"/);
       assert.equal(plain.match(/viewBox="[^"]+"/)[0],fingered.match(/viewBox="[^"]+"/)[0]);
-      if(i===0) assert.match(plain,song.id==='amazing-grace'?/>grace!</:/>gift</);
+      if(i===0 && song.category==='Hymns') assert.match(plain,song.id==='amazing-grace'?/>grace!</:/>gift</);
     }
   }
 });
@@ -241,4 +241,33 @@ test('G-major signatures cover F in both octaves and naturals reset at the bar l
   assert.doesNotMatch(notation(octaves),/note-accidental/,'both F4 and F5 use the key signature');
   assert.match(notation(octaves),/key-signature" data-sign="sharp" transform="translate\(76 65\)/,'sharp centred on top treble line F5');
   assert.throws(()=>notation({...octaves,keySignature:'D'}),/Unsupported/);
+});
+
+test('Christmas songs cover a full tune with playable hands, complete phrases and linked notes',async()=>{
+  const {selectPassage}=await import('../public/performance.js');
+  const carols = [
+    ['silent-night',12,[6,8],[67,69,67,64]],
+    ['o-come-all-ye-faithful',20,[4,4],[72,72,67,72]],
+    ['joy-to-the-world',19,[2,4],[72,71,69,67,65,64,62,60]],
+    ['god-rest-ye-merry-gentlemen',19,[4,4],[69,69,76,76]],
+    ['carol-of-the-bells',36,[3,4],[72,71,72,69]]
+  ];
+  for (const [slug,bars,meter,opening] of carols) {
+    const load=async file=>JSON.parse(await readFile(new URL('../content/songs/'+slug+'-'+file+'.json',import.meta.url)));
+    const song=await load('performance'), map=await load('score-map');
+    assert.deepEqual(song.meter,meter);
+    assert.deepEqual(song.events.flatMap(e=>e.right.filter(n=>n.attack).map(n=>n.midi)).slice(0,opening.length),opening);
+    assert.equal(song.events.reduce((sum,e)=>sum+e.beats,0),meter[0]*bars+song.pickupBeats);
+    assert.deepEqual(selectPassage(song,'full').events,song.events);
+    assert.deepEqual(song.passages.slice(1).flatMap(p=>selectPassage(song,p.id).events),song.events);
+    assert.ok(song.events.some(e=>e.left.length && e.right.length));
+    for (const event of song.events) {
+      const notes=[...event.left,...event.right];
+      assert.equal(new Set(notes.map(n=>n.midi)).size,notes.length);
+      for (const n of notes) {
+        assert.ok(n.midi>=48 && n.midi<=84 && n.finger>=1 && n.finger<=5);
+        assert.ok(map[n.scoreKey],slug+' bar '+event.bar);
+      }
+    }
+  }
 });

@@ -175,6 +175,176 @@
           "url": "https://hdpiano.com/lesson/roses-by-outkast"
         }
       }
+    },
+    {
+      "id": "silent-night",
+      "title": "Silent Night",
+      "artist": "Franz Xaver Gruber",
+      "category": "Christmas",
+      "status": "Beginner",
+      "summary": "A slow melody in 6/8 with one bass note per bar. Start here to practise holding notes.",
+      "materialTitle": "C major · 6/8",
+      "materialDescription": "Play the whole tune or select a passage to repeat.",
+      "notationAlt": "Silent Night in C major, melody and bass.",
+      "defaultPassage": "full",
+      "tempo": {
+        "bpm": 108,
+        "unit": 8,
+        "label": "Arrangement tempo"
+      },
+      "notesFile": "silent-night-notes.md",
+      "practiceFile": "silent-night-practice.md",
+      "exerciseFile": "silent-night-performance.json",
+      "scoreMapFile": "silent-night-score-map.json",
+      "notationFiles": [
+        "silent-night-page-1.svg"
+      ],
+      "fingeredNotationFiles": [
+        "silent-night-fingering-page-1.svg"
+      ],
+      "scoreViewBoxes": [
+        "0.0000 -0.0000 132.7795 187.7882"
+      ],
+      "downloadFiles": [
+        "silent-night.pdf",
+        "silent-night.midi"
+      ]
+    },
+    {
+      "id": "o-come-all-ye-faithful",
+      "title": "O Come, All Ye Faithful",
+      "artist": "Adeste fideles",
+      "category": "Christmas",
+      "status": "Beginner",
+      "summary": "A verse and the full refrain in C major. Practise moving to a higher hand position.",
+      "materialTitle": "C major · 4/4",
+      "materialDescription": "Play the whole tune or select a passage to repeat.",
+      "notationAlt": "O Come, All Ye Faithful in C major, melody and bass.",
+      "defaultPassage": "full",
+      "tempo": {
+        "bpm": 104,
+        "unit": 4,
+        "label": "Arrangement tempo"
+      },
+      "notesFile": "o-come-all-ye-faithful-notes.md",
+      "practiceFile": "o-come-all-ye-faithful-practice.md",
+      "exerciseFile": "o-come-all-ye-faithful-performance.json",
+      "scoreMapFile": "o-come-all-ye-faithful-score-map.json",
+      "notationFiles": [
+        "o-come-all-ye-faithful-page-1.svg"
+      ],
+      "fingeredNotationFiles": [
+        "o-come-all-ye-faithful-fingering-page-1.svg"
+      ],
+      "scoreViewBoxes": [
+        "0.0000 -0.0000 132.7795 187.7882"
+      ],
+      "downloadFiles": [
+        "o-come-all-ye-faithful.pdf",
+        "o-come-all-ye-faithful.midi"
+      ]
+    },
+    {
+      "id": "joy-to-the-world",
+      "title": "Joy to the World",
+      "artist": "Antioch · Lowell Mason",
+      "category": "Christmas",
+      "status": "Beginner",
+      "summary": "The C major scale from Lesson 7, descending with a new rhythm.",
+      "materialTitle": "C major · 2/4",
+      "materialDescription": "Play the whole tune or select a passage to repeat.",
+      "notationAlt": "Joy to the World in C major, melody and bass.",
+      "defaultPassage": "full",
+      "tempo": {
+        "bpm": 95,
+        "unit": 4,
+        "label": "Arrangement tempo"
+      },
+      "notesFile": "joy-to-the-world-notes.md",
+      "practiceFile": "joy-to-the-world-practice.md",
+      "exerciseFile": "joy-to-the-world-performance.json",
+      "scoreMapFile": "joy-to-the-world-score-map.json",
+      "notationFiles": [
+        "joy-to-the-world-page-1.svg"
+      ],
+      "fingeredNotationFiles": [
+        "joy-to-the-world-fingering-page-1.svg"
+      ],
+      "scoreViewBoxes": [
+        "0.0000 -0.0000 132.7795 187.7882"
+      ],
+      "downloadFiles": [
+        "joy-to-the-world.pdf",
+        "joy-to-the-world.midi"
+      ]
+    },
+    {
+      "id": "god-rest-ye-merry-gentlemen",
+      "title": "God Rest Ye Merry, Gentlemen",
+      "artist": "Traditional English carol",
+      "category": "Christmas",
+      "status": "Late beginner",
+      "summary": "A minor melody with a repeated opening and a refrain that reaches A5.",
+      "materialTitle": "A minor · 4/4",
+      "materialDescription": "Play the whole tune or select a passage to repeat.",
+      "notationAlt": "God Rest Ye Merry, Gentlemen in A minor, melody and bass.",
+      "defaultPassage": "full",
+      "tempo": {
+        "bpm": 136,
+        "unit": 4,
+        "label": "Arrangement tempo"
+      },
+      "notesFile": "god-rest-ye-merry-gentlemen-notes.md",
+      "practiceFile": "god-rest-ye-merry-gentlemen-practice.md",
+      "exerciseFile": "god-rest-ye-merry-gentlemen-performance.json",
+      "scoreMapFile": "god-rest-ye-merry-gentlemen-score-map.json",
+      "notationFiles": [
+        "god-rest-ye-merry-gentlemen-page-1.svg"
+      ],
+      "fingeredNotationFiles": [
+        "god-rest-ye-merry-gentlemen-fingering-page-1.svg"
+      ],
+      "scoreViewBoxes": [
+        "0.0000 -0.0000 132.7795 187.7882"
+      ],
+      "downloadFiles": [
+        "god-rest-ye-merry-gentlemen.pdf",
+        "god-rest-ye-merry-gentlemen.midi"
+      ]
+    },
+    {
+      "id": "carol-of-the-bells",
+      "title": "Carol of the Bells",
+      "artist": "Mykola Leontovych · Shchedryk",
+      "category": "Christmas",
+      "status": "Late beginner",
+      "summary": "The four-note pattern, the higher melody, two rising runs and the closing echo.",
+      "materialTitle": "A minor · 3/4",
+      "materialDescription": "Play the whole tune or select a passage to repeat.",
+      "notationAlt": "Carol of the Bells in A minor, melody and bass.",
+      "defaultPassage": "full",
+      "tempo": {
+        "bpm": 144,
+        "unit": 4,
+        "label": "Arrangement tempo"
+      },
+      "notesFile": "carol-of-the-bells-notes.md",
+      "practiceFile": "carol-of-the-bells-practice.md",
+      "exerciseFile": "carol-of-the-bells-performance.json",
+      "scoreMapFile": "carol-of-the-bells-score-map.json",
+      "notationFiles": [
+        "carol-of-the-bells-page-1.svg"
+      ],
+      "fingeredNotationFiles": [
+        "carol-of-the-bells-fingering-page-1.svg"
+      ],
+      "scoreViewBoxes": [
+        "0.0000 -0.0000 132.7795 187.7882"
+      ],
+      "downloadFiles": [
+        "carol-of-the-bells.pdf",
+        "carol-of-the-bells.midi"
+      ]
     }
   ]
 }
