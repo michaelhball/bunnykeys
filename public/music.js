@@ -59,7 +59,7 @@ export function notation(exercise, showFingering = true, {barOffset = 0, hands =
     let drawing = hands.length === 2 ? '<path d="M15 65 C3 65 15 140 3 150 C15 160 3 235 15 235 M20 65 V235" class="staff-line"/>' : '';
     hands.forEach((hand, handIndex) => {
       const bottom = 105 + handIndex * 130, top = bottom - 40;
-      drawing += `<text x="12" y="${top - 18}" font-size="12">${hand === 'right' ? 'Right hand' : 'Left hand'}</text>`;
+      drawing += `<text x="25" y="${top - 25}" font-size="12">${hand === 'right' ? 'Right hand' : 'Left hand'}</text>`;
       for (let y = top; y <= bottom; y += 10) drawing += `<path d="M20 ${y}H${width - 24}" class="staff-line"/>`;
       const anchor = hand === 'left' ? top + 10 : bottom - 10;
       drawing += `<g class="${hand === 'left' ? 'bass' : 'treble'}-clef" data-anchor-y="${anchor}" transform="translate(27 ${anchor})"><path d="${musicGlyphs[hand === 'left' ? 'bass' : 'treble']}" transform="scale(.04 -.04)" fill="currentColor"/></g>`;
@@ -69,7 +69,7 @@ export function notation(exercise, showFingering = true, {barOffset = 0, hands =
         const accidentals = new Map();
         drawing += `<text x="${130 + b * barWidth}" y="${bottom + 35}" font-size="11">Bar ${barOffset + row + b + 1}</text>`;
         for (const { event, index, beat } of bars[row + b]) {
-          const x = 150 + b * barWidth + beat * (barWidth - 24) / 4, beats = eventBeats(event), notes = handNotes(event, hand);
+          const x = 150 + b * barWidth + beat * (barWidth - 24) / 4 + (b ? 7 : 0), beats = eventBeats(event), notes = handNotes(event, hand);
           drawing += `<g class="score-event" data-sequence="${index}"><circle class="score-playhead" cx="${x}" cy="${top - 35}" r="4"/>`;
           if (!handIndex && event.chord) {
             drawing += `<text class="chord-symbol" x="${x+10}" y="${top - 32}" font-size="14" font-weight="600">${esc(event.chord)}</text>`;

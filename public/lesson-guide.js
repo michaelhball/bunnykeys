@@ -77,7 +77,9 @@ export function lessonBody(lesson, lessons, showFingering, tempo = 60) {
     const backing = ref.exercise.countIn && ref.hands.length===2
       ? '<button class="button small outline" data-action="lesson-audio" data-part="bass">▷ Bass only</button>' : '';
     const play = '<button class="button small outline" data-action="lesson-audio">▷ ' + (ref.exercise.countIn ? 'Listen with count-in' : 'Listen to these bars') + '</button>';
-    html += `<figure class="lesson-score-reference" data-reference-index="${index}" data-score-reference="${esc(ref.study.id)}" data-source-lesson="${ref.source.id}" data-bars="${ref.from}-${ref.to}" data-hands="${ref.hands.join(' ')}"><figcaption>${esc(label)}<span>${hands}</span></figcaption>${notation(ref.exercise, showFingering, {barOffset: ref.from - 1, hands: ref.hands})}${synth}${lessonAudioControls(tempo,play+backing,open)}</figure>`;
+    const controls = lessonAudioControls(tempo,play+backing,open);
+    const longScore = ref.to - ref.from >= (ref.hands.length===2 ? 2 : 4);
+    html += `<figure class="lesson-score-reference${longScore ? ' long-score' : ''}" data-reference-index="${index}" data-score-reference="${esc(ref.study.id)}" data-source-lesson="${ref.source.id}" data-bars="${ref.from}-${ref.to}" data-hands="${ref.hands.join(' ')}"><figcaption>${esc(label)}<span>${hands}</span></figcaption>${synth}${longScore ? controls : ""}${notation(ref.exercise, showFingering, {barOffset: ref.from - 1, hands: ref.hands})}${longScore ? "" : controls}</figure>`;
     cursor = ref.match.index + ref.match[0].length;
   }
   html += instructions(lesson.markdown.slice(cursor));
@@ -87,6 +89,15 @@ export function lessonBody(lesson, lessons, showFingering, tempo = 60) {
 // Original short phrases, limited to the pitches/rhythms taught by each lesson.
 const phrase = (pitches, durations = pitches.map(() => 1), hand = 'right') => ({title:'Listening answer', events:pitches.map((midi,i)=>({beats:durations[i],[hand]:midi===null?[]:[{midi}]}))});
 const chordPhrase = () => ({title:'Two chord shapes',events:[[60,64,67],[],[57,60,64],[],[57,60,64],[],[60,64,67],[]].map(ns=>({beats:2,right:ns.map(midi=>({midi}))}))});
+const earChords = (...voicings) => ({
+  title:'Listen for the moving note',
+  events:voicings.flatMap(chord=>[{beats:2,right:chord.map(midi=>({midi,flat:[63,70].includes(midi)}))},{beats:2,right:[]}])
+});
+function earSwing(notes, unit=.5) {
+  const exercise=phrase(notes,notes.map(()=>unit));
+  exercise.events.forEach((e,i)=>{e.playBeats=unit*(i%2 ? 2 : 4)/3;});
+  return exercise;
+}
 export const listeningExercises = {
   1: [{id:'copy',title:'Copy a short phrase',prompt:'Right hand: thumb on C4, fingers 2 and 3 over D4 and E4. Start on C4. Listen, then find the four notes. Each lasts one beat.',exercise:phrase([60,62,64,60]),check:'The phrase rises C–D–E, then returns to C. Keep the four notes equally spaced.'}],
   2: [{id:'copy',title:'Hear the direction',prompt:'Right hand on C4, D4 and E4. Start on E4. Listen for whether the next note goes down, up or stays the same, then play the four-note phrase.',exercise:phrase([64,62,60,62]),check:'E–D–C descends by step; the last note steps back up to D. All four notes last one beat.'}],
@@ -100,7 +111,19 @@ export const listeningExercises = {
   9: [{id:'copy',title:'Find a bass route by ear',prompt:'Left hand only. Start on C3; the other possible notes are A2, F2 and G2. Listen to two bars, with two half notes in each, then try the route. Move the whole hand between notes.',exercise:phrase([48,43,45,41],[2,2,2,2],'left'),check:'C3–G2–A2–F2: down, up, down. Each note lasts two beats. Check the bass-clef octave as well as the note name.'}],
   10: [{id:'copy',title:'Copy two compact broken chords',prompt:'Right hand only. Prepare the shapes C4–E4–A4 and B3–D4–G4, using 1–3–5. Start on C4. Listen to the order in which the notes sound in two bars; every note lasts one beat.',exercise:phrase([60,64,69,64,59,62,67,62]),check:'Each bar uses lowest–middle–highest–middle. Bar 1 is the Am shape C–E–A–E; bar 2 is G’s B–D–G–D. This example has no left-hand bass.'}],
   11: [{id:'copy',title:'Copy a rhythm on one key',prompt:'Use only right-hand E4, so you can focus on timing. Listen to two bars. Count 1 & 2 & 3 & 4 &, clap the attacks, then play the same rhythm on E.',exercise:phrase([64,64,64,64,64,64],[1.5,.5,2,1,1,2]),check:'Bar 1: dotted quarter, eighth, half—attacks on 1, 2 &, 3. Bar 2: quarter, quarter, half—attacks on 1, 2, 3. The second attack is earlier in bar 2.'}],
-  12: [{id:'ending',title:'Hear an ending in G major',prompt:'Use the G-major scale from this lesson. Read the first bar G4–A4–B4–C5 with 1–2–3–1. Listen to the whole two-bar phrase and find the second bar. Every note lasts one beat.',openingBars:1,exercise:{...phrase([67,69,71,72,74,78,76,79]),keySignature:'G'},check:'The ending is D5–F♯5–E5–G5, with fingers 2–4–3–5. The signature makes the F sharp even though there is no sharp beside its notehead.'}]
+  12: [{id:'ending',title:'Hear an ending in G major',prompt:'Use the G-major scale from this lesson. Read the first bar G4–A4–B4–C5 with 1–2–3–1. Listen to the whole two-bar phrase and find the second bar. Every note lasts one beat.',openingBars:1,exercise:{...phrase([67,69,71,72,74,78,76,79]),keySignature:'G'},check:'The ending is D5–F♯5–E5–G5, with fingers 2–4–3–5. The signature makes the F sharp even though there is no sharp beside its notehead.'}],
+  13: [{id:'copy',title:'Which colour came second?',prompt:'Keep left 5 on C3. Listen for a plain C chord and a C7. Play the two right-hand shapes in the order you hear.',exercise:earChords([64,67,70],[60,64,67]),check:'C7 came first. Its right hand has E, G and B♭. The next chord has C, E and G.'}],
+  14: [{id:'copy',title:'Find the next bass pair',prompt:'Listen for two low notes a fifth apart, then a different pair. Use left 5 and 1. Which root comes after F3?',exercise:phrase([53,null,60,null,48,null,55,null],undefined,'left'),check:'F3 and C4 move down to C3 and G3. Leave beats 2 and 4 silent.'}],
+  15: [{id:'copy',title:'Copy the swung pairs',prompt:'Use C4, E4 and G4. Listen for which note starts each pair. Tap the four beats first, then play the answer with the second note of each pair delayed.',exercise:earSwing([60,64,67,64,60,64,67,60]),check:'C–E, G–E, C–E, G–C. Each pair takes one beat.'}],
+  16: [{id:'ending',title:'Find the missing reply',prompt:'Read the call. Listen for the reply, then play it. Try a second reply of your own using the same rhythm.',openingBars:1,exercise:phrase([60,65,67,null,67,65,60,null]),check:'G, F, C, then a rest. Both phrases leave beat 4 silent.'}],
+  17: [{id:'copy',title:'Which note moved?',prompt:'Listen to the two shapes over an imagined low C. Did the highest or the lowest right-hand note move? Play both shapes, then name the chords.',exercise:earChords([64,67,70],[63,67,70]),check:'The lower right-hand note drops from E to E♭. C7 becomes Cm7.'}],
+  18: [{id:'copy',title:'Follow the guide tones',prompt:'Start with F4 and C5. Hear three pairs and copy them. Listen for whether the upper or lower note moves first.',exercise:earChords([65,72],[65,71],[64,71]),check:'First C moves to B. Then F moves to E. Try adding D, G and C underneath.'}],
+  19: [{id:'ending',title:'Finish the lead sheet by ear',prompt:'Read the first bar, then listen for a descending answer over Cmaj7. Play both bars before revealing the ending.',openingBars:1,exercise:phrase([65,67,71,67,67,64,62,60]),check:'The answer moves G–E–D–C. Try G and C as left-hand roots under the two bars.'}],
+  20: [{id:'copy',title:'Hear the order of the bass notes',prompt:'Keep left 5, 3 and 1 on C3, E3 and G3. Which bar uses the low, high, middle, high pattern? Try both bars.',exercise:phrase([48,52,55,52,48,55,52,55],undefined,'left'),check:'The second bar is Alberti bass. The first goes up and back to the middle.'}],
+  21: [{id:'ending',title:'Hear the change of shape',prompt:'The thumb and middle finger stay over C and E. Listen for the new top note in bar 2, then play both bars.',openingBars:1,exercise:phrase([60,64,67,64,60,64,69,64]),check:'The top note goes from G to A. The second bar outlines Am.'}],
+  22: [{id:'copy',title:'Find the missing offbeat',prompt:'Use only right 3 on E4. Count the four beats after the clicks. Which beat has no answer on its “and”?',exercise:phrase([null,64,null,64,null,null,null,64],Array(8).fill(.5)),check:'The third offbeat is silent. The Es are on the “ands” of 1, 2 and 4.'}],
+  23: [{id:'ending',title:'Copy the melody without the pad',prompt:'Listen in your usual player sound. Keep the same five keys under your right hand and work out the final three notes and rest.',openingBars:1,exercise:phrase([64,67,65,64,65,64,62,null]),check:'F, E, D and a rest. Try singing it with a slow attack.'}],
+  24: [{id:'copy',title:'Hear the jump',prompt:'Start with D4 under your thumb. Does the shape come back higher or lower? Try to land on its new first note during the gap.',exercise:phrase([62,64,67,null,74,76,79,null]),check:'The second D–E–G is one octave higher. Move during the rest.'}]
 };
 
 export function lessonAudioEvents(exercise, hands = handsFor(exercise), countIn = false) {

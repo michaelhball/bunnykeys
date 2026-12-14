@@ -6,7 +6,11 @@ Play a longer accompaniment with less right-hand movement. Keep the same bass ro
 
 C–E–G, E–G–C and G–C–E contain the same chord notes. In C major, C is the root, E the third, and G the fifth, named by counting C D E F G. In a triad by itself, putting the **third** at the bottom gives **first inversion**; putting the **fifth** at the bottom gives **second inversion**. The chord’s **root** still names it. For example, Am is always built from A–C–E, even when C is the lowest right-hand note.
 
-A **voicing** is how chord notes are arranged and spaced. Since the left hand in this exercise still plays the root beneath the right hand, the **combined two-hand chord remains in root position**. We are using inversions of the right-hand shape to make smoother voicings. This distinction matters when analysing a full piano score.
+A **voicing** is how the notes are spaced between your hands. Here the left hand keeps the root below every shape. Even when the right hand uses an inversion, the complete chord stays in root position.
+
+Try C then Am with the right hand. Keep the thumb near C4. Watch what happens to G.
+
+<!-- score: shape-comparison bars=1-2 hands=right -->
 
 ## Hand positions
 
@@ -19,7 +23,7 @@ Use fingers **1–3–5** for these right-hand shapes:
 | F | C4 F4 A4 | Second inversion | F2 |
 | G | B3 D4 G4 | First inversion | G2 |
 
-**B3** is the white key immediately left of middle C. On the treble staff it is the space just below middle C’s ledger line. Move the hand slightly for each shape. In the F shape, the thumb-to-middle-finger distance is wider than in C; do not force it. If 1–2–5 is more comfortable for C–F–A, use it consistently and make a journal note.
+If your lowest key is C3, keep using the Lesson 9 option of playing both hands one octave higher. For the written shapes use right 1, 3 and 5. On F you can use 1, 2 and 5 if that feels easier. B3 is just left of middle C, in the space below its ledger line.
 
 <!-- score: shape-comparison bars=1-4 hands=right -->
 
@@ -29,13 +33,15 @@ Play each right-hand shape slowly. Say the three notes. When you change to Am, C
 
 <!-- score: main bars=1-2 hands=right -->
 
-## Practise F to G and G to C
+## Move from F to G
 
 First play the right hand alone. Then add the two bass notes. Play F to G until both hands arrive together.
 
 <!-- score: main bars=3-4 hands=both -->
 
-Repeat with G to C. Keep the bass quieter than the chords.
+## Move back to C
+
+Keep the right little finger over G as the two lower notes move up. Repeat the move with the bass, playing the left hand more quietly.
 
 <!-- score: main bars=4-5 hands=both -->
 
@@ -61,13 +67,43 @@ Play from the G in bar 12 to the C in bar 13. Once the move feels comfortable, a
 
 **Voice leading** means how individual notes move between chords. Compare this version with Lesson 9: the chord identities stay the same, but nearby right-hand notes often move only one or two keys. A different voicing does not necessarily change the inversion of the complete harmony; listen to the lowest bass note too.
 
-[Musictheory.net: triad inversions](https://www.musictheory.net/lessons/42) shows how a triad’s lowest note determines its position. Ignore figured-bass abbreviations until we introduce them later.
+[Musictheory.net on inversions](https://www.musictheory.net/lessons/42) shows how the lowest note determines the inversion. Play these two bars and listen for the top note moving from G to A.
+
+<!-- score: main bars=1-2 hands=both -->
 
 ## Check exercise A
 
-Play the four shapes from their chord names, then play the 16-bar score below. Play the four-bar loop three times, followed by the ending. Hold the final chord for its full two beats. Explain why C–E–A is still A minor and why the low A in the left hand makes the combined chord root position.
+Play this loop three times, then finish with C, F, G, C. Open **Full exercise** to see all sixteen bars. Hold the last chord for its full two beats.
 
-<!-- score: main bars=1-16 hands=both -->
+<!-- score: main bars=1-4 hands=both -->
+
+## Return to the blues
+
+Use the same twelve bars as Lesson 9, now with the compact shapes. Try one C bar with your right hand first. Add the bass once you can keep four steady quarter notes going.
+
+| Bars | Chords, one per bar |
+| --- | --- |
+| 1–4 | C – C – C – C |
+| 5–8 | F – F – C – C |
+| 9–12 | G – F – C – C |
+
+Play right-hand chords on **1, 2, 3, 4**, with the bass only on **1 and 3**. Say “both, right, both, right”.
+
+<!-- score: compact-blues bars=1-2 hands=both -->
+
+## Keep the right thumb on C
+
+Start on the last C before F. Keep your thumb over C4 while changing E and G to F and A. In bar 7 move back. Practise with just the right hand before adding the bass.
+
+<!-- score: compact-blues bars=4-7 hands=both -->
+
+## Play the final changes
+
+Join C to G and F, then play the two closing bars of C. When the join is steady, open **Full exercise** and play the whole chorus. Keep the bass quieter than the chords.
+
+<!-- score: compact-blues bars=8-12 hands=both -->
+
+<!-- extra -->
 
 ### B · Hear the compact shapes
 
@@ -96,37 +132,3 @@ Now play the right-hand chord on every numbered beat, while the bass enters only
 Learn bars 1–4, then the Am–F–G–C answer in bars 5–8. Try a quieter bass and keep the repeated chords even. Change the sound preset only after the rhythm is reliable, so you can compare the same playing on acoustic and electric piano.
 
 <!-- score: rhythmic-accompaniment bars=5-8 hands=both -->
-
-### E · Twelve-bar blues with compact chords
-
-Return to Lesson 9's blues form using the closer shapes from this lesson. The right hand plays **C4–E4–G4**, **C4–F4–A4** or **B3–D4–G4**, with fingers **1–3–5**. Left finger 5 moves to **C3, F2 or G2**. The chord order is unchanged:
-
-| Bars | Chords, one per bar |
-| --- | --- |
-| 1–4 | C – C – C – C |
-| 5–8 | F – F – C – C |
-| 9–12 | G – F – C – C |
-
-Use D's rhythm: right-hand chords on **1, 2, 3, 4**, with bass notes only on **1 and 3**. Each attack lasts one beat. Release the bass on 2 and 4 while the right hand continues. These are even quarter notes; shuffle rhythm comes later.
-
-<!-- score: compact-blues bars=1-2 hands=both -->
-
-1. Play one C bar with the right hand, then add the bass. Say **both, right, both, right**. Keep the left hand quieter.
-2. Try one F bar and one G bar. If keeping the quarter-note chords going is difficult, first use Lesson 9's two half-note attacks with these new shapes, then return to the written rhythm.
-3. Join the C→F and F→C changes in bars **4–7**. The right thumb stays at C4 for both chord shapes, but release and play it again with each chord: there are no ties.
-
-<!-- score: compact-blues bars=4-7 hands=both -->
-
-4. Practise **8–10** to connect C→G→F, then add the two C bars that finish the chorus. Look ahead to the bass destination before moving.
-
-<!-- score: compact-blues bars=8-12 hands=both -->
-
-5. Play the complete chorus. On a second pass, keep the same tempo and make the bass quieter. Listen for whether the right-hand attacks stay even when the bass changes.
-
-For today's **blues route**, use 5 minutes on B's chord shapes, 5 minutes on a single C bar with D's rhythm, then 15–20 minutes on E. You can substitute this for the longer pop accompaniment. Compare four bars with Lesson 9 E: the chord names and form stay the same while the voicings and rhythm change.
-
-## Diagnose one change
-
-If a chord sounds wrong, stop and name its three notes. If the notes are right but arrive unevenly, prepare the shape with fingertips touching the keys before pressing. If the chord is late, practise the move from the previous shape without the bass, then add the bass back.
-
-Use about 5 minutes for B, 10 for A, 10 for C and 10 for D, or use the step menu to return to E for blues practice. Finish by playing the first four bars of your chosen accompaniment from chord names alone, then use the score to check the notes. Record which problem remains: chord spelling, hand movement, coordinated attack or rhythm.

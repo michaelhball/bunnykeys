@@ -219,8 +219,8 @@ study(12,'g-scale','C · G-major scale: find the F-sharp',gscale,'''1. Right thu
 3. Descend with 5–4–3–2–1–3–2–1. The top G sounds twice as written, once for each direction.
 4. Read the score without adding a sharp beside every F: the signature already supplies it. Check the half steps B–C and F♯–G against C major's E–F and B–C.''',key='G')
 reading12=[]
-for ns,fs,ds in [([72,71,69,67],[5,4,3,2],[1]*4),([66,66,62,62],[2,2,1,1],[1]*4),([67,69,67,66],[3,4,3,2],[1]*4),([64,66,67],[1,2,3],[1,1,2])]:reading12+=melody(ns,fs,ds)
-study(12,'hymn-connection','D · Read F-sharp in a descending line',reading12,'''1. Right hand only. Start C5 with finger 5; descend C–B–A–G with 5–4–3–2. Move the hand left for F♯4 with finger 2, then D4 with thumb 1.
+for ns,fs,ds in [([72,71,69,67],[4,3,2,1],[1]*4),([66,66,62,62],[2,2,1,1],[1]*4),([67,69,67,66],[3,4,3,2],[1]*4),([64,66,67],[1,2,3],[1,1,2])]:reading12+=melody(ns,fs,ds)
+study(12,'hymn-connection','D · Read F-sharp in a descending line',reading12,'''1. Right hand only. Descend C5–B4–A4–G4 with 4–3–2–1. Cross finger 2 over the thumb for both F♯4s. Play both D4s with the thumb.
 2. The first eight pitches are the descending figure we discussed in Lord of the Dance. Here they are quarter notes across two bars, rather than the hymn's eight eighth notes in one bar.
 3. In bars 3–4, use the D4–A4 area: G4 with finger 3, A4 with 4, F♯4 with 2, and E4 with the thumb. The final G is a half note.
 4. Read the lower F♯4 from the bottom space even though the key-signature sharp sits on the top F5 line. Then open the song and find its original bar 4. Do not look for a C♯ in this figure.''',key='G')

@@ -125,3 +125,36 @@ test('swing shifts the offbeat in playback and MIDI while preserving written rhy
     assert.equal(audio[0].beats,beat);
   }
 });
+
+test('the hymn fingering agrees with the thumb crossing and the G signature',()=>{
+  const hymn=lessons[11].studies.find(s=>s.id==='hymn-connection').exercise;
+  assert.equal(hymn.keySignature,'G');
+  assert.deepEqual(hymn.events.slice(0,8).map(e=>e.right[0].finger),[4,3,2,1,2,2,1,1]);
+  assert.deepEqual(hymn.events.slice(0,8).map(e=>e.right[0].midi),[72,71,69,67,66,66,62,62]);
+});
+test('later studies fit the keyboard and preserve the written blues form and chord spellings',async()=>{
+  const {lessonStudies,measures,notation}=await import('../public/music.js');
+  const {practiceSteps}=await import('../public/midi-assessment.js');
+  for(const l of lessons.filter(l=>l.id>=13)){
+    const shown=scoreReferences(l,lessons);
+    for(const study of lessonStudies(l)){
+      const ex=study.exercise;
+      assert.ok(shown.some(r=>r.study.id===study.id),study.title);
+      const steps=practiceSteps(ex);
+      for (const [i,bar] of measures(ex).entries()){
+        assert.equal(steps[bar[0].index].start,i*4);
+        for(const {event:e} of bar) {
+          const keys=[...e.right,...e.left].map(n=>n.midi);
+          assert.equal(keys.length,new Set(keys).size);
+          assert.ok(keys.every(n=>n>=48));
+        }
+      }
+    }
+  }
+  const blues=lessons[13].exercise;
+  assert.deepEqual(measures(blues).map(b=>b[0].event.chord),'C7 C7 C7 C7 F7 F7 C7 C7 G7 F7 C7 G7'.split(' '));
+  const html=notation(lessons[12].exercise);
+  assert.match(html,/data-sign="flat"/);
+  assert.doesNotMatch(html,/data-sign="sharp"/);
+  assert.deepEqual(lessons[16].exercise.events.filter(e=>e.chord).slice(0,3).map(e=>e.right.map(n=>n.midi)),[[64,67,71],[64,67,70],[63,67,70]]);
+});

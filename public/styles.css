@@ -188,3 +188,9 @@ select:not([multiple]):not([size]){
 .score-scroll .notation-display[data-bars="1"]{max-width:740px;min-width:min(100%,390px)}
 #lesson-guide .lesson-score-reference figcaption{font-size:14px}
 #lesson-guide .lesson-score-reference .lesson-audio-controls :is(.button,label,.text-button){font-size:14px}
+
+#lesson-guide .long-score>.lesson-audio-controls {
+  position:sticky;top:0;z-index:2;background:white;padding:10px 0;
+  border-bottom:1px solid var(--line);
+}
+#lesson-guide .long-score .score-scroll{scroll-margin-top:90px}

@@ -14,7 +14,7 @@ Maintain one active lesson. Give concrete playing instructions, a short explanat
 
 Pace is flexible. Use the learner's reported experience and any supplied recording to simplify, extend, revisit, or change style. Mark progress only from their check-ins or explicit actions. A planned lesson is not a completed lesson or a delivered walkthrough. Each full lesson should be written to fit the learner at that time.
 
-Lessons 1–12 are available, with notation and players. Lessons 13–24 remain planned. Completion advances to the next available lesson; the learner can continue the same day. Lesson 2 introduces C, D and E on the treble staff.
+All 24 lessons have guided steps, notation, listening tasks and players. New lessons should follow Lesson 7. Start with a concrete playing task, show one short passage at a time, explain joins and keep variations optional. Completion advances to the next available lesson; the learner can continue the same day. Lesson 2 introduces C, D and E on the treble staff.
 
 Default sessions are around 20–25 minutes, with shorter options. The learner can change direction freely. Avoid overwhelming them with resource lists or simultaneous assignments. Keep source links accurate and attribute borrowed teaching ideas. Use original exercises or appropriately licensed scores; verify book editions before assigning page numbers.
 

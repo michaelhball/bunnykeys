@@ -70,6 +70,11 @@ const localAudioPlayer = new MelodyPlayer({
     }
     localAudioTarget?.querySelectorAll('.score-event').forEach(el=>el.classList.toggle('sounding',Number(el.dataset.sequence)===index-localCountIn+localAudioOffset));
     if(status)status.textContent='Playing';
+    const current=localAudioTarget?.querySelector('.score-event.sounding');
+    if(current && localAudioTarget.classList.contains('long-score')) {
+      const row=current.closest('.score-scroll'), box=row.getBoundingClientRect();
+      if(box.bottom>innerHeight || box.top<0) row.scrollIntoView({block:'center',behavior:'instant'});
+    }
   },
   onStop(finished) {
     silenceTones();
@@ -120,7 +125,7 @@ function checkpoints(item) {
 function lessonNavigation(item) {
   const previous = course.lessons.filter(x => x.id < item.id && x.file).at(-1);
   const next = course.lessons.find(x => x.id > item.id && x.file);
-  return `<section class="card lesson-navigation"><h2>Lessons</h2>${previous ? `<a class="button outline full" href="#lesson/${previous.id}">← Lesson ${previous.id}</a>` : ''}${next ? `<a class="button primary full" href="#lesson/${next.id}">Next: Lesson ${next.id} →</a><p class="fine">You can continue in the same session.</p>` : '<p class="fine">You have reached the end of the available lessons. Review a piece or try a song while the next block is prepared.</p>'}</section>`;
+  return `<section class="card lesson-navigation"><h2>Lessons</h2>${previous ? `<a class="button outline full" href="#lesson/${previous.id}">← Lesson ${previous.id}</a>` : ''}${next ? `<a class="button primary full" href="#lesson/${next.id}">Next: Lesson ${next.id} →</a><p class="fine">You can continue in the same session.</p>` : '<p class="fine"><a href="#songs">Choose a song</a> or <a href="#course">revisit an earlier lesson</a>.</p>'}</section>`;
 }
 function lessonFingering(id) { return state.settings.lessonFingerings?.[id] ?? id <= 6; }
 function lessonPlayer(item) {
@@ -230,7 +235,7 @@ function showPlayer(visible) {
 }
 function showCourse() {
   currentLesson = null;
-  main.innerHTML = `${intro('LESSON PLAN', 'Piano course', 'Lessons are added and adjusted based on your progress. Reading, rhythm, and ear training continue throughout.')}<div class="course-summary"><span><strong>${state.completed.length}</strong> lessons completed</span><span><strong>${course.lessons.filter(x => x.file).length}</strong> lessons available</span><span>Reading and improvisation throughout</span></div><div class="modules">${course.modules.map(mod => `<section class="course-module"><div class="module-heading"><span class="module-number">0${mod.id}</span><div><h2>${esc(mod.title)}</h2><p>${esc(mod.subtitle)}</p></div><span class="range">${String(mod.from).padStart(2, '0')}—${mod.to}</span></div><div class="lesson-list">${course.lessons.filter(x => x.id >= mod.from && x.id <= mod.to).map(x => `<a class="lesson-row ${x.id === state.activeLesson ? 'current' : ''}" href="#lesson/${x.id}"><span class="lesson-number">${state.completed.includes(x.id) ? '✓' : String(x.id).padStart(2, '0')}</span><div><strong>${esc(x.title)}</strong><small>${esc(x.focus)}</small></div>${badge(state.completed.includes(x.id) ? 'Completed' : x.id === state.activeLesson ? 'Current lesson' : x.file ? 'Ready' : 'Planned', x.file ? 'green' : 'subtle')}<span class="row-arrow">↗</span></a>`).join('')}</div></section>`).join('')}</div>`;
+  main.innerHTML = `${intro('LESSON PLAN', 'Piano course', 'Choose a lesson to start or resume it.')}<div class="course-summary"><span><strong>${state.completed.length}</strong> lessons completed</span><span><strong>${course.lessons.filter(x => x.file).length}</strong> lessons available</span><span>Reading and improvisation throughout</span></div><div class="modules">${course.modules.map(mod => `<section class="course-module"><div class="module-heading"><span class="module-number">0${mod.id}</span><div><h2>${esc(mod.title)}</h2><p>${esc(mod.subtitle)}</p></div><span class="range">${String(mod.from).padStart(2, '0')}—${mod.to}</span></div><div class="lesson-list">${course.lessons.filter(x => x.id >= mod.from && x.id <= mod.to).map(x => `<a class="lesson-row ${x.id === state.activeLesson ? 'current' : ''}" href="#lesson/${x.id}"><span class="lesson-number">${state.completed.includes(x.id) ? '✓' : String(x.id).padStart(2, '0')}</span><div><strong>${esc(x.title)}</strong><small>${esc(x.focus)}</small></div>${badge(state.completed.includes(x.id) ? 'Completed' : x.id === state.activeLesson ? 'Current lesson' : x.file ? 'Ready' : 'Planned', x.file ? 'green' : 'subtle')}<span class="row-arrow">↗</span></a>`).join('')}</div></section>`).join('')}</div>`;
 }
 function checkinText(session) {
   return `Piano check-in · Lesson ${session.lessonId}: ${lessonName(session.lessonId)}\nDate: ${date(session.createdAt)} · ${session.minutes} minutes\nPractice felt: ${session.feeling}\nWhat went well: ${session.worked || 'Not noted'}\nWhat needs attention: ${session.sticky || 'Not noted'}\nWhat I want to explore next: ${session.next || 'Continue the course'}\nCheckpoints marked: ${(state.checkpoints[session.lessonId] || []).length}\nPlease use this to adjust my next piano assignment.`;

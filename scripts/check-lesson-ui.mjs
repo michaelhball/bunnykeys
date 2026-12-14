@@ -30,7 +30,7 @@ try {
   await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject;});
   let serial=0;const pending=new Map();
   ws.onmessage=({data})=>{const message=JSON.parse(data);const request=pending.get(message.id);if(request){pending.delete(message.id);clearTimeout(request.timer);message.error?request.reject(Error(JSON.stringify(message.error))):request.resolve(message.result);}};
-  const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++serial;const timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout: '+method));},10000);pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params}));});
+  const send=(method,params={})=>new Promise((resolve,reject)=>{const id=++serial;const timer=setTimeout(()=>{pending.delete(id);reject(Error('CDP timeout: '+method));},method==='Page.captureScreenshot'?30000:10000);pending.set(id,{resolve,reject,timer});ws.send(JSON.stringify({id,method,params}));});
   const evaluate=async expression=>{const result=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true,userGesture:true});if(result.exceptionDetails)throw Error(JSON.stringify(result.exceptionDetails));return result.result.value;};
   await send('Page.enable'); await send('Emulation.setDeviceMetricsOverride',{width:1440,height:1800,deviceScaleFactor:1,mobile:false});
   const course=await (await fetch(base+'/api/course')).json();
@@ -70,6 +70,31 @@ try {
       assert.ok(ok, 'step '+label);
     };
     assert.equal(await evaluate('!!document.querySelector("#practice-recordings")'),false);
+    if(lesson.id>=8) assert.ok(steps.slice(0,-1).every(t=>t.scores===1 || lesson.id===24 && t.scores===0),'one excerpt per task in '+lesson.id+' '+JSON.stringify(steps.filter(t=>t.scores!==1)));
+    if(lesson.id>=13){
+      assert.ok(steps.length>=6);
+
+      if(lesson.id===13) {
+        await jump('Turn C into C7');
+        assert.equal(await evaluate('document.querySelectorAll(".lesson-task:not([hidden]) [data-sign=flat]").length'),1);
+        await writeFile(path.join(temp,'dominant.png'),Buffer.from((await send('Page.captureScreenshot',{format:'png'})).data,'base64'));
+      }
+      if(lesson.id===22 || lesson.id===23) {
+        const bass=lesson.id===22;
+        await evaluate(`window.__tones=[];if(!window.__monitorTones) window.__monitorTones=(async()=>{const {SoundEngine}=await import('/sound.js');const start=SoundEngine.prototype.start;SoundEngine.prototype.start=function(midi,options={}){window.__tones.push({midi,...options});return start.call(this,midi,options);};})()`);
+        if(!bass)await evaluate('document.querySelector("[data-synth=attack]").value="0.35";document.querySelector("[data-synth=cutoff]").value="3800"');
+        const control=bass?'[data-part=bass]':'[data-action=lesson-audio]';
+        await evaluate('document.querySelector(".lesson-task:not([hidden]) '+control+'").click()');
+        await poll(()=>evaluate('window.__tones.some(t=>!t.quiet)'),'primer playback');
+        const played=await evaluate('window.__tones');
+        if(bass){
+          assert.deepEqual(played.slice(0,4).map(n=>n.midi),[86,79,79,79]);
+          assert.equal(played[4].midi,48);
+          assert.ok(played.slice(4).every(n=>n.midi===48));
+        }else assert.deepEqual(played[0].pad,{attack:.35,cutoff:3800});
+        await evaluate('document.querySelector(".lesson-task:not([hidden]) '+control+'").click()');
+      }
+    }
     if(lesson.id===8) {
       await jump('Read a chord');
       // A rotated bounding rectangle is taller than the ellipse itself.
@@ -183,6 +208,10 @@ try {
     await evaluate('document.querySelector("[data-action=melody]").click()');
     console.log('Lesson '+lesson.id+': '+studies.length+' exercises, notes, fingerings, playback and persistence passed');
   }
+  await send('Page.navigate',{url:base+'/#journal'});
+  await poll(()=>evaluate('!!document.querySelector("#practice-recordings")'),'journal recordings');
+  await send('Page.navigate',{url:base+'/#lesson/8'});
+  await poll(()=>evaluate('!!document.querySelector("#task-title")&&!document.querySelector("#practice-recordings")'),'lesson without recorder');
   console.log('Screenshots: '+temp);
 } finally {
   ws?.close(); chrome?.kill('SIGTERM'); server?.kill('SIGTERM');

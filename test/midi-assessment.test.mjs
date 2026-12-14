@@ -52,6 +52,6 @@ test('MIDI takes persist independently, retry idempotently and validate settings
   assert.equal((await request(data)).body.report.pitchScore,100);await request(data);assert.equal((await service.snapshot()).sessions.length,1);
   service=midiPracticeService({directory,course:async()=>course});assert.deepEqual((await service.snapshot()).sessions[0].events,data.events);
   await assert.rejects(request({...data,id:'bad-new-entry',events:[{at:-1,data:[144,60,80]}]}),{status:400});
-  await assert.rejects(request({...data,id:'bad-new-entry',lessonId:13}),{status:400});
+  await assert.rejects(request({...data,id:'bad-new-entry',lessonId:25}),{status:400});
   await assert.rejects(request({...data,id:'bad-new-entry',dynamics:'magic'}),{status:400});
 });

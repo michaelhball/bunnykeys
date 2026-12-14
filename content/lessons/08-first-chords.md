@@ -4,21 +4,25 @@ Play three notes together and move between **C major** and **A minor**. A three-
 
 ## Place the right hand
 
-For **C major**, put fingers **1–3–5 on C4–E4–G4**. You met these notes as a broken chord in Lesson 6. Now sound all three together. Rest the unused fingers near D and F.
+Put right 1, 3 and 5 on **middle C, E and G**. First play the three keys one at a time, as in Lesson 6. Then play them together. Try it without the pedal so you can hear if one note arrives late.
 
 <!-- score: main bars=1 hands=right -->
-
-For **A minor (Am)**, move the entire hand left: **1–3–5 on A3–C4–E4**. A3 is two white-key steps left of middle C: C4, B3, A3. On the treble staff, A3 is on the **second ledger line below** the staff. Do not leave the thumb at C while reaching for A.
-
-<!-- score: main bars=3 hands=right -->
-
-The **root** names the chord: C for C major, A for A minor. With that root as the lowest note, these shapes are in **root position**. “Major” and “minor” describe different chord structures; listen to their different sound without assuming every major chord must sound happy or every minor chord sad.
 
 ## Read a chord
 
-Noteheads stacked above each other are played together. They share a stem and duration. Each chord here is a **half note**, followed by a **half rest**: play on 1, hold through 2, release on 3, and remain silent through 4. Use that silence to move and prepare.
+Stacked notes sound together. These three share one stem. Press C, E and G on **1**. Hold through **2**. Lift all three fingers on **3** and count **4** in silence. Try the bar once at 50 BPM.
+
+Each hollow note with a stem is a **half note**. The small block resting on the middle line is a **half rest**. It lasts as long as the chord.
 
 <!-- score: main bars=1 hands=right -->
+
+## Move to A minor
+
+Find A3 by moving two white keys left from middle C, past B3. Move your whole hand and put **1, 3 and 5 on A3, C4 and E4**. Play the three keys together, hold for two beats and lift for two.
+
+A3 sits on the second short ledger line below the staff. The lowest note here is the **root**. A gives this chord its name, A minor, abbreviated Am. Both shapes use the root as the lowest note, so both are in root position.
+
+<!-- score: main bars=3 hands=right -->
 
 ## Play C and Am for two bars each
 
@@ -36,21 +40,19 @@ Play C, Am, Am, C. Rehearse bars 5–6, then 7–8. Does the silence last as lon
 
 ## Join the two halves
 
-Start on the Am in bar 4. Use the two beats of silence to move to C in bar 5. Play the pair once, then start from bar 1 and play all eight bars.
+Start on Am in bar 4. Move to C during the rest, play it in bar 5 and return to Am in bar 6. When the join is steady, open **Full exercise** and play all eight bars.
 
-<!-- score: main bars=1-8 hands=right -->
+<!-- score: main bars=4-6 hands=right -->
 
-## Listen
+## Listen to the change
 
-Alternate C major and A minor without watching the score. Say which you are about to play, then listen. If you have a way to hide your hands from view, play one and try to recognise its sound; do not judge yourself on perfect recognition yet.
+Listen with your eyes closed. Notice how the top note moves from G down to E while the shape moves left. Now play the two bars without the demo. Check that you start all three notes together and leave two full beats of silence each time.
 
-Try playing each chord broken, then together. The pitches stay the same; only the way you present them changes.
+<!-- score: main bars=2-3 hands=right -->
 
-[Musictheory.net: introduction to chords](https://www.musictheory.net/lessons/40) gives the larger picture. For now, retain the two shapes **C–E–G** and **A–C–E**. Diminished and augmented chords can wait.
+[Musictheory.net’s introduction to chords](https://www.musictheory.net/lessons/40) shows how the thirds stack up. For today, remember C–E–G and A–C–E.
 
-## Check exercise A
-
-Can you find both shapes without the player, start their notes together, and release for the full rest? If so, Lesson 9 adds two more major chords and a simple bass part.
+<!-- extra -->
 
 ### B · Broken-chord accompaniment
 
@@ -79,9 +81,3 @@ This eight-bar right-hand melody takes its pitches from the C and Am shapes. Eac
 Learn bars 1–4, then read the changed order in bars 5–8. Practise the move from the final E of bar 7 to the G beginning bar 8. After playing, sound the two block chords and hear how the melody relates to them.
 
 <!-- score: melody bars=5-8 hands=right -->
-
-## Listening task and session plan
-
-Without playing, predict whether B will sound more continuous than A. Play or listen to both and describe the difference in terms of **together versus separate notes** and **sound versus rests**, rather than just “happy” or “sad”.
-
-Use 5–10 minutes for A, 10 for B, 5 for C and 10 for D. If one shape is uncomfortable, omit the speed target and work on locating it without strain. Finish by finding C major and Am from their chord names, then reading one unfamiliar bar of D without its finger numbers.

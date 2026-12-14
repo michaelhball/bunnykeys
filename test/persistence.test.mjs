@@ -74,7 +74,10 @@ test('course, journal, drafts, checkpoints and settings survive a server restart
   assert.equal(first.status, 200);
   assert.match(first.data.markdown, /Second session/);
   assert.match((await request('/api/lessons/2')).data.markdown, /ledger line/);
-  assert.equal((await request('/api/lessons/13')).data.markdown, null);
+  for (const lesson of manifest.data.lessons) {
+    assert.equal(lesson.status,'ready');
+    assert.ok((await request('/api/lessons/'+lesson.id)).data.markdown.length>300);
+  }
   assert.equal((await fetch(server.url + '/')).status, 200);
   const nativeCards=await request('/api/flashcards');
   assert.equal(nativeCards.data.stats.selected,33);
@@ -91,12 +94,12 @@ test('course, journal, drafts, checkpoints and settings survive a server restart
   assert.equal((await request('/api/state')).data.settings.songView, 'notes');
   assert.equal((await request('/api/settings', 'PUT', {lessonFingering:{lessonId:7,show:'yes'}})).status,400);
   await request('/api/settings', 'PUT', {lessonFingering:{lessonId:7,show:true}});
-  for (const step of [{lessonId:7,index:-1},{lessonId:7,index:0.5},{lessonId:13,index:0},null]) {
+  for (const step of [{lessonId:7,index:-1},{lessonId:7,index:0.5},{lessonId:25,index:0},null]) {
     assert.equal((await request('/api/settings','PUT',{lessonStep:step})).status,400);
   }
   await request('/api/settings','PUT',{lessonStep:{lessonId:7,index:3}});
   assert.equal((await request('/api/settings','PUT',{lessonStudy:{lessonId:5,studyId:'missing'}})).status,400);
-  assert.equal((await request('/api/settings','PUT',{lessonStudy:{lessonId:13,studyId:'main'}})).status,400);
+  assert.equal((await request('/api/settings','PUT',{lessonStudy:{lessonId:25,studyId:'main'}})).status,400);
   await request('/api/settings','PUT',{lessonStudy:{lessonId:5,studyId:'short-piece'}});
 
   await request('/api/settings','PUT',{lyricVerse:{songId:'amazing-grace',verse:2}});
@@ -159,7 +162,7 @@ test('course, journal, drafts, checkpoints and settings survive a server restart
   assert.equal(saved.settings.timer.elapsed, 42);
   await request('/api/drafts/1', 'PUT', { ...draft, worked: 'A new draft to resume.' });
   const exported = await request('/api/export');
-  assert.equal(exported.data.lessons.length, 12);
+  assert.equal(exported.data.lessons.length, 24);
   assert.equal(exported.data.flashcards.reviews.length,1);
   assert.deepEqual(exported.data.flashcards.settings.categories,['fingers']);
   assert.equal(exported.data.songs.length, library.data.songs.length);
@@ -209,7 +212,7 @@ test('course, journal, drafts, checkpoints and settings survive a server restart
   assert.equal(saved.settings.soundPreset,'electric');
 
   assert.equal(saved.activeLesson, 2, 'completing the active lesson advances to the next available lesson');
-  assert.equal((await request('/api/active', 'PUT', { lessonId: 13 })).status, 404, 'planned lessons cannot become the active assignment');
+  assert.equal((await request('/api/active', 'PUT', { lessonId: 25 })).status, 404, 'unknown lessons cannot become the active assignment');
   assert.equal((await request('/api/sessions', 'POST', { ...session, id: 'invalid-entry-123', minutes: -1 })).status, 400);
   assert.equal((await request('/api/checkpoints/1', 'PUT', { checked: [100] })).status, 400);
   for (const melodyTempo of [0, 29, 181, 60.5, '90', null]) assert.equal((await request('/api/settings', 'PUT', { melodyTempo })).status, 400);
