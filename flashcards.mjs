@@ -28,12 +28,33 @@ export function parsePitch(value) {
   const match=String(value).trim().toUpperCase().replaceAll('♯','#').replaceAll('♭','B').match(/^([A-G])([#B]?)([0-8])$/);
   return match ? 12*(Number(match[3])+1)+pitchClasses[match[1]]+(match[2]==='#'?1:match[2]==='B'?-1:0) : null;
 }
+// The original deck also contains extension material tagged to tentative
+// lesson numbers. Automatic study should unlock only what the guide teaches.
+// An explicit deck limit still uses the original library tags.
+const guidedTopics = new Map(Object.entries({
+  13:'dominant7-formula spell-c7 spell-f7 spell-g7 visual-chord-c7 bass-f3 bass-g3',
+  14:'blues-form blues-three-chords blues-vs-functional bass-c4',
+  15:'swing-eighths swing-not-fixed',
+  16:'minor-pentatonic-formula c-minor-pentatonic c-blues-scale motif call-response',
+  17:'seventh-formula-major-seventh seventh-spell-major-seventh seventh-formula-minor-seventh seventh-spell-minor-seventh visual-chord-cmaj7 visual-chord-cm7',
+  18:'ii-v-i-c guide-tones dm-g-guide',
+  19:'lead-sheet',
+  20:'alberti-bass',
+  21:'arpeggio bass-a3',
+  22:'rhythm-offbeat eighth-rest-shape',
+  23:'synth-oscillator synth-filter synth-attack synth-release',
+  24:'key-not-first-note analysis-bass treble-e5 treble-g5 bass-b3 sixteenth-note-shape eighth-sixteenth-ratio'
+}).flatMap(([lesson,ids])=>ids.split(' ').map(id=>[id,Number(lesson)])));
+function guidedLesson(note) {
+  const original=note.pack==='course'?note.lesson:note.alsoLesson;
+  return original && original<=12 ? original : guidedTopics.get(note.id)??0;
+}
 export function makeCards(notes,answers={}) {
   return notes.flatMap(note=>['forward',...(note.reverse?['reverse']:[])].map(direction=>{
     const pitch=note.id.match(/^(treble|bass)-([a-g][2-5])$/);
     const exactNote=direction==='forward'&&!!pitch;
     const clefDrawing=direction==='reverse'&&(note.id.match(/^(treble|bass)-clef-name$/)?.[1]||note.id.match(/^(alto|tenor)-name$/)?.[1]);
-    return {id:`${note.id}:${direction}`,factId:note.reviewGroup||note.id,direction,acceptedAnswers:answers[`${note.id}:${direction}`]||(direction==='forward'?note.answerVariants:[])||[],lesson:note.lesson,alsoLesson:note.alsoLesson,pack:note.pack,topic:note.topic,
+    return {id:`${note.id}:${direction}`,factId:note.reviewGroup||note.id,direction,acceptedAnswers:answers[`${note.id}:${direction}`]||(direction==='forward'?note.answerVariants:[])||[],guidedLesson:guidedLesson(note),lesson:note.lesson,alsoLesson:note.alsoLesson,pack:note.pack,topic:note.topic,
       front:clefDrawing?`Draw the <b>${clefDrawing} clef</b> on the staff.`:pitch&&direction==='reverse'?`Place <b>${pitch[2].toUpperCase()}</b> on the ${pitch[1]} staff.`:note.keyboard&&direction==='reverse'?`Select a <b>${note.answerVariants[0]}</b> on the keyboard. Any octave is fine.`:direction==='forward'?(exactNote?note.front.replace('include the octave if you know it','include the octave, e.g. F4'):note.front):note.reverse,
       back:direction==='forward'?note.back:note.reverseAnswer,extra:note.extra,source:note.source,
       category:pitch?pitch[1]+'-notes':note.topic==='staff'?'staff-basics':note.topic,clef:pitch?.[1]||null,noteName:pitch?.[2].toUpperCase()||null,noteMidi:pitch?parsePitch(pitch[2]):null,drawClef:clefDrawing||null,keyboard:note.keyboard||null,staffStep:pitch?staffStep(pitch[2]):null,kind:clefDrawing?'clef-drawing':pitch?(exactNote?'note':'staff-location'):note.keyboard?(direction==='forward'?'key-name':'key-location'):'recall'};
@@ -48,10 +69,11 @@ export function schedule(previous, grade, now) {
   const next=scheduler.repeat(memory,new Date(now))[rating];
   return {memory:next.card,due:+next.card.due,lastReviewed:now};
 }
-export function reachedLesson(progress) {return Math.min(12,Math.max(1,progress.activeLesson||1,...(progress.completed||[])));}
+export function reachedLesson(progress) {return Math.min(24,Math.max(1,progress.activeLesson||1,...(progress.completed||[])));}
 export function matches(card,settings,reached) {
   const limit=settings.throughLesson??reached;
-  const included=limit===99 || (card.pack==='course'&&card.lesson>0&&card.lesson<=limit) || (card.alsoLesson>0&&card.alsoLesson<=limit) || settings.songPacks.includes(card.pack);
+  const lesson=settings.throughLesson==null?card.guidedLesson:(card.pack==='course'?card.lesson:card.alsoLesson);
+  const included=limit===99 || (lesson>0 && lesson<=limit) || settings.songPacks.includes(card.pack);
   return included && (settings.categories===null||settings.categories.includes(card.category)) && (settings.direction==='both'||card.direction===settings.direction);
 }
 // A chosen starter set grows when later lessons introduce material in another
@@ -60,7 +82,8 @@ export function selectedCategories(cards,settings,reached) {
   const selected=new Set(settings.categories??cards.map(c=>c.category));
   const limit=settings.throughLesson??reached,from=settings.autoCategoriesFrom;
   if(settings.autoAddCategories&&Number.isInteger(from))for(const card of cards) {
-    if((card.pack==='course'&&card.lesson>from&&card.lesson<=limit)||(card.alsoLesson>from&&card.alsoLesson<=limit)||(limit===99&&card.pack==='advanced'))selected.add(card.category);
+    const lesson=settings.throughLesson==null?card.guidedLesson:(card.pack==='course'?card.lesson:card.alsoLesson);
+    if((lesson>from&&lesson<=limit)||(limit===99&&card.pack==='advanced'))selected.add(card.category);
   }
   for(const id of settings.excludedCategories||[])selected.delete(id);
   return [...selected].sort();

@@ -44,7 +44,8 @@ export class FlashcardReview {
   clearTimer(){clearInterval(this.timer);this.timer=null;}
   eligible(card,ignoreCategories=false) {
     const s=this.data.settings,limit=s.throughLesson??this.data.reached;
-    return (limit===99||(card.pack==='course'&&card.lesson>0&&card.lesson<=limit)||(card.alsoLesson>0&&card.alsoLesson<=limit)||s.songPacks.includes(card.pack))&&
+    const lesson=s.throughLesson==null?card.guidedLesson:(card.pack==='course'?card.lesson:card.alsoLesson);
+    return (limit===99||(lesson>0&&lesson<=limit)||s.songPacks.includes(card.pack))&&
       (ignoreCategories||(this.data.selectedCategories??s.categories??this.data.categories).includes(card.category))&&(s.direction==='both'||s.direction===card.direction);
   }
   render() {
@@ -197,8 +198,7 @@ export class FlashcardReview {
     const categoryRow=id=>{const all=this.data.cards.filter(c=>c.category===id),available=all.filter(c=>this.eligible(c,true)).length;
       return `<label class="fc-category"><input type="checkbox" data-fc-category="${id}" ${chosen.includes(id)?'checked':''}><span>${esc(labels[id]||id)}<small>${available} available / ${all.length} prepared</small></span></label>`;};
     this.root.querySelector('#fc-content').innerHTML=`<section class="card fc-settings"><h2>Material to include</h2><p>The lesson limit and categories work together. Turning a category off pauses its cards without deleting their history.</p>
-      <label class="fc-setting"><span>Lesson limit<small>Follow your course automatically, or choose a limit.</small></span><select data-fc-setting="throughLesson">${option('auto',`Follow my progress (Lesson ${this.data.reached})`,s.throughLesson??'auto')}${Array.from({length:24},(_,i)=>option(i+1,`Through Lesson ${i+1}${i>=12?' (planned)':''}`,s.throughLesson)).join('')}${option(99,'Full library — all future topics',s.throughLesson)}</select></label>
-      ${(s.throughLesson??0)>12?'<p class="fc-notice">This includes material beyond the published lessons. Future lesson assignments may change as the course is written.</p>':''}
+      <label class="fc-setting"><span>Lesson limit<small>Follow your course automatically, or choose a limit.</small></span><select data-fc-setting="throughLesson">${option('auto',`Follow my progress (Lesson ${this.data.reached})`,s.throughLesson??'auto')}${Array.from({length:24},(_,i)=>option(i+1,`Through Lesson ${i+1}`,s.throughLesson)).join('')}${option(99,'Full library — all future topics',s.throughLesson)}</select></label>
       <label class="fc-setting"><span>Add categories from later lessons automatically<small>Your starter set grows as you progress. Categories you switch off stay off.</small></span><input type="checkbox" data-fc-setting="autoAddCategories" ${s.autoAddCategories||s.categories===null?'checked':''}></label>
       <fieldset class="fc-song-options"><legend>Optional song theory</legend>${[['fur-elise','Für Elise'],['journey',"Don’t Stop Believin’"]].map(([id,name])=>`<label><input type="checkbox" data-fc-pack="${id}" ${s.songPacks.includes(id)?'checked':''}> ${name}</label>`).join('')}<p class="fine">Adds these songs’ theory regardless of lesson level. Category choices still apply.</p></fieldset>
       <div class="fc-actions"><button class="button small outline" data-fc="all-categories">Select all categories</button><button class="button small outline" data-fc="no-categories">Clear categories</button><button class="button small outline" data-fc="notes-only">Staff notes only</button></div>

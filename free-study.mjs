@@ -2,7 +2,7 @@ import {createHash,randomUUID} from 'node:crypto';
 import {makeCards,parsePitch,reachedLesson,reviewStore} from './flashcards.mjs';
 
 const empty=()=>({version:1,settings:{clef:'treble',scope:'covered',seconds:0,gameInput:'name'},answers:[],games:[]});
-export const freeNotePool=(cards,settings,reached)=>cards.filter(c=>c.kind==='note'&&c.direction==='forward'&&(settings.clef==='both'||c.clef===settings.clef)&&(settings.scope==='all'||c.lesson<=reached));
+export const freeNotePool=(cards,settings,reached)=>cards.filter(c=>c.kind==='note'&&c.direction==='forward'&&(settings.clef==='both'||c.clef===settings.clef)&&(settings.scope==='all'||((c.guidedLesson??c.lesson)>0&&(c.guidedLesson??c.lesson)<=reached)));
 const gameKey=(pool,input)=>input+':'+createHash('sha256').update(pool.map(c=>c.id).sort().join('\n')).digest('hex');
 const gameView=(game,time)=>({...game,status:game.status==='active'&&time>=game.endsAt?'completed':game.status,remainingMs:Math.max(0,game.endsAt-time),score:game.correct-game.wrong});
 const gameRecords=(s,key,time)=>{

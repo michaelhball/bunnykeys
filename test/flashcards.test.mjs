@@ -301,3 +301,14 @@ test('clef drawing preserves existing IDs and saves strokes only with a self-rat
   }
   assert.deepEqual((await build().snapshot()).reviews,(await service.snapshot()).reviews);
 });
+
+test('automatic reviews through 24 release only topics in the new guide',async()=>{
+  const {matches,reachedLesson}=await import('../flashcards.mjs');
+  const at=(id,n,throughLesson=null)=>matches(cards.find(c=>c.id===id+':forward'),{...defaultSettings(),throughLesson},reachedLesson({activeLesson:n}));
+  for(const [lesson,id] of [[13,'spell-c7'],[14,'blues-form'],[15,'swing-eighths'],[16,'motif'],[17,'visual-chord-cm7'],[18,'guide-tones'],[19,'lead-sheet'],[20,'alberti-bass'],[21,'arpeggio'],[22,'eighth-rest-shape'],[23,'synth-attack'],[24,'sixteenth-note-shape']]){
+    assert.equal(at(id,lesson-1),false,id);
+    assert.equal(at(id,lesson),true,id);
+  }
+  assert.equal(at('double-dot',24),false);
+  assert.equal(at('double-dot',24,20),true);
+});
