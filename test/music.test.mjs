@@ -271,3 +271,22 @@ test('Christmas songs cover a full tune with playable hands, complete phrases an
     }
   }
 });
+
+test('printed note selection uses the clicked staff, the attack and the current verse',async()=>{
+  const {scorePointAt,scoreStep}=await import('../public/performance.js');
+  const points=[{key:'a',x:10,y:15},{key:'b',x:13,y:15},{key:'c',x:12,y:24}];
+  assert.equal(scorePointAt(points,12,17).key,'b');
+  assert.equal(scorePointAt(points,10,26).key,'c');
+  assert.equal(scorePointAt(points,45,19),undefined);
+  assert.equal(scorePointAt(points,12,60),undefined);
+  const ledger=[{key:'low-treble',x:10,y:15},{key:'bass',x:12,y:22.5}];
+  assert.equal(scorePointAt(ledger,10,24.5).key,'low-treble','low ledger line above a close bass staff');
+  assert.equal(scorePointAt(ledger,12,24.5).key,'bass');
+  const event=(verse,key,attack)=>({verse,right:[{scoreKey:key,attack}],left:[]});
+  const song={events:[event(0,'a',true),event(0,'a',false),event(0,'b',false),event(1,'a',true),event(1,'a',false),event(1,'b',false)]};
+  assert.equal(scoreStep(song,'a',1),0,'skip sustained frames');
+  assert.equal(scoreStep(song,'b',1),2,'a printed tied continuation is a valid start');
+  assert.equal(scoreStep(song,'a',5),3,'stay in the current verse');
+  assert.equal(scoreStep(song,'b',3),5,'choose the current verse even if the previous one is closer');
+  assert.equal(scoreStep(song,'missing',0),-1);
+});

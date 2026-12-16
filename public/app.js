@@ -8,7 +8,7 @@ import { SoundEngine } from './sound.js';
 import { markdown, escapeHtml as esc } from './markdown.js';
 import { MelodyPlayer } from './playback.js';
 import { musicPlayer, handNotes, notation, lessonStudies } from './music.js';
-import { performancePlayer, selectPassage, lyricIndexAt, referenceTempo, songTempo, tempoReference } from './performance.js';
+import { performancePlayer, installScoreSeeking, scoreStep, selectPassage, lyricIndexAt, referenceTempo, songTempo, tempoReference } from './performance.js';
 
 const $ = selector => document.querySelector(selector);
 let course, state, currentLesson, currentSong, currentExercise, recorder, flashcardReview, midiMonitor, midiLesson, routeVersion = 0;
@@ -51,7 +51,7 @@ const melodyPlayer = new MelodyPlayer({
     document.querySelectorAll('.key-finger').forEach(x => x.textContent = '');
     if ($('[data-action="melody"]')) $('[data-action="melody"]').textContent = '▷ Listen';
     previewPiano();
-    document.querySelectorAll('.score-overlay').forEach(svg=>svg.replaceChildren());
+    document.querySelectorAll('.score-marker').forEach(dot=>dot.remove());
     if (finished && repeatPassage && currentExercise?.timeline) { melodyPlayer.start(currentExercise.events,melodyTempo); if ($('[data-action="melody"]')) $('[data-action="melody"]').textContent='■ Stop'; }
   }
 });
@@ -287,6 +287,7 @@ function renderSongView() {
   const view = state.settings.songView || 'notes';
   document.querySelectorAll('[data-action="song-view"]').forEach(button => { const selected = button.dataset.view === view; button.setAttribute('aria-pressed', String(selected)); button.classList.toggle('selected', selected); });
   $('#song-score').innerHTML = (currentSong.exercise.timeline ? performancePlayer(currentSong,currentExercise,melodyTempo,view,songPassage,state.settings.soundPreset,state.settings.lyricVerses?.[currentSong.id] || 0,state.settings.songFingerings?.[currentSong.id] ?? false) : musicPlayer(currentExercise, melodyTempo, view, state.settings.soundPreset));
+  if (view === 'notation') installScoreSeeking($('#song-score'),currentSong.scoreMap,playPrintedNote);
   stepFrames = new Map(); selectedStepFrame = null;
   if (view === 'steps') {
     if (!$('#song-hands')) $('#song-score').insertAdjacentHTML('afterbegin','<div class="performance-controls"><label>Hands<select id="song-hands"><option value="both">Both hands</option><option value="right">Right hand</option><option value="left">Left hand</option></select></label></div>');
@@ -298,6 +299,28 @@ function renderSongView() {
   installPianoNavigation(); updatePianoPosition();
   if ($('#song-hands')) $('#song-hands').value = playingHand;
   if ($('#song-loop')) $('#song-loop').checked = repeatPassage;
+}
+async function playPrintedNote(key) {
+  try {
+    let index=scoreStep(currentExercise,key,currentStep);
+    if (index<0) {
+      // The engraved pages show the entire song even with a short passage selected.
+      const full=selectPassage(currentSong.exercise,'full');
+      index=scoreStep(full,key);
+      if (index<0) return;
+      const follow=$('#follow-score').checked;
+      const wordsOpen=$('.score-words')?.open;
+      stopSounds();
+      currentExercise=full;
+      currentStep=index;
+      songPassage='full';
+      renderSongView();
+      $('#follow-score').checked=follow;
+      if (wordsOpen) $('.score-words').open=true;
+      toast('Switched to the full song to play this note.');
+    }
+    await playMelody(index);
+  } catch(error) { toast(error.message,true); }
 }
 function stopSounds() {
   midiLesson?.finish(false,'Playback or exercise changed.');
@@ -369,7 +392,7 @@ function silenceTones() { heldVoices.clear(); sound.stopAll(); }
 function syncScore(event) {
   const overlays=[...document.querySelectorAll('.score-overlay')];
   if (!overlays.length || !currentSong?.scoreMap) return;
-  overlays.forEach(svg=>svg.replaceChildren());
+  document.querySelectorAll('.score-marker').forEach(dot=>dot.remove());
   for (const hand of ['right','left']) {
     if (playingHand!=='both' && playingHand!==hand) continue;
     const points=handNotes(event,hand).map(note=>currentSong.scoreMap[note.scoreKey]).filter(Boolean);

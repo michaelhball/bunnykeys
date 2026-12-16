@@ -1,5 +1,6 @@
 // Headless Chrome verification against an isolated server and throwaway progress.
 // Node 22+ and Chrome are required. Screenshots go to a temporary directory.
+import {clickScorePoint,pressSpace} from './check-playback-controls.mjs';
 import {spawn} from 'node:child_process';
 import {mkdtemp,readFile,writeFile,rm,cp,mkdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -7,12 +8,38 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {pianoStepBars} from '../public/piano-view.js';
-import {selectPassage} from '../public/performance.js';
+import {scorePointAt,scoreStep,selectPassage} from '../public/performance.js';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const temp=await mkdtemp(path.join(tmpdir(),'migs-song-ui-'));
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const chromePath=process.env.BUNNYKEYS_CHROME || process.env.MIGS_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 let server,chrome,ws;
+// Check the actual engraved notehead centres in both versions of each score.
+// These are the same Emmentaler outlines recognised by scripts/link-score.py.
+async function checkPrintedNotes(base,song) {
+  const keys=Object.entries(song.scoreMap).map(([key,point])=>({key,...point}));
+  const steps=new Map(keys.map(p=>[p.key,scoreStep(song.exercise,p.key)]));
+  for (const files of [song.notationFiles,song.fingeredNotationFiles].filter(Boolean)) {
+    for (const [i,file] of files.entries()) {
+      const points=keys.filter(p=>p.page===i+1);
+      const svg=await (await fetch(base+'/scores/'+file)).text();
+      const heads=svg.matchAll(/<g transform="translate\(([\d.-]+), ([\d.-]+)\)">\s*<path[^>]+ d="(?:M0 -46|M0 -45|M0 -42|M0 -34|M0 -38|M0 -40|M74 -105|M72 -106|M343 -25|M347 -26)/g);
+      let count=0;
+      for(const [,left,centre] of heads) {
+        const x=Number(left)+.65, y=Number(centre);
+        const hit=scorePointAt(points,x,y);
+        const detail=file+' at '+x+', '+y;
+        assert.ok(hit && steps.get(hit.key)>=0,detail);
+        // Tied notes without a separate timestamp can share the previous attack.
+        const column=points.filter(p=>Math.abs(p.x-x)<.001 && y-p.y>=1.99 && y-p.y<=10);
+        if (!column.length) continue;
+        assert.ok(column.some(p=>steps.get(p.key)===steps.get(hit.key)),detail);
+        count++;
+      }
+      assert.equal(count,points.length,file+' mapped noteheads');
+    }
+  }
+}
 async function poll(fn,label) { for(let i=0;i<100;i++){try{const value=await fn();if(value)return value;}catch{}await delay(100);}throw Error('Timed out: '+label); }
 try {
   const localSongs=process.env.BUNNYKEYS_QA_SONGS || process.env.MIGS_QA_SONGS;
@@ -87,6 +114,7 @@ try {
   assert.equal(christmas.length,5);
   for (const slug of [...christmas.map(s=>s.id),'amazing-grace','lord-of-the-dance','fur-elise','dont-stop-believin']) {
     const song=(await (await fetch(base+'/api/songs/'+slug)).json());
+    await checkPrintedNotes(base,song);
     const expectedTitle=song.title;
     await send('Page.navigate',{url:base+'/#song/'+slug});
     await poll(()=>evaluate('document.querySelector("h1")?.textContent==='+JSON.stringify(expectedTitle)),'song title');
@@ -158,6 +186,26 @@ try {
         assert.ok(await evaluate('document.querySelectorAll("[data-hand=right] .sounding").length')>0);
       }
     }
+    if (slug==='fur-elise'||slug==='dont-stop-believin') {
+      // The score shows page two even while only the opening is selected.
+      const later=song.exercise.events.find(e=>e.beats>=.5&&e.right.some(n=>{
+        const p=song.scoreMap[n.scoreKey];
+        return n.attack && p.page===2 && p.y>50 && p.y<125;
+      }));
+      const point=song.scoreMap[later.right.find(n=>n.attack).scoreKey];
+      assert.equal(await evaluate('document.querySelector("#song-passage").value'),'opening');
+      await evaluate('document.querySelector("#follow-score").checked=false');
+      await clickScorePoint(send,evaluate,'[data-score-page="2"] .score-overlay',{x:point.x,y:point.y+4});
+      await poll(()=>evaluate('!!document.querySelector(\'[data-score-page="2"] .score-marker\')'),'jump from opening to second page');
+      await pressSpace(send);
+      assert.equal(await evaluate('document.querySelector("#song-passage").value'),'full');
+      assert.equal(await evaluate('document.querySelector("#follow-score").checked'),false);
+      assert.ok(await evaluate('document.querySelector("#playback-position").textContent.startsWith("Bar '+later.bar+' ·")'));
+      await pressSpace(send);
+      await poll(()=>evaluate('!!document.querySelector(".score-marker")'),'resume on printed page');
+      await pressSpace(send);
+      assert.equal(await evaluate('document.querySelector(".score-marker")'),null);
+    }
     await checkAllSteps(song,slug);
     console.log(slug+': browser checks passed, including unrolled keyboards');
   }
@@ -182,6 +230,7 @@ try {
   await send('Page.navigate',{url:base+'/#song/'+slug});
   await poll(()=>evaluate('document.querySelector("h1")?.textContent==='+JSON.stringify(roses.title)),'Roses page');
   if (roses.exercise) {
+    await checkPrintedNotes(base,roses);
     for (const file of roses.downloadFiles || []) {
       assert.equal((await fetch(base+'/scores/'+file)).status,200,'download available: '+file);
     }
