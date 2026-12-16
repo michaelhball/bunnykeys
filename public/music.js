@@ -46,7 +46,7 @@ function accidental(sign, x, y, extra='') {
   const shape=sign==='flat'?'M-3 -16V5C11 -2 3 -9 -3 -2':sign==='sharp'?'M-3 -12V12 M3 -14V10 M-7 -4L7 -7 M-7 4L7 1':'M-3 -12V6L3 3 M-3 -3L3 -6V12';
   return `<g class="written-accidental ${extra}" data-sign="${sign}" transform="translate(${x} ${y})"><path d="${shape}" stroke="currentColor" stroke-width="2" fill="none"/></g>`;
 }
-export function notation(exercise, showFingering = true, {barOffset = 0, hands = handsFor(exercise)} = {}) {
+export function notation(exercise, showFingering = true, {barOffset = 0, hands = handsFor(exercise), playable = false} = {}) {
   if (exercise.keySignature && !['C','G'].includes(exercise.keySignature)) throw new Error('Unsupported lesson key signature');
   const keySharp=exercise.keySignature==='G';
   const bars = measures(exercise), height = hands.length === 2 ? 300 : 175;
@@ -68,8 +68,10 @@ export function notation(exercise, showFingering = true, {barOffset = 0, hands =
       for (let b = 0; b < perRow && bars[row + b]; b++) {
         const accidentals = new Map();
         drawing += `<text x="${130 + b * barWidth}" y="${bottom + 35}" font-size="11">Bar ${barOffset + row + b + 1}</text>`;
-        for (const { event, index, beat } of bars[row + b]) {
-          const x = 150 + b * barWidth + beat * (barWidth - 24) / 4 + (b ? 7 : 0), beats = eventBeats(event), notes = handNotes(event, hand);
+        const bar = bars[row + b], start = 130 + b * barWidth;
+        const position = beat => start + 20 + beat * (barWidth - 24) / 4 + (b ? 7 : 0);
+        for (const [i, { event, index, beat }] of bar.entries()) {
+          const x = position(beat), beats = eventBeats(event), notes = handNotes(event, hand);
           drawing += `<g class="score-event" data-sequence="${index}"><circle class="score-playhead" cx="${x}" cy="${top - 35}" r="4"/>`;
           if (!handIndex && event.chord) {
             drawing += `<text class="chord-symbol" x="${x+10}" y="${top - 32}" font-size="14" font-weight="600">${esc(event.chord)}</text>`;
@@ -102,16 +104,22 @@ export function notation(exercise, showFingering = true, {barOffset = 0, hands =
               drawing += `<path d="M${stemX} ${stemEnd + f * (down ? -6 : 6)}q14 ${down ? -8 : 8} 4 ${down ? -19 : 19}" class="note-stem"/>`;
             }
           }
+          if (playable) {
+            // Share the space between neighbouring attacks, including blank staff and rests.
+            const left = i ? (position(bar[i-1].beat) + x) / 2 : start;
+            const right = bar[i+1] ? (x + position(bar[i+1].beat)) / 2 : start + barWidth;
+            drawing += `<rect class="score-hit" x="${left}" y="${top - 23}" width="${right-left}" height="86" fill="transparent"><title>Play from bar ${barOffset + row + b + 1}, beat ${beat+1}</title></rect>`;
+          }
           drawing += '</g>';
         }
         drawing += `<path d="M${130 + (b + 1) * barWidth} ${top}V${bottom}" class="staff-line"/>`;
       }
     });
-    html += `<div class="score-scroll"><svg class="notation-display" data-bars="${single ? 1 : 2}" viewBox="0 14 ${width} ${height - 29}" role="img" aria-label="${esc(exercise.title)}. Bars ${barOffset + row + 1} to ${barOffset + Math.min(row + perRow, bars.length)}. Four beats per bar.">${drawing}</svg></div>`;
+    html += `<div class="score-scroll"><svg class="notation-display" ${playable ? 'data-playable="" ' : ''}data-bars="${single ? 1 : 2}" viewBox="0 14 ${width} ${height - 29}" role="img" aria-label="${esc(exercise.title)}. Bars ${barOffset + row + 1} to ${barOffset + Math.min(row + perRow, bars.length)}. Four beats per bar.">${drawing}</svg></div>`;
   }
   return html;
 }
 
 export function musicPlayer(exercise, tempo, view = 'notes', preset = 'piano', showFingering = true) {
-  return `<div class="section-top"><h2>${esc(exercise.title)}</h2><div class="melody-controls">${soundControl(preset)}<label for="melody-tempo">Tempo</label><input id="melody-tempo" type="number" min="30" max="180" step="1" value="${tempo}" aria-label="Playback tempo in beats per minute"><span>BPM</span><button class="button outline small" data-action="melody">▷ Listen</button></div></div><p class="fine">${esc(exercise.description || 'Four beats per bar. Finger numbers appear on the keys during playback.')}</p>${view === 'notation' ? notation(exercise, showFingering) : ''}${view === 'notes' ? `<div class="player-keyboards">${handsFor(exercise).map(hand => keyboardView(exercise, hand)).join('')}</div><p class="fine">Finger 1 = thumb · 2 = index · 3 = middle · 4 = ring · 5 = little finger</p>` : ''}`;
+  return `<div class="section-top"><h2>${esc(exercise.title)}</h2><div class="melody-controls">${soundControl(preset)}<label for="melody-tempo">Tempo</label><input id="melody-tempo" type="number" min="30" max="180" step="1" value="${tempo}" aria-label="Playback tempo in beats per minute"><span>BPM</span><button class="button outline small" data-action="melody" aria-keyshortcuts="Space" title="Play or pause with Space">▷ Listen</button></div></div><p class="fine">${esc(exercise.description || 'Four beats per bar. Finger numbers appear on the keys during playback.')}</p>${view === 'notation' ? notation(exercise, showFingering, {playable:true}) : ''}${view === 'notes' ? `<div class="player-keyboards">${handsFor(exercise).map(hand => keyboardView(exercise, hand)).join('')}</div><p class="fine">Finger 1 = thumb · 2 = index · 3 = middle · 4 = ring · 5 = little finger</p>` : ''}`;
 }

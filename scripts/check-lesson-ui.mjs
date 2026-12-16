@@ -1,5 +1,6 @@
 // Headless Chrome verification against an isolated server and throwaway progress.
 // Node 22+ and Chrome are required. Screenshots go to a temporary directory.
+import {clickScorePoint,pressSpace} from './check-playback-controls.mjs';
 import {spawn} from 'node:child_process';
 import {mkdtemp,readFile,writeFile,rm,cp,mkdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -96,6 +97,34 @@ try {
       }
     }
     if(lesson.id===9) {
+      await jump('Play all four chords');
+      const active='.lesson-task:not([hidden])';
+      const noteAt=(root,i)=>root+' .score-event[data-sequence="'+i+'"] ellipse';
+      const sounding=(root,i)=>evaluate(`!!document.querySelector('${root} .score-event.sounding[data-sequence="${i}"]')`);
+      await evaluate(`(async()=>{const {SoundEngine}=await import('/sound.js');const start=SoundEngine.prototype.start;window.__chords=[];SoundEngine.prototype.start=function(midi,options){window.__chords.push(midi);return start.call(this,midi,options);};})()`);
+      await clickScorePoint(send,evaluate,noteAt(active,4));
+      await poll(()=>sounding(active,4),'play F from the second row');
+      assert.deepEqual(await evaluate('__chords.slice(0,3)'),[65,69,72]);
+      await clickScorePoint(send,evaluate,noteAt(active,6));
+      await poll(()=>sounding(active,6),'jump to G during playback');
+      assert.deepEqual(await evaluate('__chords.slice(-3)'),[67,71,74]);
+      const y=await evaluate('scrollY');
+      await pressSpace(send);
+      assert.equal(await evaluate('!!document.querySelector(".audio-playing")'),false);
+      await pressSpace(send);
+      await poll(()=>sounding(active,6),'resume G with Space');
+      assert.equal(await evaluate('scrollY'),y);
+      await pressSpace(send);
+      await evaluate(`document.querySelector('${active} .lesson-audio-tempo').focus()`);
+      await pressSpace(send);
+      assert.equal(await evaluate('!!document.querySelector(".audio-playing")'),false,'typing leaves playback alone');
+      await evaluate('document.querySelector("[data-action=full-player]").click()');
+      await evaluate('document.querySelector("[data-action=lesson-view][data-view=notation]").click()');
+      await clickScorePoint(send,evaluate,noteAt('#lesson-player',4));
+      await poll(()=>sounding('#lesson-player',4),'full player plays from the selected chord');
+      assert.equal(await evaluate('document.querySelectorAll("#lesson-player .score-event.sounding").length'),2);
+      await pressSpace(send);
+      await evaluate('document.querySelector("[data-action=lesson-return]").click()');
       await jump('Place the left hand');
       const task='.lesson-task:not([hidden])';
       const text=await evaluate(`document.querySelector("${task}").textContent`);

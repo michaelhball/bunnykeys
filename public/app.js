@@ -18,6 +18,7 @@ let melodyTempo = 60, tempoWrites = Promise.resolve();
 let currentStep = 0, songPassage = 'opening', playingHand = 'both', repeatPassage = false;
 let stepFrames = new Map(), selectedStepFrame;
 let localAudioTarget, localAudioButton, localAudioOffset=0, localCountIn=0, audioGeneration=0;
+let pendingPlayback, pausedLesson;
 const heldVoices = new Map();
 
 let elapsed = 0, timerStarted = null, practiceTimer = null;
@@ -301,6 +302,7 @@ function renderSongView() {
 function stopSounds() {
   midiLesson?.finish(false,'Playback or exercise changed.');
   audioGeneration++;
+  pendingPlayback = pausedLesson = null;
   clearInterval(metronome); metronome = null; beat = 0;
   melodyPlayer.stop();
   localAudioPlayer.stop();
@@ -429,20 +431,36 @@ function flashKey(midi) {
   const key = document.querySelector(`[data-note="${midi}"]`); if (!key) return;
   key.classList.add('sounding'); setTimeout(() => key.classList.remove('sounding'), 350);
 }
-async function playMelody() {
-  if (melodyPlayer.playing) { stopSounds(); return; }
-  const version = routeVersion;
-  await audioReady(); stopSounds();
-  if (version !== routeVersion) return;
-  if (!currentExercise) return;
-  melodyPlayer.start(currentExercise.events, melodyTempo, currentStep);
-  const button = $('[data-action="melody"]'); button.textContent = '■ Stop';
-}
-async function playLessonAudio(button) {
-  if(localAudioPlayer.playing&&localAudioButton===button){stopSounds();return;}
+// Audio decoding may still be in progress when another note is clicked or Space is pressed.
+async function preparePlayback(button) {
   stopSounds();
-  const generation=audioGeneration, version=routeVersion;
-  let exercise,hands,offset=0,countIn=false;
+  const generation = audioGeneration, version = routeVersion;
+  pendingPlayback = button;
+  try {
+    await audioReady();
+    return generation === audioGeneration && version === routeVersion && button.isConnected;
+  } finally {
+    if (generation === audioGeneration) pendingPlayback = null;
+  }
+}
+function pausePlayback() {
+  const offset = localAudioPlayer.index - localCountIn;
+  const paused = localAudioPlayer.playing && offset >= 0
+    ? {button:localAudioButton, from:localAudioOffset + offset} : null;
+  stopSounds();
+  pausedLesson = paused;
+}
+async function playMelody(from) {
+  const button = $('[data-action="melody"]');
+  if (from === undefined && (melodyPlayer.playing || pendingPlayback === button)) return pausePlayback();
+  if (!button || !currentExercise || !await preparePlayback(button)) return;
+  melodyPlayer.start(currentExercise.events, melodyTempo, from ?? currentStep);
+  button.textContent = '■ Stop';
+}
+async function playLessonAudio(button, from) {
+  if (from === undefined && ((localAudioPlayer.playing && localAudioButton === button) || pendingPlayback === button)) return pausePlayback();
+  let exercise, hands, countIn;
+  let offset = from ?? 0;
   const target=button.closest('.lesson-score-reference, .lesson-ear-card');
   if(button.dataset.action==='lesson-audio') {
     const ref=scoreReferences(currentLesson,course.lessons)[Number(target.dataset.referenceIndex)];
@@ -452,22 +470,56 @@ async function playLessonAudio(button) {
   } else {
     const activity=listeningExercises[currentLesson.id].find(a=>a.id===target.dataset.earId);
     exercise=activity.exercise;countIn=true;
-    if(button.dataset.part==='ending') {
+    if(from === undefined && button.dataset.part==='ending') {
       let beats=0;
       while(beats<activity.openingBars*4){beats+=exercise.events[offset].beats;offset++;}
-      exercise={...exercise,events:exercise.events.slice(offset)};
     }
   }
-  button.disabled=true;
-  try {
-    await audioReady();
-    if(generation!==audioGeneration||version!==routeVersion)return;
-    localAudioTarget=target;localAudioButton=button;localAudioOffset=offset;localCountIn=countIn?4:0;
-    button.dataset.idleLabel ||= button.textContent;
-    localAudioPlayer.start(lessonAudioEvents(exercise,hands,countIn),melodyTempo);
-    target.classList.add('audio-playing');button.textContent='■ Stop';
-  } finally {button.disabled=false;}
+  // Direct starts and resumes skip the introductory clicks, even on listening cards.
+  if (from !== undefined) countIn=false;
+  if (!exercise.events[offset] || !await preparePlayback(button)) return;
+  localAudioTarget=target;localAudioButton=button;localAudioOffset=offset;localCountIn=countIn?4:0;
+  button.dataset.idleLabel ||= button.textContent;
+  const excerpt = {...exercise,events:exercise.events.slice(offset)};
+  localAudioPlayer.start(lessonAudioEvents(excerpt,hands,countIn),melodyTempo);
+  target.classList.add('audio-playing');button.textContent='■ Stop';
 }
+
+const audioButtons = '[data-action="melody"],[data-action="lesson-audio"],[data-action="ear-audio"]';
+function visiblePlayButton() {
+  // A step can have several examples. Prefer the one nearest the middle of the window.
+  const visible = [...main.querySelectorAll(audioButtons)].filter(b => b.getClientRects().length);
+  if (visible.includes(pausedLesson?.button)) return pausedLesson.button;
+  const distance = button => {
+    const box = (button.closest('figure,.lesson-ear-card') || button).getBoundingClientRect();
+    return Math.max(0,box.top-innerHeight/2,innerHeight/2-box.bottom);
+  };
+  return visible.sort((a,b)=>distance(a)-distance(b))[0];
+}
+function startFromScore(note) {
+  const index = Number(note.dataset.sequence);
+  const target = note.closest('.lesson-score-reference, .lesson-ear-card');
+  if (!target) return playMelody(index);
+  const button = localAudioPlayer.playing && target === localAudioTarget && localAudioButton.dataset.part === 'bass'
+    ? localAudioButton : target.querySelector(audioButtons);
+  return playLessonAudio(button,index);
+}
+document.addEventListener('keydown', async event => {
+  if (event.key !== ' ' || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey ||
+      event.metaKey || event.shiftKey || dialog.open || midiLesson?.active) return;
+  const target=event.target;
+  const focused=target.closest(audioButtons);
+  if (!focused && (target.isContentEditable || target.closest('input,textarea,select,button,a,summary,[role="button"],[role="slider"],audio,video'))) return;
+  const button=focused || visiblePlayButton();
+  if (!button && !pendingPlayback && !localAudioPlayer.playing && !melodyPlayer.playing) return;
+  event.preventDefault();
+  if (event.repeat) return;
+  if (pendingPlayback || localAudioPlayer.playing || melodyPlayer.playing) return pausePlayback();
+  try {
+    if (button.dataset.action === 'melody') await playMelody();
+    else await playLessonAudio(button,pausedLesson?.button === button ? pausedLesson.from : undefined);
+  } catch (error) { toast(error.message,true); }
+});
 function changeMelodyTempo(input, reset=false) {
   const songId = currentSong?.id;
   const tempo = reset ? referenceTempo(currentSong) : Math.min(180, Math.max(30, Math.round(Number(input.value) || 60)));
@@ -576,6 +628,12 @@ async function selectLessonStudy(studyId) {
 }
 
 document.addEventListener('click', async event => {
+  const note = event.target.closest('.notation-display[data-playable] .score-event');
+  if (note) {
+    if (midiLesson?.active) return;
+    try { await startFromScore(note); } catch(error) { toast(error.message,true); }
+    return;
+  }
   const key = event.target.closest('[data-note]');
   if (key) { try { await audioReady(); tone(Number(key.dataset.note)); flashKey(Number(key.dataset.note)); } catch { toast('Audio is unavailable in this browser.', true); } return; }
   const button = event.target.closest('[data-action]'); if (!button) return;
@@ -659,7 +717,7 @@ document.addEventListener('click', async event => {
         if (version === routeVersion) document.querySelectorAll('[data-action="song-view"]').forEach(x => x.disabled = false);
       }
     }
-    else if (action === 'melody') { button.disabled = true; await playMelody(); button.disabled = false; }
+    else if (action === 'melody') await playMelody();
     else if (action === 'song-tempo-reset') { button.disabled=true; await changeMelodyTempo($('#melody-tempo'),true); button.disabled=false; }
     else if (action === 'metronome') await toggleMetronome();
     else if (action === 'timer') { button.disabled = true; await toggleTimer(); button.disabled = false; }
